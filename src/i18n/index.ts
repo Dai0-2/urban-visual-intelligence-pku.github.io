@@ -102,7 +102,6 @@ const ui = {
     'join.title': '课题组正在招聘',
     'join.body':
       '课题组目前招收博士后（科研项目博士后或博雅博士后），从事地理人工智能和城市大数据方面的研究工作；同时欢迎感兴趣的本、硕、博研究生加入课题组，请通过邮件联系。',
-    'news.more': '更早的动态',
     'join.copy': '复制邮箱',
     'join.copied': '已复制',
     'footer.credit': '睿哲 设计与开发',
@@ -188,7 +187,6 @@ const ui = {
     'join.title': 'We are recruiting',
     'join.body':
       'The group is hiring postdocs (project postdocs or Boya postdocs) in GeoAI and urban big data. Undergraduate, master’s and PhD students interested in joining are welcome to get in touch by email.',
-    'news.more': 'Earlier news',
     'join.copy': 'Copy email',
     'join.copied': 'Copied',
     'footer.credit': 'Design and Build by Ruizhe',

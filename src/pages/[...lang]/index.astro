@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
 import PersonCard from '../../components/PersonCard.astro';
+import HeroSkyline from '../../components/HeroSkyline.astro';
 import { getLang, href, langParams, pick, useT } from '../../i18n';
 import { altName, getPeople, getProjects, getThemes, projectsOf, roleOrder } from '../../lib/data';
 
@@ -42,6 +43,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
         <div><dt>{t('stats.projects')}</dt><dd>{projects.length}</dd></div>
         <div><dt>{t('stats.members')}</dt><dd>{memberCount}</dd></div>
       </dl>
+      <HeroSkyline projects={projects} people={people} label={t('hero.art')} />
     </div>
   </section>
 
@@ -513,7 +515,16 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
      (intro + themes), unlike the other sections, whose headings land at --anchor-top. */
   #research { scroll-margin-top: 61px; }
   .first > .hero { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
-  .first > .hero > .wrap { width: 100%; }
+  .first > .hero > .wrap { width: 100%; position: relative; }
+  /*
+   * The text skyline (HeroSkyline) shares the hero's bottom-right corner from 1000px up.
+   * --sky is its width: 715px when there is room, narrower so the gate stays clear of the
+   * stats (560px wide). The lede keeps out of the tall towers' columns (the right 43.5%).
+   */
+  @media (min-width: 1000px) {
+    .hero { --sky: min(715px, calc(108vw - 667px)); }
+    .lede { padding-right: calc(var(--sky) * 0.435); }
+  }
   .first > .section { padding-bottom: clamp(24px, 5vh, 56px); }
   .hero { padding-block: clamp(28px, 5vh, 64px) clamp(4px, 2vh, 24px); }
   .hero + .section { padding-top: clamp(28px, 4vh, 48px); }

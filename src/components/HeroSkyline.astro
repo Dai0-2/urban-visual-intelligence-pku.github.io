@@ -1,0 +1,204 @@
+---
+/**
+ * Hero illustration: PKU's West Gate and the Beijing CBD (China Zun, CCTV, China World Tower)
+ * drawn entirely from text. The gate is set in team members' names; the towers and the ground
+ * line are set in publication titles and venue names. Built from content at build time, so it
+ * follows the site as papers and people are added.
+ *
+ * Every row is a <text> stretched to its span with textLength, so the silhouettes stay crisp
+ * whatever font ends up rendering. Coordinates are in viewBox units; G is the ground.
+ */
+import type { Person, Project } from '../lib/data';
+
+interface Props {
+  projects: Project[];
+  people: Person[];
+  label: string;
+}
+const { projects, people, label } = Astro.props;
+
+const ascii = (s: string) =>
+  s
+    .replace(/[–—]/g, '-')
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .normalize('NFKD')
+    .replace(/[^\x20-\x7e]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const titles = projects.map((p) => ascii(p.data.title.en)).filter((s) => s.length > 8);
+const venueCount = new Map<string, number>();
+for (const p of projects) {
+  const raw = p.data.venue;
+  if (!raw || /arxiv/i.test(raw)) continue;
+  const v = ascii(raw.replace(/\(.*?\)/g, '')).toUpperCase();
+  if (v.length > 2) venueCount.set(v, (venueCount.get(v) ?? 0) + 1);
+}
+const venues = [...venueCount.entries()].sort((a, b) => b[1] - a[1]).map(([v]) => v);
+const names = people.map((p) => ascii(p.data.name.en)).filter(Boolean);
+
+/** An endless run of text; rows take the next n characters and never start on a separator. */
+class Stream {
+  private text: string;
+  private i = 0;
+  constructor(items: string[]) {
+    this.text = (items.length ? items : ['urban visual intelligence']).join(' · ') + ' · ';
+  }
+  take(n: number): string {
+    const len = this.text.length;
+    while (' ·'.includes(this.text[this.i % len])) this.i++;
+    let out = '';
+    for (let k = 0; k < n; k++) out += this.text[(this.i + k) % len];
+    this.i += n;
+    return out;
+  }
+}
+
+const FS = 5;
+const PITCH = 6;
+const G = 276;
+const INK = 'var(--ink)';
+const MUTED = 'var(--muted)';
+const RED = 'var(--accent)';
+
+type Row = { y: number; x0: number; w: number; n: number; stream: Stream };
+type Pt = [number, number];
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const f1 = (n: number) => n.toFixed(1);
+
+function row(stream: Stream, x0: number, x1: number, y: number, fs = FS): Row[] {
+  const w = x1 - x0;
+  const n = Math.floor(w / (fs * 0.6) + 1e-6);
+  return n < 2 ? [] : [{ y, x0, w, n, stream }];
+}
+/** Rows are filled top to bottom, left to right, so the text reads in order. */
+function group(rows: Row[], fill: string, weight: number): string {
+  const body = [...rows]
+    .sort((a, b) => a.y - b.y || a.x0 - b.x0)
+    .map(
+      (r) =>
+        `<text x="${f1(r.x0)}" y="${f1(r.y)}" textLength="${f1(r.w)}" lengthAdjust="spacingAndGlyphs">${esc(r.stream.take(r.n))}</text>`,
+    )
+    .join('');
+  return `<g style="fill:${fill}" font-size="${FS}" font-weight="${weight}">${body}</g>`;
+}
+function scan(poly: Pt[], y: number): Pt[] {
+  const xs: number[] = [];
+  poly.forEach(([xa, ya], i) => {
+    const [xb, yb] = poly[(i + 1) % poly.length];
+    if ((ya <= y && y < yb) || (yb <= y && y < ya)) xs.push(xa + ((y - ya) * (xb - xa)) / (yb - ya));
+  });
+  xs.sort((a, b) => a - b);
+  const spans: Pt[] = [];
+  for (let i = 0; i + 1 < xs.length; i += 2) spans.push([xs[i], xs[i + 1]]);
+  return spans;
+}
+function fillPoly(stream: Stream, poly: Pt[]): Row[] {
+  const ys = poly.map((p) => p[1]);
+  const top = Math.min(...ys);
+  const rows: Row[] = [];
+  for (let y = Math.max(...ys) - 1; y - FS * 0.7 >= top - 0.01; y -= PITCH) {
+    for (const [a, b] of scan(poly, y - FS * 0.35)) rows.push(...row(stream, a, b, y));
+  }
+  return rows;
+}
+/** Points given as [x, height above ground]. */
+const up = (pts: Pt[]): Pt[] => pts.map(([x, h]) => [x, G - h]);
+
+const T = new Stream(titles);
+const V = new Stream(venues);
+const NU = new Stream(names.map((n) => n.toUpperCase()));
+const NL = new Stream(names);
+const parts: string[] = [];
+
+// West Gate, drawn at full size around x = 295 and then scaled down next to the towers.
+const cx = 295;
+const gate: string[] = [];
+const roof: Row[] = [];
+[97, 85, 72, 62].forEach((hw, k) => {
+  const y = G - 49 - 6 * k;
+  roof.push(...row(NU, cx - hw, cx + hw, y));
+  // upturned eave tips on the lowest course
+  if (k === 0) roof.push(...row(NU, cx - 104.5, cx - 98, y - 2.6), ...row(NU, cx + 98, cx + 104.5, y - 2.6));
+});
+roof.push(...row(NU, cx - 63, cx - 56, G - 72.5), ...row(NU, cx + 56, cx + 63, G - 72.5));
+gate.push(group(roof, INK, 600));
+gate.push(group([...row(NU, 211, 274, G - 43), ...row(NU, 316, 379, G - 43), ...row(NU, 211, 379, G - 37)], INK, 400));
+const columns = [215, 259, 321, 365]
+  .flatMap((x0) => [4.2, 9.4].map((dx) => x0 + dx))
+  .map(
+    (x) =>
+      `<text transform="translate(${f1(x)} ${G - 1}) rotate(-90)" textLength="34" lengthAdjust="spacingAndGlyphs">${esc(NL.take(11))}</text>`,
+  )
+  .join('');
+gate.push(`<g style="fill:${RED}" font-size="${FS}" font-weight="600">${columns}</g>`);
+gate.push(
+  group(
+    [
+      [176, 211],
+      [379, 414],
+    ].flatMap(([a, b]) => [0, 1, 2].flatMap((k) => row(NL, a, b, G - 1 - 6 * k))),
+    MUTED,
+    400,
+  ),
+);
+gate.push(group([...row(NU, 173, 211, G - 19), ...row(NU, 379, 417, G - 19)], INK, 600));
+gate.push(
+  `<rect x="279" y="${G - 48.3}" width="32" height="6.6" style="fill:var(--bg);stroke:${RED}" stroke-width="0.6"/>` +
+    `<text x="295" y="${G - 43.1}" text-anchor="middle" font-size="5" font-weight="600" letter-spacing="0.6" style="fill:${RED};font-family:var(--font-display)">北京大学</text>`,
+);
+parts.push(`<g transform="translate(180 ${G}) scale(0.6) translate(${-cx} ${-G})">${gate.join('')}</g>`);
+
+// Low blocks stepping up towards the CBD.
+parts.push(group(fillPoly(T, up([[318, 0], [318, 34], [346, 34], [346, 0]])), MUTED, 400));
+parts.push(group(fillPoly(V, up([[351, 0], [351, 52], [355, 52], [355, 58], [372, 58], [372, 52], [376, 52], [376, 0]])), MUTED, 600));
+parts.push(group(fillPoly(T, up([[381, 0], [381, 64], [403, 76], [403, 0]])), MUTED, 400));
+parts.push(group(fillPoly(V, up([[408, 0], [408, 88], [429, 88], [429, 0]])), MUTED, 600));
+// CCTV Headquarters: two leaning legs joined by the overhang.
+parts.push(group(fillPoly(V, up([[434, 0], [443, 105], [511, 99], [505, 0], [487, 0], [490, 74], [460, 77], [456, 0]])), MUTED, 600));
+// China World Trade Center Tower III.
+parts.push(group(fillPoly(T, up([[522, 0], [522, 118], [526, 118], [526, 135], [544, 135], [544, 118], [548, 118], [548, 0]])), MUTED, 400));
+// China Zun: widest at the base, pinched at about 62% of its height, flaring again to the top.
+const zunH = 172;
+const left: Pt[] = [];
+const right: Pt[] = [];
+for (let i = 0; i <= 60; i++) {
+  const t = i / 60;
+  const hw = t < 0.62 ? 17.5 + 10 * ((0.62 - t) / 0.62) ** 2 : 17.5 + 6 * ((t - 0.62) / 0.38) ** 2;
+  left.push([585 - hw, G - t * zunH]);
+  right.push([585 + hw, G - t * zunH]);
+}
+parts.push(group(fillPoly(T, [...left, ...right.reverse()]), INK, 600));
+parts.push(group(fillPoly(T, up([[620, 0], [620, 120], [646, 108], [646, 0]])), MUTED, 400));
+parts.push(group(fillPoly(V, up([[651, 0], [651, 56], [655, 56], [655, 80], [673, 80], [673, 56], [677, 56], [677, 0]])), MUTED, 600));
+// The ground is one line of venue names, starting from the least frequent.
+parts.push(group(row(new Stream([...venues].reverse()), 60, 680, G + 9), INK, 400));
+---
+
+<svg class="skyline" viewBox="60 100 620 190" role="img" aria-label={label} set:html={parts.join('')} />
+
+<style>
+  /*
+   * Sits in the hero's bottom-right corner (.hero .wrap is the positioning context).
+   * --sky is the drawing's width, set by the page so the lede can keep clear of the towers.
+   * The buildings' base, not the ground line, lines up with the stat labels: the ground
+   * (14 of 190 viewBox units below the base) hangs under the wrap's bottom edge.
+   */
+  .skyline {
+    display: none;
+    position: absolute;
+    right: max(20px, env(safe-area-inset-right, 0px));
+    bottom: calc(4px - var(--sky) * 0.0226);
+    width: var(--sky);
+    height: auto;
+    aspect-ratio: 620 / 190;
+    font-family: var(--font-mono);
+    white-space: pre;
+    pointer-events: none;
+    user-select: none;
+  }
+  @media (min-width: 1000px) {
+    .skyline { display: block; }
+  }
+</style>

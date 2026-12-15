@@ -126,7 +126,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
               <p class="eyebrow">{t('role.pi')}</p>
               <h3>
                 <a href={href(lang, `/team/${pi.id}/`)}>{pick(pi.data.name, lang)}</a>
-                <small>{altName(pi, lang)}</small>
+                {altName(pi, lang) && <small>{altName(pi, lang)}</small>}
               </h3>
               {pi.data.title && <p class="role">{pick(pi.data.title, lang)}</p>}
               {pi.data.bio && <p>{pick(pi.data.bio, lang)}</p>}

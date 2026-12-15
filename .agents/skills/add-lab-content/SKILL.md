@@ -31,7 +31,7 @@ Check whether the user already has a person file: `ls src/content/people/`. Ever
 
 ### Person
 
-Ask for: English name (pinyin, as `name.en`), Chinese name (optional), an English name they go by (optional `nickname`, e.g. `Riki Wang`; shown as the second name on both language pages), role (`pi | postdoc | phd | master | undergrad | alumni`), start year, research interests in English and Chinese, avatar image path, and optional links (GitHub, homepage, Hugging Face, Google Scholar, ORCID) and email.
+Ask for: English name (`name.en` is always pinyin, given name first, e.g. `Ruiqi Wang`; never an English name), Chinese name (optional), an English name they go by (optional `nickname`, e.g. `Riki Wang`; shown after the name on both language pages; English pages show no second name without it), role (`pi | postdoc | phd | master | undergrad | alumni`), start year, research interests in English and Chinese, avatar image path, and optional links (GitHub, homepage, Hugging Face, Google Scholar, ORCID) and email.
 
 On the fixed-size member card, research interests and links share two lines and project chips take two rows; anything past that is cut off (links first). Keep interests to keywords; if the user gives a long sentence, propose a keyword version and put the full sentence in `bio`. See "成员卡片规范" in CONTRIBUTING.md.
 

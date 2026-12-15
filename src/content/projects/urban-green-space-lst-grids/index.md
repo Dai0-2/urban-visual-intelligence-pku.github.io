@@ -1,7 +1,7 @@
 ---
 title:
   en: "Impact of Spatial Configuration of Urban Green Space and Urban Impervious Surface on Land Surface Temperature: A Multi-Grid Perspective"
-theme: sustainability
+theme: climate
 type: paper
 year: 2022
 date: "2022-09-01"

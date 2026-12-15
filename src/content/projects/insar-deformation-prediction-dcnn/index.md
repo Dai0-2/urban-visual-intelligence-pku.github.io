@@ -1,7 +1,7 @@
 ---
 title:
   en: "Prediction of InSAR time-series deformation using deep convolutional neural networks"
-theme: fusion
+theme: climate
 type: paper
 year: 2019
 date: "2019-11-18"

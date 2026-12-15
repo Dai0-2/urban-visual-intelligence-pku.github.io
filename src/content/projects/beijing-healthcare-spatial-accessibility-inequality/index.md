@@ -1,7 +1,7 @@
 ---
 title:
   en: "Evaluating healthcare resource inequality in Beijing, China based on an improved spatial accessibility measurement"
-theme: sustainability
+theme: mobility
 type: paper
 year: 2021
 date: "2021-03-02"

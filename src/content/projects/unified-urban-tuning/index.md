@@ -2,7 +2,7 @@
 title:
   en: "Unified Urban Tuning: Co-Enhancing Satellite and Street View Reasoning with a Progressive Tuning Framework"
 short: UUT
-theme: fusion
+theme: foundation
 type: paper
 year: 2026
 date: 2026-06

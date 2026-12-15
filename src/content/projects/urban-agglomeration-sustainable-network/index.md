@@ -1,7 +1,7 @@
 ---
 title:
   en: "Sustainable network analysis and coordinated development simulation of urban agglomerations from multiple perspectives"
-theme: sustainability
+theme: climate
 type: paper
 year: 2023
 date: "2023-08"

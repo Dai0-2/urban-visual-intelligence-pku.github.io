@@ -1,7 +1,7 @@
 ---
 title:
   en: "From Artifact Removal to Super-Resolution"
-theme: fusion
+theme: foundation
 type: paper
 year: 2022
 date: "2022"

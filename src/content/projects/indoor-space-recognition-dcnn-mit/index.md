@@ -1,7 +1,7 @@
 ---
 title:
   en: "Indoor Space Recognition using Deep Convolutional Neural Network: A Case Study at MIT Campus"
-theme: perception
+theme: geoagent
 type: paper
 year: 2016
 date: "2016-10-07"

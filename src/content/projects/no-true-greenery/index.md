@@ -2,7 +2,7 @@
 title:
   en: "No “true” greenery: Deciphering the bias of satellite and street view imagery in urban greenery measurement"
 short: Greenery bias
-theme: perception
+theme: sensing
 type: paper
 year: 2024
 date: 2024-12-20

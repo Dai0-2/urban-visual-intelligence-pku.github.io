@@ -105,7 +105,7 @@ title:
   # 标题按论文原样，不要加 "[NeurIPS 2026]" 这类发表处前缀，发表处写在 venue
   # zh: 中文标题，选填。论文一般只写英文标题
 short: GeoPix            # 简称，显示在成员卡片的成果标签上；选填，最多 24 个字符，不填则显示截断的标题
-theme: foundation        # 必须是 themes.yaml 里的某个 id：perception | foundation | fusion | sustainability | agent | mobility
+theme: foundation        # 必须是 themes.yaml 里的某个 id：foundation | geoagent | sensing | perception | mobility | climate
 type: paper              # paper | dataset | code | demo
 year: 2025
 date: 2025-05            # 发表或发布日期，用于排序；YYYY-MM 或 YYYY-MM-DD

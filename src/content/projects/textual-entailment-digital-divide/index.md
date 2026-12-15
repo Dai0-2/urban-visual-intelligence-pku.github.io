@@ -1,7 +1,7 @@
 ---
 title:
   en: "Connect the last mile - textual entailment identify efforts in bridging the digital divide"
-theme: fusion
+theme: sensing
 type: paper
 year: 2022
 date: "2022-10-21"

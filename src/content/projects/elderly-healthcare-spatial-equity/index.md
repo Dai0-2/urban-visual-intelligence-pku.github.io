@@ -1,7 +1,7 @@
 ---
 title:
   en: "Bridging the healthcare gap for aging populations: rethinking spatial equity in high-density cities based on the SDMI index"
-theme: sustainability
+theme: mobility
 type: paper
 year: 2026
 date: "2026-02-25"

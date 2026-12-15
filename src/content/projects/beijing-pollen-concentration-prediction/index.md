@@ -2,7 +2,7 @@
 title:
   en: "Next-day Prediction of Pollen Concentration in Beijing by Integrating Remote Sensing Derived Leaf Area Index"
   zh: "融合植被遥感数据的北京市次日花粉浓度预测"
-theme: sustainability
+theme: climate
 type: paper
 year: 2021
 date: "2021-11-25"

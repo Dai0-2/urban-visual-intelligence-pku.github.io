@@ -1,7 +1,7 @@
 ---
 title:
   en: "Navigating Indoor Spaces Using Machine Learning"
-theme: perception
+theme: geoagent
 type: paper
 year: 2022
 date: "2022-05-21"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "A sustainable solar city: From utopia to reality facilitated by GIScience"
-theme: sustainability
+theme: climate
 type: paper
 year: 2023
 date: "2023"

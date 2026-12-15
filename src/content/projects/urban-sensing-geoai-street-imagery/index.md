@@ -1,7 +1,7 @@
 ---
 title:
   en: "Sensing Urban Physical Environment with GeoAI and Street-Level Imagery"
-theme: perception
+theme: sensing
 type: paper
 year: 2024
 date: "2024-03-19"

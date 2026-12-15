@@ -2,7 +2,7 @@
 title:
   en: "Measuring solar radiation and spatio-temporal distribution in different street network direction through solar trajectories and street view images"
 short: Street solar radiation
-theme: sustainability
+theme: climate
 type: paper
 year: 2024
 date: 2024-07-27

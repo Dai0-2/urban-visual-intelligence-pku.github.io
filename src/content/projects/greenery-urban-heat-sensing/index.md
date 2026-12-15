@@ -1,7 +1,7 @@
 ---
 title:
   en: "Assessing the impact of greenery on urban heat using opportunistic drive-by sensing"
-theme: sustainability
+theme: climate
 type: paper
 year: 2025
 date: "2025-01-13"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Uncovering inconspicuous places using social media check-ins and street view images"
-theme: fusion
+theme: perception
 type: paper
 year: 2020
 date: "2020-05"

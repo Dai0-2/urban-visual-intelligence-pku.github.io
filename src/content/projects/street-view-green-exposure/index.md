@@ -1,7 +1,7 @@
 ---
 title:
   en: "Measuring Urban Green Space Exposure Based on Street View Images and Machine Learning"
-theme: sustainability
+theme: sensing
 type: paper
 year: 2024
 date: "2024-04-03"

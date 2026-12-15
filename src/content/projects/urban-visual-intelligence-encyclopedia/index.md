@@ -1,7 +1,7 @@
 ---
 title:
   en: "Urban Visual Intelligence"
-theme: perception
+theme: sensing
 type: paper
 year: 2024
 date: "2024-09-18"

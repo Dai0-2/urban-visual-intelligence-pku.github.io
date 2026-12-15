@@ -2,7 +2,7 @@
 title:
   en: "GreenScan: Toward Large-Scale Terrestrial Monitoring the Health of Urban Trees Using Mobile Sensing"
 short: GreenScan
-theme: sustainability
+theme: sensing
 type: paper
 year: 2024
 date: 2024-05-13

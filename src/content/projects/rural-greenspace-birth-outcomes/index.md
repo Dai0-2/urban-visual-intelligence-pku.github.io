@@ -2,7 +2,7 @@
 title:
   en: "Measuring Greenspace in Rural Areas for Studies of Birth Outcomes: A Comparison of Street View Data and Satellite Data"
 short: Rural greenspace
-theme: sustainability
+theme: sensing
 type: paper
 year: 2024
 date: 2024-03-28

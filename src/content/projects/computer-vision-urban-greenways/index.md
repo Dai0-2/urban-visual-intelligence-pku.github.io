@@ -1,7 +1,7 @@
 ---
 title:
   en: "The Impact Mechanism of Urban Built Environment on Urban Greenways Based on Computer Vision"
-theme: sustainability
+theme: sensing
 type: paper
 year: 2024
 date: "2024-07-05"

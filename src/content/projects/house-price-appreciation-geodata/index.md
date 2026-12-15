@@ -1,7 +1,7 @@
 ---
 title:
   en: "Understanding house price appreciation using multi-source big geo-data and machine learning"
-theme: fusion
+theme: sensing
 type: paper
 year: 2021
 date: "2021-12"

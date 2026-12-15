@@ -1,7 +1,7 @@
 ---
 title:
   en: "Mapping the exposure to solar radiation on urban street canyon using street view images, deep learning, and spatial syntax"
-theme: sustainability
+theme: climate
 type: paper
 year: 2026
 date: "2026-06-18"

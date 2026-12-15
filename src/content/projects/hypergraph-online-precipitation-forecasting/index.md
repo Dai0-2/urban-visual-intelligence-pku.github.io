@@ -1,7 +1,7 @@
 ---
 title:
   en: "Spatio-Temporal Dynamic Hypergraph Neural Network for Large-Scale Long-Term Online Precipitation Forecasting"
-theme: mobility
+theme: climate
 type: paper
 year: 2026
 date: "2026"

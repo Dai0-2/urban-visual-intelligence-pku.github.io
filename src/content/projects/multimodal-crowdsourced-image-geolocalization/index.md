@@ -1,7 +1,7 @@
 ---
 title:
   en: "Crowd-sourced images geo-localization method based on multi-modal deep learning"
-theme: fusion
+theme: geoagent
 type: paper
 year: 2025
 date: "2025-03-18"

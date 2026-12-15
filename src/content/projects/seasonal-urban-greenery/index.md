@@ -2,7 +2,7 @@
 title:
   en: "Estimating seasonal urban greenery with street view and satellite imagery: a cross-season weight regression approach"
 short: CSWR
-theme: perception
+theme: sensing
 type: paper
 year: 2026
 date: 2026-09-21

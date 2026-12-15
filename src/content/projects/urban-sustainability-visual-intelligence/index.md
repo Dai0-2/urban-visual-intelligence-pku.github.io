@@ -2,7 +2,7 @@
 title:
   en: "Advancing urban sustainability with visual intelligence"
 short: Visual intelligence
-theme: sustainability
+theme: sensing
 type: paper
 year: 2026
 date: 2026-07-30

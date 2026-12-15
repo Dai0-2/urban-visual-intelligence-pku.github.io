@@ -1,7 +1,7 @@
 ---
 title:
   en: "Representation learning for geospatial data"
-theme: fusion
+theme: foundation
 type: paper
 year: 2025
 date: "2025-09-17"

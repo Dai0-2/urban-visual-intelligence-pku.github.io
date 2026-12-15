@@ -2,7 +2,7 @@
 title:
   en: "UrbanAlign: Post-hoc Semantic Calibration for VLM-Human Preference Alignment"
 short: UrbanAlign
-theme: perception
+theme: foundation
 type: paper
 year: 2026
 date: 2026-09-10

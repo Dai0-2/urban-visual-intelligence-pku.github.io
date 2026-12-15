@@ -2,7 +2,7 @@
 title:
   en: "Worldwide rooftop photovoltaic electricity generation may mitigate global warming"
 short: Rooftop PV
-theme: sustainability
+theme: climate
 type: paper
 year: 2025
 date: 2025-03-07

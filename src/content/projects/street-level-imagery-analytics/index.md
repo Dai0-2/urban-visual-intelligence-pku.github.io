@@ -1,7 +1,7 @@
 ---
 title:
   en: "Street-level imagery analytics and applications"
-theme: perception
+theme: sensing
 type: paper
 year: 2023
 date: "2023-05"

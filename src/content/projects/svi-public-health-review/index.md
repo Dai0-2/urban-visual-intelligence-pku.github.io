@@ -1,7 +1,7 @@
 ---
 title:
   en: "A review of urban physical environment sensing using street view imagery in public health studies"
-theme: sustainability
+theme: sensing
 type: paper
 year: 2020
 date: "2020-07-02"

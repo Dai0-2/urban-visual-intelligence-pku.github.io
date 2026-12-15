@@ -2,7 +2,7 @@
 title:
   en: "Enhancing the Understanding of Urban Street Perception With LLMs and Street View Imagery"
 short: West Lake streets
-theme: foundation
+theme: perception
 type: paper
 year: 2026
 date: 2026-05-04

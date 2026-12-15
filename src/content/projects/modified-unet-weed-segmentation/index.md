@@ -1,7 +1,7 @@
 ---
 title:
   en: "A modified U-Net with a specific data argumentation method for semantic segmentation of weed images in the field"
-theme: sustainability
+theme: foundation
 type: paper
 year: 2021
 date: "2021-08"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Near-real-time monitoring of global ocean carbon sink based on CNN"
-theme: sustainability
+theme: climate
 type: paper
 year: 2025
 date: "2025-01-20"

@@ -2,7 +2,7 @@
 title:
   en: "A Decade of PhotoMappers: A Longitudinal Study of Crowdsourced Disaster Photos Geolocalization with Vision-Language Models and Geospatial Reasoning"
 short: PhotoMappers
-theme: fusion
+theme: geoagent
 type: paper
 year: 2026
 date: 2026-10-11

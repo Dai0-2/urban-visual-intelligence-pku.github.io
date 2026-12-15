@@ -2,7 +2,7 @@
 title:
   en: "Urban flood resilience assessment and driving effects exploration: A case study of the Beijing-Tianjin-Hebei urban agglomeration"
 short: Flood resilience
-theme: sustainability
+theme: climate
 type: paper
 year: 2025
 date: 2025-05-26

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Vectorized rooftop area data for 90 cities in China"
-theme: fusion
+theme: sensing
 type: paper
 year: 2022
 date: "2022-03-02"

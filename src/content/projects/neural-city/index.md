@@ -2,7 +2,7 @@
 title:
   en: "The Neural City: A next-generation spatio-temporal intelligence paradigm for urban holistic governance"
 short: Neural City
-theme: foundation
+theme: sensing
 type: paper
 year: 2025
 date: 2025-10-25

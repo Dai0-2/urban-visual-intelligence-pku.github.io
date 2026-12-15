@@ -1,7 +1,7 @@
 ---
 title:
   en: "Decoding the spatiotemporal dynamics and driving mechanisms of ecological resilience in the Beijing-Tianjin-Hebei urban agglomeration: A deep learning approach"
-theme: sustainability
+theme: climate
 type: paper
 year: 2025
 date: "2025-06"

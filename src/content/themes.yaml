@@ -1,56 +1,55 @@
 # Research themes. Every project points to one of these ids.
-# Draft names; confirm with the PI before launch.
-- id: agent
-  code: T5
-  order: 5
-  name:
-    en: Agents & Agentic RL
-    zh: 智能体与智能体强化学习
-  description:
-    en: Agents that learn to search, reason and verify evidence through tool use and reinforcement learning.
-    zh: 通过工具调用与强化学习，探索证据搜索、推理与验证的智能体方法。
-- id: perception
+- id: foundation
   code: T1
   order: 1
   name:
-    en: Street-level Perception
-    zh: 街景感知与城市感受
+    en: Multimodal Foundation & Generative Models
+    zh: 多模态基础与生成模型
   description:
-    en: Measuring how places look and feel from street-view imagery.
-    zh: 基于街景影像度量城市空间的物质特征与人的感受。
-- id: foundation
+    en: Vision-language, generative, and representation models that interpret, align, embed, and synthesize remote-sensing and urban imagery.
+    zh: 面向遥感与城市影像理解、对齐、表征与合成的多模态基础模型和生成式模型。
+- id: geoagent
   code: T2
   order: 2
   name:
-    en: Foundation & Generative Models
-    zh: 多模态大模型与生成式模型
+    en: Geo-localization & Spatial Agents
+    zh: 地理定位与空间智能体
   description:
-    en: Multimodal LLMs and diffusion models that read, segment and synthesize remote sensing and urban imagery.
-    zh: 面向遥感与城市影像的理解、分割与生成的多模态大模型和扩散模型。
-- id: fusion
+    en: Cross-view visual geo-localization, evidence-seeking tool-use agents, and reinforcement-learning navigation that localize imagery and reason in geographic space.
+    zh: 融合跨视角视觉地理定位、证据检索验证智能体与具身强化学习导航的地理空间推理方法。
+- id: sensing
   code: T3
   order: 3
   name:
-    en: Multi-view Representation
-    zh: 街景—遥感多视角表征
+    en: Urban Sensing & Physical Mapping
+    zh: 城市多源观测与制图
   description:
-    en: Joint representations from satellite, aerial and street views.
-    zh: 融合卫星、航空与街景视角的城市空间表征。
-- id: sustainability
+    en: Multi-source urban observation and city-to-global mapping of physical built-environment attributes such as buildings, street trees, greenery, and street geometry.
+    zh: 综合街景、遥感、无人机与移动传感等多源观测，实现建筑、行道树、绿视与街道形态的大尺度精细制图。
+- id: perception
   code: T4
   order: 4
   name:
-    en: Energy & Sustainability
-    zh: 城市能源与可持续
+    en: Human-Centered Urban Perception
+    zh: 人本城市感知与体验
   description:
-    en: Rooftop solar, façades and climate resilience at city scale.
-    zh: 城市尺度的屋顶光伏、建筑立面与气候韧性研究。
+    en: Quantifying how people perceive and experience urban places—including safety, restoration, heritage, visual quality, and neighborhood renewal—using street-level imagery and language models.
+    zh: 结合街景影像与大语言模型，度量公众对城市安全、疗愈、遗产、视觉品质与微更新的主观感知与场所体验。
 - id: mobility
+  code: T5
+  order: 5
+  name:
+    en: Urban Mobility & Spatial Dynamics
+    zh: 城市流动与时空动态
+  description:
+    en: Modeling human mobility, origin-destination flows, urban vitality, active travel, and equitable spatial access to transit and public services.
+    zh: 面向人类出行、OD流、城市活力、慢行交通及公共服务空间可达性与公平性的时空建模分析。
+- id: climate
   code: T6
   order: 6
   name:
-    en: Urban Mobility & Spatio-temporal Prediction
-    zh: 城市流动与时空预测
+    en: Urban Energy, Climate & Resilience
+    zh: 城市能源、气候与韧性
   description:
-    en: Modeling and forecasting human mobility, traffic and other urban dynamics in space and time.
-    zh: 面向人类出行、交通与城市动态的时空建模与预测。
+    en: Assessing urban renewable energy, building decarbonization, microclimate cooling, air quality, and resilience to climate and environmental hazards.
+    zh: 研究城市可再生能源、建筑低碳转型、微气候热环境与空气质量，以及气候与环境灾害韧性。

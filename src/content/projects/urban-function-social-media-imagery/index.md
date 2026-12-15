@@ -1,7 +1,7 @@
 ---
 title:
   en: "Urban function recognition by integrating social media and street-level imagery"
-theme: fusion
+theme: sensing
 type: paper
 year: 2020
 date: "2020-07-15"

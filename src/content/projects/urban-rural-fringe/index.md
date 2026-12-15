@@ -2,7 +2,7 @@
 title:
   en: "A Transformer-Based Multimodal Model for Urban–Rural Fringe Identification"
 short: Urban-rural fringe
-theme: fusion
+theme: sensing
 type: paper
 year: 2024
 date: 2024-08

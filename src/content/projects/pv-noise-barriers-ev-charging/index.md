@@ -1,7 +1,7 @@
 ---
 title:
   en: "Integrating photovoltaic noise barriers and electric vehicle charging stations for sustainable city transportation"
-theme: sustainability
+theme: climate
 type: paper
 year: 2024
 date: "2024-01"

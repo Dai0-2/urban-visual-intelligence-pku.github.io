@@ -1,7 +1,7 @@
 ---
 title:
   en: "Association between neighborhood aesthetics and childhood obesity"
-theme: sustainability
+theme: perception
 type: paper
 year: 2020
 date: "2020-07-28"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Street view images help to reveal the impact of noisy environments on the survival duration of stroke patients"
-theme: sustainability
+theme: climate
 type: paper
 year: 2025
 date: "2025-09-26"

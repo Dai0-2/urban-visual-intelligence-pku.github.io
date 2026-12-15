@@ -1,7 +1,7 @@
 ---
 title:
   en: "Iterative integration of deep learning in hybrid Earth surface system modelling"
-theme: fusion
+theme: foundation
 type: paper
 year: 2023
 date: "2023-07-11"

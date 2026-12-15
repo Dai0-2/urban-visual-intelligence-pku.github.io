@@ -1,7 +1,7 @@
 ---
 title:
   en: "Inferring socioeconomic environment from built environment characteristics based street view images: An approach of Seq2Seq method"
-theme: fusion
+theme: foundation
 type: paper
 year: 2023
 date: "2023-09"

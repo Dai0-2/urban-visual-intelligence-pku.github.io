@@ -31,6 +31,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
 ---
 
 <Base lang={lang}>
+  <div class="first">
   <section class="hero">
     <div class="wrap">
       <p class="eyebrow">{t('site.affiliation')}</p>
@@ -66,6 +67,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       </div>
     </div>
   </section>
+  </div>
 
   <section class="section" id="projects">
     <div class="wrap">
@@ -306,6 +308,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
 <style>
   .hero { padding-block: 28px 0; }
   .hero + .section { padding-top: 40px; }
+  /* Hero and research themes fill the first screen; the next section starts below the fold. */
+  .first { min-height: calc(100svh - 61px); }
   .hero h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; margin-top: 8px; }
   .lede { font-size: 17px; color: var(--muted); margin: 12px 0 0; }
   .stats {

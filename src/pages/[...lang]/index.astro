@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
 import PersonCard from '../../components/PersonCard.astro';
 import { getLang, href, langParams, pick, useT } from '../../i18n';
-import { getPeople, getProjects, getThemes, projectsOf, roleOrder } from '../../lib/data';
+import { altName, getPeople, getProjects, getThemes, projectsOf, roleOrder } from '../../lib/data';
 
 export function getStaticPaths() {
   return langParams;
@@ -126,7 +126,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
               <p class="eyebrow">{t('role.pi')}</p>
               <h3>
                 <a href={href(lang, `/team/${pi.id}/`)}>{pick(pi.data.name, lang)}</a>
-                <small>{lang === 'zh' ? pi.data.name.en : pi.data.name.zh}</small>
+                <small>{altName(pi, lang)}</small>
               </h3>
               {pi.data.title && <p class="role">{pick(pi.data.title, lang)}</p>}
               {pi.data.bio && <p>{pick(pi.data.bio, lang)}</p>}

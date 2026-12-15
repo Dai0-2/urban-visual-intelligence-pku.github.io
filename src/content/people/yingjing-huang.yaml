@@ -5,3 +5,9 @@ role: alumni
 title:
   en: PhD (alumna)
   zh: 博士（已毕业）
+interests:
+  en: Geospatial representation learning; responsible GeoAI; urban visual AI
+avatar: ./avatars/yingjing-huang.jpg
+email: yingjing.huang@univie.ac.at
+links:
+  homepage: https://yingjinghuang.github.io

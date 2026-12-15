@@ -4,3 +4,27 @@
   text:
     en: The new lab website is online.
     zh: 实验室新网站上线。
+- id: 2026-10-arborverse
+  date: 2026-10-21
+  text:
+    en: "ArborVerse, a dataset for fine-grained classification of millions of urban trees worldwide, is out in ESSD Discussions."
+    zh: 全球城市树种细粒度分类数据集 ArborVerse 在 ESSD Discussions 发布。
+  link: https://doi.org/10.5194/essd-2026-380
+- id: 2026-11-bmat
+  date: 2026-11-10
+  text:
+    en: "BMAT, a footprint-level building facade material dataset for 73 major cities, is published in Earth System Science Data."
+    zh: 覆盖全球 73 座城市的建筑立面材质数据集 BMAT 发表于 Earth System Science Data。
+  link: https://doi.org/10.5194/essd-18-8191-2026
+- id: 2026-11-llm-urban-perception
+  date: 2026-11-23
+  text:
+    en: "Our paper on transferring group knowledge from LLMs to urban perception is published in Cities."
+    zh: "论文《Transferring group knowledge from LLMs: The case of urban perception》发表于 Cities。"
+  link: https://doi.org/10.1016/j.cities.2026.107745
+- id: 2026-12-geobanana
+  date: 2026-12-13
+  text:
+    en: "GeoBanana, a unified generative model for remote sensing perception, is released on arXiv."
+    zh: 遥感统一生成式感知模型 GeoBanana 在 arXiv 发布。
+  link: https://arxiv.org/abs/2612.20380

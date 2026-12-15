@@ -269,7 +269,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
 
     const shown = rows.filter((r) => !r.hidden);
     const measure = document.createElement('div');
-    measure.className = 'col';
+    measure.className = 'col measure';
     measure.append(...shown);
     track.replaceChildren(measure, stash);
     stash.append(...rows.filter((r) => r.hidden));
@@ -364,6 +364,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       el.append(...col.map((i) => shown[i]));
       return el;
     });
+    // The last column may be short; it keeps its cards at their own height.
+    if (els.length > 1) els[els.length - 1].classList.add('last');
     track.replaceChildren(...els, stash);
     updateArrows();
   }
@@ -577,7 +579,12 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   }
   .track > :global(article) { flex: none; width: 360px; scroll-snap-align: start; }
   /* Columns are made by the script, so they carry no Astro scope attribute: hence :global. */
-  .track > :global(.col) { flex: none; width: 360px; min-height: var(--col-h); display: flex; flex-direction: column; gap: 16px; scroll-snap-align: start; }
+  .track > :global(.col) { flex: none; width: 360px; height: var(--col-h); display: flex; flex-direction: column; gap: 16px; scroll-snap-align: start; }
+  /* Cards stretch so every column ends on the same line; the few spare pixels left after
+     whole abstract lines open up above the members row. */
+  .track > :global(.col > article) { flex: 1 0 auto; }
+  .track > :global(.col.measure), .track > :global(.col.last) { height: auto; }
+  .track > :global(.col.measure > article), .track > :global(.col.last > article) { flex: none; }
   .track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
   .track.dragging :global(a) { pointer-events: none; }
   .car-nav { display: flex; gap: 8px; margin-left: auto; }

@@ -29,6 +29,7 @@ export function pick(field: Localized | undefined, lang: Lang): string {
 const ui = {
   zh: {
     'site.name': '城市视觉智能实验室',
+    'site.pku': '北京大学',
     'site.affiliation': '北京大学 · 遥感与地理信息系统研究所',
     'site.description': '北京大学城市视觉智能实验室：用街景、遥感影像与人工智能研究城市。',
     'nav.research': '研究方向',
@@ -105,6 +106,7 @@ const ui = {
   },
   en: {
     'site.name': 'Urban Visual Intelligence Lab',
+    'site.pku': 'Peking University',
     'site.affiliation': 'Peking University · Institute of Remote Sensing and GIS',
     'site.description':
       'Urban Visual Intelligence Lab at Peking University studies cities with street-level imagery, remote sensing and AI.',

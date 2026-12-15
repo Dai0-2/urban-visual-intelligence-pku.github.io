@@ -62,7 +62,8 @@ const nav = [
         <nav aria-label={lang === 'zh' ? '主导航' : 'Main'}>
           <ul class="nav">
             {
-              // Every section link puts its heading at --anchor-top, 30px below this header.
+              // Section links put their heading at --anchor-top, 30px below this header; Research
+              // (#research, the first screen) opens the page at the very top.
               nav.map(([id, label]) => <li><a href={`${home}#${id}`}>{label}</a></li>)
             }
           </ul>

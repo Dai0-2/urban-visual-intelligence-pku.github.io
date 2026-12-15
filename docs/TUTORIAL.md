@@ -8,16 +8,16 @@
 
 | 做法 | 需要准备 | 适合 |
 | --- | --- | --- |
-| A. 让 Claude Code 帮你做 | Claude Code、本地 clone | 推荐，最省事 |
+| A. 让 Claude Code 或 Codex 帮你做 | Claude Code 或 Codex、本地 clone | 推荐，最省事 |
 | B. 在 GitHub 网页上直接改 | 只要一个 GitHub 账号 | 不想装环境 |
 | C. 本地手动改 | Git、Node.js 22+ | 想先在本地预览 |
 
-## A. 让 Claude Code 帮你做
+## A. 让 Claude Code 或 Codex 帮你做
 
 ```bash
 git clone git@github.com:Urban-Visual-Intelligence-PKU/urban-visual-intelligence-pku.github.io.git
 cd urban-visual-intelligence-pku.github.io
-claude
+claude   # 或 codex
 ```
 
 然后直接说需求，例如：

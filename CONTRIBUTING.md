@@ -4,7 +4,7 @@
 
 > 第一次操作可以先看 [docs/TUTORIAL.md](docs/TUTORIAL.md) 的分步教程（含 GitHub 网页操作）。
 >
-> 用 Claude Code 的同学可以直接说「帮我把这篇论文加到实验室主页」，项目自带的 `add-lab-content` skill 会按本文档一步步带你完成。
+> 用 Claude Code 或 Codex 的同学可以直接说「帮我把这篇论文加到实验室主页」，项目自带的 `add-lab-content` skill 会按本文档一步步带你完成。
 
 ## 网站是怎么组织的
 

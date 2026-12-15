@@ -1,5 +1,12 @@
 name:
-  en: Ruiqi Wang
+  en: Riki Wang
   zh: 汪瑞琦
 role: phd
 enrollmentYear: 2027
+interests:
+  en: Urban computing
+  zh: 城市计算
+avatar: ./avatars/ruiqi-wang.jpg
+email: riki20040308@gmail.com
+links:
+  github: https://github.com/rikirikirikiriki

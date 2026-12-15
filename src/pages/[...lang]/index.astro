@@ -183,7 +183,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
             pi?.data.email && (
               <p class="mail-row">
                 <span class="mail">{pi.data.email}</span>
-                <button class="copy" type="button" data-copy={pi.data.email.replace('(at)', '@')} data-done={t('join.copied')}>
+                <button class="copy" type="button" data-copy={pi.data.email} data-done={t('join.copied')}>
                   {t('join.copy')}
                 </button>
               </p>

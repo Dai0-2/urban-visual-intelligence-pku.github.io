@@ -82,7 +82,10 @@ const nav = [
       <div class="wrap">
         <span>© {new Date().getFullYear()} {t('site.name')} · {lang === 'zh' ? '北京大学' : 'Peking University'}</span>
         <span>{t('footer.address')}</span>
-        <a href="https://github.com/Urban-Visual-Intelligence-PKU">GitHub</a>
+        <span class="foot-end">
+          <a href="https://github.com/Urban-Visual-Intelligence-PKU">GitHub</a>
+          <span>{t('footer.credit')}</span>
+        </span>
       </div>
     </footer>
   </body>
@@ -151,4 +154,5 @@ const nav = [
     color: var(--muted);
   }
   .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }
+  .foot-end { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 </style>

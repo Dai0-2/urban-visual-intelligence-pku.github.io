@@ -2,7 +2,7 @@
 title:
   en: "Simultaneous extraction of spatial and attributional building information across large-scale urban landscapes from high-resolution satellite imagery"
 short: MT-BR
-theme: sustainability
+theme: sensing
 type: paper
 year: 2024
 date: 2024-04-04

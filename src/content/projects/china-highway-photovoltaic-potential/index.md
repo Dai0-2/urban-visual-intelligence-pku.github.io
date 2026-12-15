@@ -1,7 +1,7 @@
 ---
 title:
   en: "Quantifying the photovoltaic potential of highways in China"
-theme: sustainability
+theme: climate
 type: paper
 year: 2022
 date: "2022-10"

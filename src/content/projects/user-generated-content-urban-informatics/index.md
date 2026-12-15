@@ -1,7 +1,7 @@
 ---
 title:
   en: "User-Generated Content: A Promising Data Source for Urban Informatics"
-theme: fusion
+theme: sensing
 type: paper
 year: 2021
 date: "2021"

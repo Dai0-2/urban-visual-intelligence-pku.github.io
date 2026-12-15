@@ -3,7 +3,7 @@ title:
   en: "Evolution of Urban Street Greening Structure Based on Time Series Street View Data: A Case Study of the Central Urban Area of Shanghai"
   zh: "基于时序街景数据的城市街道绿化结构演变——以上海市中心城区为例"
 short: Shanghai greenery
-theme: perception
+theme: sensing
 type: paper
 year: 2024
 date: 2024-09-10

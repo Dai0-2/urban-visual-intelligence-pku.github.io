@@ -2,7 +2,7 @@
 title:
   en: "Decoding urban green spaces: Deep learning and google street view measure greening structures"
 short: S-G-S-S
-theme: perception
+theme: sensing
 type: paper
 year: 2023
 date: 2023-08-04

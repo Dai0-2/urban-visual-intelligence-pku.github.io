@@ -1,7 +1,7 @@
 ---
 title:
   en: "Typeface Reveals Spatial Economical Patterns"
-theme: perception
+theme: sensing
 type: paper
 year: 2019
 date: "2019-11-04"

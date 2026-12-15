@@ -1,7 +1,7 @@
 ---
 title:
   en: "Assessing the relationship between urban park spatial features and physical activity levels in Residents: A spatial analysis Utilizing drone remote sensing"
-theme: sustainability
+theme: mobility
 type: paper
 year: 2024
 date: "2024-09"

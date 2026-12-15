@@ -1,7 +1,7 @@
 ---
 title:
   en: "Human-Centered Computer Vision for Urban Sensing"
-theme: perception
+theme: sensing
 type: paper
 year: 2025
 date: "2025"

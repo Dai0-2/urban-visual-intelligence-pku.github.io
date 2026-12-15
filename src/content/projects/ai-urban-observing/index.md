@@ -2,7 +2,7 @@
 title:
   en: "How will ai transform urban observing, sensing, imaging, and mapping?"
 short: AI urban observing
-theme: fusion
+theme: sensing
 type: paper
 year: 2024
 date: 2024-11-28

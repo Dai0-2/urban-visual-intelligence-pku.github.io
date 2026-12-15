@@ -1,7 +1,7 @@
 ---
 title:
   en: "Toward precision urban resilience: Integrating multimodal large language models with spatial analytics for fire risk governance"
-theme: foundation
+theme: climate
 type: paper
 year: 2026
 date: "2026-12"

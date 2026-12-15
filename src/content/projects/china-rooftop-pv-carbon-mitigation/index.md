@@ -1,7 +1,7 @@
 ---
 title:
   en: "Carbon mitigation potential afforded by rooftop photovoltaic in China"
-theme: sustainability
+theme: climate
 type: paper
 year: 2023
 date: "2023-04-24"

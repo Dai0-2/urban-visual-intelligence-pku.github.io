@@ -2,7 +2,7 @@
 title:
   en: "Evaluating Urban Greenery Through the Front-Facing Street View Imagery: Insights from a Nanjing Case Study"
 short: FFGVI
-theme: perception
+theme: sensing
 type: paper
 year: 2025
 date: 2025-07-24

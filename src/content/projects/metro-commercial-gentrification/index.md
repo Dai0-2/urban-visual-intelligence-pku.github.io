@@ -2,7 +2,7 @@
 title:
   en: "Commercial gentrification of metro catchment: Lenses of subjective perception and objective nighttime light"
 short: Metro gentrification
-theme: mobility
+theme: perception
 type: paper
 year: 2025
 date: 2025-02-08

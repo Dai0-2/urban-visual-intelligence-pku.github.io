@@ -2,7 +2,7 @@
 title:
   en: "Assessment and optimization of photovoltaic planning incorporating energy, environmental, and economic benefits at urban residential block scale"
 short: Block PV & storage
-theme: sustainability
+theme: climate
 type: paper
 year: 2025
 date: 2025-11-01

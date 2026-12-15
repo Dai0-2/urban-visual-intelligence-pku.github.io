@@ -2,7 +2,7 @@
 title:
   en: "Intelligent Computational Representation of Urban Imagery"
   zh: "城市影像的智能计算表征"
-theme: fusion
+theme: foundation
 type: paper
 year: 2026
 date: "2026-01"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Urban visual intelligence: Uncovering hidden city profiles with street view images"
-theme: perception
+theme: sensing
 type: paper
 year: 2023
 date: "2023-06-26"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Rapid Identification and Prediction of Cadmium-Lead Cross-Stress of Different Stress Levels in Rice Canopy Based on Visible and Near-Infrared Spectroscopy"
-theme: sustainability
+theme: sensing
 type: paper
 year: 2020
 date: "2020-02-02"

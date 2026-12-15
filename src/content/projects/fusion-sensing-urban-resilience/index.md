@@ -1,7 +1,7 @@
 ---
 title:
   en: "Fusion sensing for urban resilience"
-theme: fusion
+theme: sensing
 type: paper
 year: 2026
 date: "2026-07"

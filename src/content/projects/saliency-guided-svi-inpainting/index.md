@@ -1,7 +1,7 @@
 ---
 title:
   en: "A saliency-guided street view image inpainting framework for efficient last-meters wayfinding"
-theme: perception
+theme: geoagent
 type: paper
 year: 2023
 date: "2023-01"

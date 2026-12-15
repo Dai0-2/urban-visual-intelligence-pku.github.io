@@ -1,7 +1,7 @@
 ---
 title:
   en: "Representing place locales using scene elements"
-theme: perception
+theme: sensing
 type: paper
 year: 2018
 date: "2018-09"

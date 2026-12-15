@@ -2,7 +2,7 @@
 title:
   en: "Building façade photovoltaics enhance global climate resilience"
 short: Façade PV
-theme: sustainability
+theme: climate
 type: paper
 year: 2026
 date: 2026-03-27

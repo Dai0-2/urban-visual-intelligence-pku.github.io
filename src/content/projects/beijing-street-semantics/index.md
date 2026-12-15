@@ -3,7 +3,7 @@ title:
   en: "Research on Large Language Model Driven Street Space Perception Evaluation and Semantic Mining Method"
   zh: "大语言模型驱动的街道空间感知评价与语义挖掘方法研究"
 short: Street semantics
-theme: foundation
+theme: perception
 type: paper
 year: 2026
 date: 2026-03-25

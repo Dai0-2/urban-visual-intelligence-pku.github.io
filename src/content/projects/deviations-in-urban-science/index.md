@@ -1,7 +1,7 @@
 ---
 title:
   en: "What Can We Learn from “Deviations” in Urban Science?"
-theme: fusion
+theme: sensing
 type: paper
 year: 2022
 date: "2022"

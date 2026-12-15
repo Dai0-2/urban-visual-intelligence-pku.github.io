@@ -1,7 +1,7 @@
 ---
 title:
   en: "Smart curbs: Measuring street activities in real-time using computer vision"
-theme: mobility
+theme: sensing
 type: paper
 year: 2023
 date: "2023-06"

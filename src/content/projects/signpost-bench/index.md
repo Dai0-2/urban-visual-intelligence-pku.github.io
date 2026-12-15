@@ -2,7 +2,7 @@
 title:
   en: "SIGNPOST-Bench: Benchmarking Text-Vision Conflict Resolution in Multimodal Large Language Models"
 short: SIGNPOST-Bench
-theme: foundation
+theme: geoagent
 type: paper
 year: 2026
 date: 2026-08-04

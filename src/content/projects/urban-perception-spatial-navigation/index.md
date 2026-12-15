@@ -1,7 +1,7 @@
 ---
 title:
   en: "Understanding Cities through the Lens of Spatial Navigation"
-theme: perception
+theme: geoagent
 type: paper
 year: 2026
 date: "2026-06-30"

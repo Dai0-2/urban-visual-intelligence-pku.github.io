@@ -1,7 +1,7 @@
 ---
 title:
   en: "Understanding Place Characteristics in Geographic Contexts through Graph Convolutional Neural Networks"
-theme: fusion
+theme: foundation
 type: paper
 year: 2020
 date: "2020-01-27"

@@ -2,7 +2,7 @@
 title:
   en: "Deciphering exterior: building energy efficiency prediction with emerging urban big data"
 short: Building energy
-theme: sustainability
+theme: climate
 type: paper
 year: 2026
 date: 2026-02-04

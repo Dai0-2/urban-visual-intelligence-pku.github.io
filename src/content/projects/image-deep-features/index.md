@@ -2,7 +2,7 @@
 title:
   en: "Measuring urban physical environments using image deep features"
 short: Image deep features
-theme: perception
+theme: sensing
 type: paper
 year: 2025
 date: 2025-07-02

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Understanding building energy efficiency with administrative and emerging urban big data by deep learning in Glasgow"
-theme: sustainability
+theme: climate
 type: paper
 year: 2022
 date: "2022-10"

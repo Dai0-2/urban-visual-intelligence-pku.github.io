@@ -2,7 +2,7 @@
 title:
   en: "BMAT: a footprint-level building facade material dataset for 73 major cities worldwide"
 short: BMAT
-theme: sustainability
+theme: sensing
 type: dataset
 year: 2026
 date: 2026-11-10

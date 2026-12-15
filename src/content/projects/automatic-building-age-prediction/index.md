@@ -1,7 +1,7 @@
 ---
 title:
   en: "Automatic Building Age Prediction from Street View Images"
-theme: perception
+theme: sensing
 type: paper
 year: 2021
 date: "2021-11-17"

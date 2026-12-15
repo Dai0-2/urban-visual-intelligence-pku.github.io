@@ -1,7 +1,7 @@
 ---
 title:
   en: "Automated external defibrillator location selection considering myocardial infarction risk and medical resources"
-theme: sustainability
+theme: mobility
 type: paper
 year: 2024
 date: "2024-08-06"

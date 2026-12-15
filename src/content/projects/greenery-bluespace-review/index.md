@@ -2,7 +2,7 @@
 title:
   en: "From space to street: A systematic review of the associations between visible greenery and bluespace in street view imagery and mental health"
 short: Greenery & mental health
-theme: sustainability
+theme: perception
 type: paper
 year: 2024
 date: 2024-10-22

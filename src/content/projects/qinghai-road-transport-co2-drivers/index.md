@@ -1,7 +1,7 @@
 ---
 title:
   en: "Identifying the Key Determinants of Road Transport CO2 Emissions in a High-Altitude Region: Evidence from Qinghai, China"
-theme: sustainability
+theme: climate
 type: paper
 year: 2026
 date: "2026-06-30"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Mapping Human Activity Volumes Through Remote Sensing Imagery"
-theme: fusion
+theme: mobility
 type: paper
 year: 2020
 date: "2020"

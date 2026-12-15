@@ -2,7 +2,7 @@
 title:
   en: "A multi-view graph neural network for building age prediction"
 short: BAPN
-theme: sustainability
+theme: sensing
 type: paper
 year: 2024
 date: 2024-11-07

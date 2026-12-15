@@ -1,7 +1,7 @@
 ---
 title:
   en: "Towards Cartographic Knowledge Encoding with Deep Learning: A Case Study of Building Generalization"
-theme: fusion
+theme: foundation
 type: paper
 year: 2020
 date: "2020"

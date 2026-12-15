@@ -2,7 +2,7 @@
 title:
   en: "UAV-based built environment perception: Progress, challenges, prospects, and regulatory contexts"
 short: UAV perception review
-theme: perception
+theme: sensing
 type: paper
 year: 2026
 date: 2026-05-25

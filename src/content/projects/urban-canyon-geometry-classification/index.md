@@ -1,7 +1,7 @@
 ---
 title:
   en: "Classification and mapping of urban canyon geometry using Google Street View images and deep multitask learning"
-theme: perception
+theme: sensing
 type: paper
 year: 2020
 date: "2020-01"

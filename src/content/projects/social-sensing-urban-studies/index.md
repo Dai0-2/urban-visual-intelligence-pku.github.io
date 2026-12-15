@@ -1,7 +1,7 @@
 ---
 title:
   en: "Methods of Social Sensing for Urban Studies"
-theme: fusion
+theme: sensing
 type: paper
 year: 2021
 date: "2021-09-30"

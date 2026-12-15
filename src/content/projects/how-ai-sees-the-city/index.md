@@ -2,7 +2,7 @@
 title:
   en: "How AI Sees the City: Urban Visual Intelligence"
 short: How AI Sees the City
-theme: perception
+theme: sensing
 type: paper
 year: 2026
 date: 2026-07-23

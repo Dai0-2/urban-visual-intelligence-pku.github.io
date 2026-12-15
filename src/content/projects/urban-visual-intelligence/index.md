@@ -2,7 +2,7 @@
 title:
   en: "Urban Visual Intelligence: Studying Cities with Artificial Intelligence and Street-Level Imagery"
 short: Visual intelligence
-theme: perception
+theme: sensing
 type: paper
 year: 2024
 date: 2024-04-08

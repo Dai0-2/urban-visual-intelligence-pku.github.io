@@ -1,7 +1,7 @@
 ---
 title:
   en: "UPDExplainer: An interpretable transformer-based framework for urban physical disorder detection using street view imagery"
-theme: perception
+theme: sensing
 type: paper
 year: 2023
 date: "2023-10"

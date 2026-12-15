@@ -2,7 +2,7 @@
 title:
   en: "SpotAgent: Grounding Visual Geo-localization in Large Vision-Language Models through Agentic Reasoning"
 short: SpotAgent
-theme: agent
+theme: geoagent
 type: paper
 year: 2026
 date: 2026-02

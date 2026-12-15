@@ -1,7 +1,7 @@
 ---
 title:
   en: "A prototype-based metric-learning model for sea-ice type mapping from Sentinel-1 SAR and ancillary data"
-theme: fusion
+theme: foundation
 type: paper
 year: 2027
 date: "2027-01"

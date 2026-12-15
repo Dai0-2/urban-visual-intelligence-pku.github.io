@@ -1,7 +1,7 @@
 ---
 title:
   en: "Discovering place-informative scenes and objects using social media photos"
-theme: perception
+theme: sensing
 type: paper
 year: 2019
 date: "2019-03"

@@ -1,7 +1,7 @@
 ---
 title:
   en: "Sensing Population Distribution from Satellite Imagery Via Deep Learning:Model Selection, Neighboring Effects, and Systematic Biases"
-theme: fusion
+theme: sensing
 type: paper
 year: 2021
 date: "2021"

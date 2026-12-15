@@ -2,7 +2,7 @@
 title:
   en: "Multi-source geo-localization in urban built environments for crowd-sourced images by contrastive learning"
 short: MSGD geo-localization
-theme: fusion
+theme: geoagent
 type: paper
 year: 2025
 date: 2025-10-10

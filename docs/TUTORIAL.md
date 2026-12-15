@@ -70,7 +70,7 @@ claude   # 或 codex
     title:
       en: "GeoPix: A Multimodal Large Language Model for Pixel-level Image Understanding in Remote Sensing"   # 按论文原样，不加 [会议 年份] 前缀
     short: GeoPix            # 简称，显示在成员卡片上，最多 24 个字符
-    theme: foundation        # perception | foundation | fusion | sustainability | agent | mobility
+    theme: foundation        # foundation | geoagent | sensing | perception | mobility | climate
     type: paper              # paper | dataset | code | demo
     year: 2025
     date: 2025-05            # 发表日期，用于排序
@@ -141,7 +141,7 @@ git push -u origin add/ruizhe-ou-geopix
 | 报错里出现 | 原因 | 怎么改 |
 | --- | --- | --- |
 | `Project "xxx" lists members [yyy], but there is no src/content/people/<id>.yaml for them` | `members` 里的 id 写错了，或那位成员还没建文件 | 对照 `src/content/people/` 下的文件名修改 |
-| `Invalid content reference ... (field: theme)`，后面通常还跟着 `Cannot read properties of undefined` | `theme` 不是 themes.yaml 里的方向 id 之一 | 改成 `perception`、`foundation`、`fusion`、`sustainability`、`agent`、`mobility` 之一 |
+| `Invalid content reference ... (field: theme)`，后面通常还跟着 `Cannot read properties of undefined` | `theme` 不是 themes.yaml 里的方向 id 之一 | 改成 `foundation`、`geoagent`、`sensing`、`perception`、`mobility`、`climate` 之一 |
 | `images must be under 2 MB` | 图片太大 | 把宽度缩到 2000 像素以内再上传 |
 | `folder names must be lowercase words joined by hyphens` | 文件夹或文件名有大写、空格、下划线 | 改成 `street-view-safety` 这样的形式 |
 | `title.en: Required`（或其他字段的 `.en`） | 该文字字段缺英文 | 每个文字字段都要有 `en` |

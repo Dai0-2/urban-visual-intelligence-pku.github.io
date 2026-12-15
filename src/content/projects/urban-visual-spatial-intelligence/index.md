@@ -2,7 +2,7 @@
 title:
   en: "Urban visual-spatial intelligence: linking human and sensor perception for sustainable urban development"
 short: UVSI
-theme: perception
+theme: sensing
 type: paper
 year: 2025
 date: 2025-08-12

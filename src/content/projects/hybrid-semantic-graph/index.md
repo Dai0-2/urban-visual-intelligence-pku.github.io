@@ -2,7 +2,7 @@
 title:
   en: "Multi-level urban street representation with street-view imagery and hybrid semantic graph"
 short: Hybrid semantic graph
-theme: fusion
+theme: foundation
 type: paper
 year: 2024
 date: 2024-10-18

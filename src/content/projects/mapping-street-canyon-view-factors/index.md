@@ -1,7 +1,7 @@
 ---
 title:
   en: "Mapping sky, tree, and building view factors of street canyons in a high-density urban environment"
-theme: perception
+theme: sensing
 type: paper
 year: 2018
 date: "2018-04"

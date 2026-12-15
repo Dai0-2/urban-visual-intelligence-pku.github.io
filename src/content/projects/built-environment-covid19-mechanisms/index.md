@@ -1,7 +1,7 @@
 ---
 title:
   en: "Mechanisms influencing the factors of urban built environments and coronavirus disease 2019 at macroscopic and microscopic scales: The role of cities"
-theme: sustainability
+theme: climate
 type: paper
 year: 2023
 date: "2023-02-28"

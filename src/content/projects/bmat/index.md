@@ -7,8 +7,9 @@ type: dataset
 year: 2026
 date: 2026-11-10
 venue: Earth System Science Data
-authors: Hanyu Yin, Fan Zhang, Yuqing Wang, Lun Wu, Yu Liu
-members: [hanyu-yin, fan-zhang, yuqing-wang]
+# Full byline: Hanyu Yin, Fan Zhang, Yuqing Wang, Lun Wu, Yu Liu
+authors: Hanyu Yin, Yuqing Wang, Fan Zhang (仅列课题组作者，按组内展示顺序 / Lab authors only, in lab display order)
+members: [hanyu-yin, yuqing-wang, fan-zhang]
 summary:
   en: >-
     BMAT labels the dominant street-facing facade material of 22.09 million buildings in 73 major cities, inferred from

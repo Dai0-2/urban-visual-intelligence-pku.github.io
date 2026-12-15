@@ -3,3 +3,20 @@ name:
   zh: 汪雨晴
 role: master
 enrollmentYear: 2025
+interests:
+  en: Urban visual representation
+  zh: 城市视觉表征
+bio:
+  en: >-
+    I study urban visual representation under the supervision of Prof. Fan Zhang.
+    I investigate how agents learn spatial relationships from street-level imagery
+    and use visual cues to recognize places and navigate.
+  zh: >-
+    我在张帆研究员的指导下研究城市视觉表征，关注智能体如何从街景影像中学习地点之间的空间关系，并利用视觉线索辨认地点、规划路线。
+avatar: ./avatars/yuqing-wang.jpg
+email: yuqingwang25@stu.pku.edu.cn
+links:
+  homepage: https://wangsir1214.github.io/
+  github: https://github.com/wangsir1214
+  scholar: https://scholar.google.com/citations?user=8964DMQAAAAJ
+  orcid: https://orcid.org/0000-0003-0900-8220

@@ -45,3 +45,12 @@
   description:
     en: Rooftop solar, façades and climate resilience at city scale.
     zh: 城市尺度的屋顶光伏、建筑立面与气候韧性研究。
+- id: mobility
+  code: T6
+  order: 6
+  name:
+    en: Urban Mobility & Spatio-temporal Prediction
+    zh: 城市流动与时空预测
+  description:
+    en: Modeling and forecasting human mobility, traffic and other urban dynamics in space and time.
+    zh: 面向人类出行、交通与城市动态的时空建模与预测。

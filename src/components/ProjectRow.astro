@@ -10,8 +10,10 @@ interface Props {
   people: Person[];
   themes: Theme[];
   lang: Lang;
+  /** 'row' = wide list item (person pages); 'card' = vertical card for the home-page carousel. */
+  layout?: 'row' | 'card';
 }
-const { project, people, themes, lang } = Astro.props;
+const { project, people, themes, lang, layout = 'row' } = Astro.props;
 const t = useT(lang);
 const d = project.data;
 const theme = themes.find((th) => th.id === d.theme.id)!;
@@ -19,7 +21,7 @@ const members = membersOf(project, people);
 const url = href(lang, `/projects/${project.id}/`);
 ---
 
-<article class="row" data-theme={d.theme.id} data-type={d.type}>
+<article class:list={['row', { card: layout === 'card' }]} data-theme={d.theme.id} data-type={d.type}>
   <a class="fig" href={url} tabindex="-1" aria-hidden="true">
     <Image src={d.cover} alt="" width={560} />
   </a>
@@ -83,4 +85,25 @@ const url = href(lang, `/projects/${project.id}/`);
   @media (max-width: 640px) {
     .row { grid-template-columns: 1fr; gap: 14px; }
   }
+
+  /* Card layout: figure on top, text below, fixed width set by the carousel. */
+  .row.card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .card .fig { align-self: stretch; }
+  .card h3 {
+    font-size: 16.5px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card .sum { font-size: 13.5px; }
+  .card .who { margin-top: auto; padding-top: 4px; font-size: 12.5px; }
 </style>

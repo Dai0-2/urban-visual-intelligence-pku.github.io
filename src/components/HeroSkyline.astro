@@ -302,17 +302,16 @@ gate.push(
 );
 parts.push(`<g transform="translate(170 ${G}) scale(0.6) translate(${-cx} ${-G})">${gate.join('')}</g>`);
 
-// Boya Pagoda, between the gate and the towers, also in names: a platform, the tall first
-// storey, thirteen close-set eaves tapering upwards, and the finial.
+// Boya Pagoda, between the gate and the towers, also in names. It is nearly straight-sided:
+// a plain first storey, thirteen close-set eaves of almost equal width, and a small pointed roof.
 const px = 100;
 const tier = (k: number) => G - 1 - PITCH * k;
-const pagodaBody = [1, 2, 3, 4].flatMap((k) => row(NL, px - 17, px + 17, tier(k)));
+const pagodaBody = [0, 1, 2].flatMap((k) => row(NL, px - 17, px + 17, tier(k)));
 const pagodaEaves = [
-  ...row(NU, px - 24, px + 24, tier(0)),
-  ...Array.from({ length: 13 }, (_, e) => row(NU, px - (23 - e * 1.08), px + (23 - e * 1.08), tier(5 + e))).flat(),
-  ...row(NU, px - 6, px + 6, tier(18)),
-  ...row(mark('/\\'), px - 3.5, px + 3.5, tier(19)),
-  ...row(mark('||'), px - 3.5, px + 3.5, tier(20)),
+  ...Array.from({ length: 13 }, (_, e) => row(NU, px - (22 - e * 0.25), px + (22 - e * 0.25), tier(3 + e))).flat(),
+  ...row(NU, px - 15, px + 15, tier(16)),
+  ...row(NU, px - 9, px + 9, tier(17)),
+  ...row(mark('/\\'), px - 3.5, px + 3.5, tier(18)),
 ];
 parts.push(
   `<g transform="translate(272 ${G}) scale(0.64) translate(${-px} ${-G})">${group(pagodaBody, MUTED, 400)}${group(pagodaEaves, INK, 600)}</g>`,

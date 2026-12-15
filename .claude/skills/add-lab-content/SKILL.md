@@ -72,6 +72,7 @@ Use the exact templates in `CONTRIBUTING.md`. Requirements:
 
 - Every user-facing text field is `{ en, zh }`; `en` is required, `zh` optional.
 - Quote titles that contain a colon.
+- Use the title exactly as published; no venue prefix such as `[NeurIPS 2026]` (the venue goes in `venue`).
 - `date` is `YYYY-MM` or `YYYY-MM-DD`.
 - Use `(at)` instead of `@` in emails.
 - Look at an existing project such as `src/content/projects/geopix/index.md` as a reference for formatting.

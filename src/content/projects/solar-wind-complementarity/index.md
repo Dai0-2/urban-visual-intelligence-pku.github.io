@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1038/s41586-026-10570-z
   code: https://doi.org/10.5281/zenodo.19079543
-featured: false
 ---

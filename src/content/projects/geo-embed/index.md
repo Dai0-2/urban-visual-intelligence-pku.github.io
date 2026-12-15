@@ -20,5 +20,4 @@ coverAlt:
   zh: "Geo-Embed 论文图 1：GeoMEB 与 Geo-Embed 通过共享多模态嵌入空间统一五类任务。"
 links:
   arxiv: https://arxiv.org/abs/2608.03826
-featured: false
 ---

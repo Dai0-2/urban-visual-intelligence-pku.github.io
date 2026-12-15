@@ -23,5 +23,4 @@ links:
   paper: https://doi.org/10.5194/essd-18-8191-2026
   code: https://github.com/yhyJoy/BMAT
   dataset: https://doi.org/10.6084/m9.figshare.31569370
-featured: false
 ---

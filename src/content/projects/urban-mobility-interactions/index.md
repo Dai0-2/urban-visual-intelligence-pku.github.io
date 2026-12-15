@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：ODIN 框架，结合时空 Transformer、时间分辨重力模型和解耦高斯混合模型，由流入/流出量预测 OD 流量。
 links:
   arxiv: https://arxiv.org/abs/2609.07349
-featured: false
 ---

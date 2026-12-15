@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：中国各地级市道路声屏障里程分布。
 links:
   paper: https://doi.org/10.1016/j.apenergy.2024.122839
-featured: false
 ---

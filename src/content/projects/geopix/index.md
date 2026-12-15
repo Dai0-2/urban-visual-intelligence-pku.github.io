@@ -24,5 +24,4 @@ links:
   paper: https://ieeexplore.ieee.org/document/10994415
   arxiv: https://arxiv.org/abs/2501.06828
   code: https://github.com/Norman-Ou/GeoPix
-featured: true
 ---

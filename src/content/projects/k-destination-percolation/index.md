@@ -22,5 +22,4 @@ links:
   paper: https://doi.org/10.1098/rsos.251865
   arxiv: https://arxiv.org/abs/2406.15185
   code: https://github.com/Mobility-Constant/Top-k-network
-featured: false
 ---

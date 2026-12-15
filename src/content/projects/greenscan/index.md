@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1109/jsen.2024.3397490
   arxiv: https://arxiv.org/abs/2312.14364
-featured: false
 ---

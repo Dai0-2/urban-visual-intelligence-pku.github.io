@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 1：STFT 模型结构，包括季节性编码、Tubelet 嵌入和 token 置换模块。"
 links:
   paper: https://doi.org/10.1016/j.inffus.2024.102293
-featured: false
 ---

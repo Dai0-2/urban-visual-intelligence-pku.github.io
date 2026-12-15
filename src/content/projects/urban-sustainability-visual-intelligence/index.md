@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：城市视觉数据通过观测、推断和干预三个层次支持可持续发展。
 links:
   paper: https://doi.org/10.1016/j.scib.2026.07.078
-featured: false
 ---

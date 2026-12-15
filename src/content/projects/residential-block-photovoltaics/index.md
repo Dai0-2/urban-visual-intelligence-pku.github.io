@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 4 对比了天津市河北区 15 个典型住宅街区屋顶和建筑立面的太阳能利用潜力模拟结果。"
 links:
   paper: https://doi.org/10.1016/j.scs.2025.106955
-featured: false
 ---

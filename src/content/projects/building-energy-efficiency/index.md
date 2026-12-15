@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1038/s42949-026-00348-7
   code: https://github.com/MaoranSun/Deciphering-Exterior
-featured: false
 ---

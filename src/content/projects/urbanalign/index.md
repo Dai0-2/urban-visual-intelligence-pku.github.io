@@ -23,5 +23,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1007/978-3-032-37132-4_18
   arxiv: https://arxiv.org/abs/2602.19442
-featured: false
 ---

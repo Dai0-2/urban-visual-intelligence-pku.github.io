@@ -22,5 +22,4 @@ coverAlt:
     论文图 1：三阶段流程，包括数据采集、基于 Sentinel-2 和街景图像的绿化提取，以及 CSWR 建模估算。
 links:
   paper: https://doi.org/10.1080/10095020.2026.2730047
-featured: false
 ---

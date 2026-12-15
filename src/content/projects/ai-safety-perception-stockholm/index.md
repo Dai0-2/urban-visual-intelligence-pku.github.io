@@ -22,5 +22,4 @@ coverAlt:
     论文图 2：一张斯德哥尔摩街景图像及其语义分割结果（建筑、天空、树木、道路、人行道等）。
 links:
   paper: https://doi.org/10.1093/bjc/azaf017
-featured: false
 ---

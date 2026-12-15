@@ -20,5 +20,4 @@ coverAlt:
   zh: "GeoBanana 论文图 2：联合监督微调、扩散强化学习与 Mixture-of-Transformers 架构。"
 links:
   arxiv: https://arxiv.org/abs/2612.20380
-featured: false
 ---

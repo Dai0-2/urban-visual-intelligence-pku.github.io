@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：全国 74 个城市逐小时电动汽车充电行为分析。
 links:
   paper: https://doi.org/10.1016/j.xinn.2024.100587
-featured: false
 ---

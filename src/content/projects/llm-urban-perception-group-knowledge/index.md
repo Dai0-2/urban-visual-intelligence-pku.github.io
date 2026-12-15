@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 1：三阶段框架，从大语言模型生成描述，到训练通用安全感知模型，再到针对人群的微调。"
 links:
   paper: https://doi.org/10.1016/j.cities.2026.107745
-featured: false
 ---

@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 7 左图展示深圳南山区街道综合感知得分，右图展示按得分聚类后的空间分布。"
 links:
   paper: https://doi.org/10.3390/rs16193661
-featured: false
 ---

@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 2 展示了树荫、水体和植被如何提供降温服务，以及建筑和人口分布如何影响不同季节的降温需求。"
 links:
   paper: https://doi.org/10.1016/j.scs.2026.107633
-featured: false
 ---

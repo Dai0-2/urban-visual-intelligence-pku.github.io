@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 2：识别潜在城市绿道的四步框架。
 links:
   paper: https://doi.org/10.3390/land13111793
-featured: false
 ---

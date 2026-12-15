@@ -22,5 +22,4 @@ links:
   arxiv: https://arxiv.org/abs/2608.04244
   code: https://github.com/inorganicwriter/SIGNPOST-Bench
   dataset: https://huggingface.co/datasets/inorganicwriter/SIGNPOST-Bench
-featured: false
 ---

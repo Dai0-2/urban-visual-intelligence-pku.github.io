@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1177/27541231241311474
   code: https://github.com/LandscapeWL/SHAPClab_Quality-and-Availability-of-GSV-BSV
-featured: false
 ---

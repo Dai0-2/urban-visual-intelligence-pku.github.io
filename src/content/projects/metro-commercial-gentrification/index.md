@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 8 按主要用地类型划分了深圳地铁 7 号线各站的 15 分钟步行圈。"
 links:
   paper: https://doi.org/10.1016/j.rtbm.2025.101310
-featured: false
 ---

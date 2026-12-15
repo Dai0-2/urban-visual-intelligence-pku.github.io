@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：卫星影像和街景图像在测量绿化时固有的视角与数据质量局限。
 links:
   paper: https://doi.org/10.1016/j.buildenv.2024.112395
-featured: false
 ---

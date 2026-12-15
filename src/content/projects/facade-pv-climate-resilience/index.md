@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1038/s41558-026-02606-z
   code: https://doi.org/10.6084/m9.figshare.28089947
-featured: false
 ---

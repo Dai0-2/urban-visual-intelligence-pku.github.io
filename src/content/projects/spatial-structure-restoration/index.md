@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.landurbplan.2024.105171
   arxiv: https://arxiv.org/abs/2311.17361
-featured: false
 ---

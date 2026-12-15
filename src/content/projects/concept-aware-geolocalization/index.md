@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 2：整体框架，包括位置编码器与 CLIP 图像编码器、概念感知对齐模块、概念集构建以及基于 GPS 库的推理。
 links:
   arxiv: https://arxiv.org/abs/2509.01910
-featured: false
 ---

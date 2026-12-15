@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 3：城市视觉感知研究评估的对象与方法，从感知指标、调查方法到视觉数据和分析。"
 links:
   paper: https://doi.org/10.1016/j.cities.2024.105169
-featured: false
 ---

@@ -22,5 +22,4 @@ links:
   paper: https://doi.org/10.1016/j.compenvurbsys.2025.102393
   arxiv: https://arxiv.org/abs/2502.04638
   code: https://github.com/yonglleee/UrbanSTCL
-featured: false
 ---

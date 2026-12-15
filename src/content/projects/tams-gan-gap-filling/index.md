@@ -22,5 +22,4 @@ coverAlt:
     论文图 2：数据预处理、GAN 训练和 MODIS 影像缺失重建的整体流程。
 links:
   paper: https://doi.org/10.1016/j.rse.2024.114546
-featured: false
 ---

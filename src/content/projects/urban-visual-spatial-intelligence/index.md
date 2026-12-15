@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：UVSI 将人类感知与传感器感知结合，服务于社会与地理环境方面的城市挑战。
 links:
   paper: https://doi.org/10.1038/s42949-025-00256-2
-featured: false
 ---

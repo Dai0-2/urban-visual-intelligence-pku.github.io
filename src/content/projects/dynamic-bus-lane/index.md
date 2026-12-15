@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.trc.2025.105425
   arxiv: https://arxiv.org/abs/2502.20831
-featured: false
 ---

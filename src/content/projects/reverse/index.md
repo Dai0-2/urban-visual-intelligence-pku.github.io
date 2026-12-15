@@ -22,5 +22,4 @@ links:
   code: https://github.com/yonglleee/REVERSE
   dataset: https://huggingface.co/datasets/Jack11211/REVERSE
   project: https://jiafr1802.github.io/reverse-project-page/
-featured: true
 ---

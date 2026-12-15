@@ -35,7 +35,7 @@ const card = layout === 'card';
 const showCover = !card && d.cover;
 ---
 
-<article id={project.id} class:list={['row', { card: layout === 'card', illustrated: showCover }]} data-theme={d.theme.id} data-type={d.type}>
+<article id={project.id} class:list={['row', { card: layout === 'card', illustrated: showCover }]} data-theme={d.theme.id} data-type={d.type} data-year={d.year}>
   {showCover && <Image class="fig" src={showCover} alt="" width={560} />}
   {card && d.cover && <a class="fig-link" href={url} tabindex="-1" aria-hidden="true"><Image class="fig" src={d.cover} alt="" width={720} /></a>}
   <div class="body">

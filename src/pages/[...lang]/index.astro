@@ -27,6 +27,8 @@ const groups = roleOrder
   .filter((g) => g.members.length);
 const types = (['paper', 'dataset', 'code', 'demo'] as const).filter((ty) => projects.some((p) => p.data.type === ty));
 const memberCount = people.filter((p) => p.data.role !== 'alumni').length;
+// The home carousel runs newest to oldest by date alone; `featured` does not pin a card here.
+const byDate = [...projects].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 ---
 
@@ -105,7 +107,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       </div>
       <div class="carousel">
         <div class="track" id="projectList" tabindex="0" aria-label={t('nav.projects')}>
-          {projects.map((p) => <ProjectRow project={p} people={people} themes={themes} lang={lang} layout="card" />)}
+          {byDate.map((p) => <ProjectRow project={p} people={people} themes={themes} lang={lang} layout="card" />)}
         </div>
       </div>
       <p class="empty" id="emptyMsg" hidden>{t('filter.empty')}</p>
@@ -208,17 +210,18 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   const track = document.getElementById('projectList')!;
   const arrows = [...document.querySelectorAll<HTMLButtonElement>('.car-nav .arrow')];
 
-  // Columns: cards keep their order, top to bottom then left to right. Every column holds
-  // at least two cards and a third when it fits; all columns share one height, 1.5 × the
-  // screen left below the filters when the section heading sits just under the header
-  // (or more, if two cards need it). Abstracts start at three lines and the column's
-  // spare height goes to them a line at a time, until each is shown in full.
+  // Columns: newest cards first, top to bottom then left to right. Every column holds
+  // at least two cards and a third when it fits. All columns share one height, between
+  // 1.5 × and 1.95 × the screen left below the filters when the section heading sits
+  // just under the header, chosen to leave the least empty space (more, if two cards
+  // need it). Abstracts start at three lines and the column's spare height goes to them
+  // a line at a time, until each is shown in full.
   const section = document.getElementById('publications')!;
   const head = section.querySelector<HTMLElement>('.sec-head')!;
   const stash = document.createElement('div');
   stash.hidden = true;
   const HEADER = 61, HEAD_GAP = 30, BOTTOM_GAP = 32, MIN_SCREEN = 460, COL_SCALE = 1.5;
-  const MIN_CARDS = 2, MAX_CARDS = 3, MIN_LINES = 3;
+  const MIN_CARDS = 2, MAX_CARDS = 3, MIN_LINES = 3, LOOKAHEAD = 8;
 
   // Cut an abstract to `lines` lines so "…" and the details link follow the last word
   // directly. Binary search on the text length; a Latin word is never split.
@@ -282,28 +285,64 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     // Two tall cards can make every column taller than the target; then pack again at that
     // height, so the other columns use the extra room for a third card.
     const sum = (col: number[]) => col.reduce((h, i) => h + heights[i], 0) + gap * (col.length - 1);
+    // Cards come newest first. Only the year is shown, so within a year the order is free.
+    // After a column's first card, try every one or two of the next few cards of the same
+    // year that fit at three-line abstracts, and keep the set that leaves the least empty
+    // space once abstracts are shown in full (ties: the cards that come earliest). The
+    // second card always goes in, even if it does not fit.
+    const years = shown.map((r) => r.dataset.year);
+    const maxH = shown.map((_, i) => heights[i] + (total[i] - MIN_LINES) * lineH);
     const pack = (limit: number) => {
       const cols: number[][] = [];
-      let used = 0;
-      shown.forEach((_, i) => {
-        const col = cols[cols.length - 1];
-        if (col && (col.length < MIN_CARDS || (col.length < MAX_CARDS && used + gap + heights[i] <= limit))) {
-          col.push(i);
-          used += gap + heights[i];
-        } else {
-          cols.push([i]);
-          used = heights[i];
+      const left = shown.map((_, i) => i);
+      while (left.length) {
+        const first = left.shift()!;
+        const win: number[] = [];
+        for (let k = 0; k < Math.min(left.length, LOOKAHEAD); k++) {
+          if (k > 0 && years[left[k]] !== years[left[0]]) break;
+          win.push(k);
         }
-      });
+        const options: number[][] = [];
+        for (const a of win) {
+          options.push([a]);
+          for (const b of win) if (b > a) options.push([a, b]);
+        }
+        let pick: number[] = [];
+        let best = Infinity;
+        for (const ks of options) {
+          const col = [first, ...ks.map((k) => left[k])];
+          if (col.reduce((h, i) => h + heights[i], 0) + gap * (col.length - 1) > limit) continue;
+          const room = limit - col.reduce((h, i) => h + maxH[i], 0) - gap * (col.length - 1);
+          const score = Math.max(0, room) * 100 + ks.reduce((a, k) => a + k, 0) - ks.length;
+          if (score < best) {
+            best = score;
+            pick = ks;
+          }
+        }
+        if (!pick.length && left.length) pick = [0];
+        const col = [first, ...pick.map((k) => left[k])];
+        for (const k of [...pick].sort((a, b) => b - a)) left.splice(k, 1);
+        cols.push(col);
+      }
       return cols;
     };
-    let colH = Math.round(screenH * COL_SCALE);
+    // Column height: from 1.5 × the screen up to 1.95 ×, whichever leaves the least empty
+    // space below the cards (the last column, which may be short, does not count).
+    const empty = (col: number[], h: number) =>
+      Math.max(0, h - col.reduce((t, i) => t + maxH[i], 0) - gap * (col.length - 1));
+    const target = Math.round(screenH * COL_SCALE);
+    let colH = target;
     let cols = pack(colH);
-    for (let round = 0; round < 3; round++) {
-      const need = Math.max(colH, ...cols.map(sum));
-      if (need === colH) break;
-      colH = need;
-      cols = pack(colH);
+    let least = Infinity;
+    for (let h = target; h <= target * 1.3; h += lineH) {
+      const c = pack(h);
+      const real = Math.max(h, ...c.map(sum));
+      const waste = c.slice(0, -1).reduce((t, col) => t + empty(col, real), 0);
+      if (waste < least - 1) {
+        least = waste;
+        colH = real;
+        cols = c;
+      }
     }
     track.style.setProperty('--col-h', `${colH}px`);
 

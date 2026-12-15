@@ -8,7 +8,7 @@ year: 2026
 date: 2026-08-04
 venue: arXiv preprint
 authors: Jiapeng Li, Yong Li, Junjie Zhou, Fan Zhang, Yu Liu
-members: [jiapeng-li, fan-zhang]
+members: [jiapeng-li, yong-li, fan-zhang]
 summary:
   en: >-
     Geo-Embed maps imagery, text, regions and masks into a shared space for instruction-guided matching.

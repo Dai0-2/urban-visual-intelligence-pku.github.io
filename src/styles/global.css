@@ -23,6 +23,8 @@
 
   --maxw: 1360px;
   --radius: 6px;
+  /* Where an in-page link puts a section heading: 30px below the 61px sticky header. */
+  --anchor-top: 91px;
   color-scheme: light;
 }
 
@@ -86,7 +88,7 @@ h1, h2, h3 {
 .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
 .btn.ghost:hover { border-color: var(--accent); color: var(--accent); filter: none; }
 
-.section { padding-block: 64px 8px; scroll-margin-top: 64px; }
+.section { padding-block: 64px 8px; scroll-margin-top: calc(var(--anchor-top) - 64px); }
 .sec-head {
   display: flex;
   flex-wrap: wrap;

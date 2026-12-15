@@ -26,21 +26,6 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1520;
-    --surface: #151d2a;
-    --ink: #e6ebf2;
-    --muted: #9aa5b6;
-    --line: #273245;
-    --chip: #1c2636;
-    --accent: #e0575a;
-    --accent-ink: #1a0405;
-    --fig-bg: #f4f6f9;
-    color-scheme: dark;
-  }
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

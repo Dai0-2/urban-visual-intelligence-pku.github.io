@@ -12,7 +12,7 @@ Talk to lab members in the language they use, usually Chinese.
 ## Rules
 
 - Every user-facing text field in content is `{ en, zh }` with `en` required. UI strings go in `src/i18n/index.ts` for both languages, never hard-coded in components.
-- Colors and fonts come only from the tokens in `src/styles/global.css`, which also define dark mode. Check new UI in light and dark, at desktop and phone widths.
+- Colors and fonts come only from the tokens in `src/styles/global.css`. The site is light only, with no dark mode. Check new UI at desktop and phone widths.
 - Text wraps only where it runs out of room: no `max-width` in `em`/`ch` on text blocks, no `text-wrap: balance`.
 - Project titles are exactly as published, without venue prefixes such as `[NeurIPS 2026]`; the venue goes in `venue`.
 - Never invent facts about papers or people. Authors, venue, dates and links come from the paper's official record (Crossref, arXiv, publisher page) or from the person; names, years and roles that are not on record are asked, not guessed.

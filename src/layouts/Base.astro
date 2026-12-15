@@ -1,8 +1,7 @@
 ---
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import '../styles/global.css';
 import pkuLogo from '../assets/pku-logo.png';
-import pkuLogoWhite from '../assets/pku-logo-white.png';
 import { href, languages, switchHref, useT, type Lang } from '../i18n';
 
 interface Props {
@@ -18,8 +17,6 @@ const desc = description ?? t('site.description');
 const path = Astro.url.pathname;
 const other: Lang = lang === 'zh' ? 'en' : 'zh';
 const home = href(lang, '/');
-// Reversed (white) logo for dark mode, per the PKU identity guidelines.
-const pkuDark = await getImage({ src: pkuLogoWhite, height: 72 });
 const nav = [
   ['research', t('nav.research')],
   ['publications', t('nav.projects')],
@@ -52,10 +49,7 @@ const nav = [
       <div class="wrap">
         <div class="brands">
           <a class="pku" href="https://www.pku.edu.cn/" target="_blank" rel="noopener">
-            <picture>
-              <source srcset={pkuDark.src} media="(prefers-color-scheme: dark)" />
-              <Image src={pkuLogo} alt={t('site.pku')} height={72} />
-            </picture>
+            <Image src={pkuLogo} alt={t('site.pku')} height={72} />
           </a>
           <a class="brand" href={home}>
             <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>

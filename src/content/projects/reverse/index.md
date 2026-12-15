@@ -1,6 +1,6 @@
 ---
 title:
-  en: "[NeurIPS 2026] REVERSE: Reinforcing Evidence Verification and Search for Agentic Image Geo-localization"
+  en: "REVERSE: Reinforcing Evidence Verification and Search for Agentic Image Geo-localization"
 short: REVERSE
 theme: agent
 type: paper

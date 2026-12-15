@@ -28,7 +28,7 @@ const url = href(lang, `/projects/${project.id}/`);
   <div class="body">
     <p class="meta">
       <span class:list={['tag', { accent: d.type === 'paper' }]}>{t(`type.${d.type}`)}</span>
-      <span>{theme.data.code} · {pick(theme.data.name, lang)}</span>
+      <span>{pick(theme.data.name, lang)}</span>
       <span>{d.year}</span>
       {d.venue && <span>{d.venue}</span>}
     </p>

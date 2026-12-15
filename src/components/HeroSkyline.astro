@@ -1,12 +1,14 @@
 ---
 /**
  * Hero illustration: PKU's West Gate and the Beijing CBD (China Zun, CCTV, China World Tower)
- * drawn entirely from text. The gate is set in team members' names; the towers and the ground
+ * drawn entirely from text. The gate is set in team members' names (pinyin and nicknames); the towers and the ground
  * line are set in publication titles and venue names. Built from content at build time, so it
  * follows the site as papers and people are added.
  *
- * Every row is a <text> stretched to its span with textLength, so the silhouettes stay crisp
- * whatever font ends up rendering. Coordinates are in viewBox units; G is the ground.
+ * Nothing is ever split: a row holds whole names (gate) or whole words (towers), justified
+ * across its span, and when the next one does not fit another that does takes its place.
+ * Each piece is a <text> with textLength, so the silhouettes stay crisp whatever font ends up
+ * rendering. Coordinates are in viewBox units; G is the ground.
  */
 import type { Person, Project } from '../lib/data';
 
@@ -17,6 +19,7 @@ interface Props {
 }
 const { projects, people, label } = Astro.props;
 
+const uniq = (xs: string[]) => [...new Set(xs)];
 const ascii = (s: string) =>
   s
     .replace(/[–—]/g, '-')
@@ -36,24 +39,146 @@ for (const p of projects) {
   if (v.length > 2) venueCount.set(v, (venueCount.get(v) ?? 0) + 1);
 }
 const venues = [...venueCount.entries()].sort((a, b) => b[1] - a[1]).map(([v]) => v);
-const names = people.map((p) => ascii(p.data.name.en)).filter(Boolean);
+// Pinyin names first, then nicknames: both are whole pieces the gate can use.
+const names = uniq([...people.map((p) => p.data.name.en), ...people.map((p) => p.data.nickname ?? '')].map(ascii).filter(Boolean));
 
-/** An endless run of text; rows take the next n characters and never start on a separator. */
-class Stream {
-  private text: string;
+/** Anything that can set a row of n characters with whole pieces, at least one space apart. */
+interface Source {
+  fill(n: number): string[];
+  fresh?(): void;
+}
+/** A fixed mark for corners too small to hold a name. */
+const mark = (text: string): Source => ({ fill: () => [text] });
+
+/**
+ * Running text, wrapped like a paragraph: words stay whole and in reading order. When the
+ * next word will not fit and the row is still too empty, a shorter word from the next few
+ * takes the place instead. Each building starts on the first word of a title or venue. A word slightly longer than an empty row is set alone and
+ * squeezed; a much longer one is left out, and so is a short word that would sit alone in a row.
+ */
+class Words implements Source {
+  private used: boolean[];
   private i = 0;
-  constructor(items: string[]) {
-    this.text = (items.length ? items : ['urban visual intelligence']).join(' · ') + ' · ';
+  constructor(private units: string[]) {
+    if (!units.length) this.units = ['urban', 'visual', 'intelligence'];
+    this.used = this.units.map(() => false);
   }
-  take(n: number): string {
-    const len = this.text.length;
-    while (' ·'.includes(this.text[this.i % len])) this.i++;
-    let out = '';
-    for (let k = 0; k < n; k++) out += this.text[(this.i + k) % len];
-    this.i += n;
-    return out;
+  private next(): number {
+    for (let seen = 0; seen <= this.units.length; seen++) {
+      if (this.i >= this.units.length) {
+        this.i = 0;
+        this.used.fill(false);
+      }
+      if (!this.used[this.i]) return this.i;
+      this.i++;
+    }
+    return 0;
+  }
+  /** Move on to the start of the next title or venue. */
+  fresh(): void {
+    for (let seen = 0; seen < this.units.length; seen++) {
+      const i = this.next();
+      if (i === 0 || this.units[i - 1].endsWith('·')) return;
+      this.used[i] = true;
+    }
+  }
+  /** A short word left alone in a row would have to be spaced out too far: it is dropped and the row set again. */
+  fill(n: number): string[] {
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const items = this.wrap(n);
+      if (items.length !== 1 || items[0].length >= n * 0.55) return items;
+    }
+    return this.wrap(n);
+  }
+  private wrap(n: number): string[] {
+    const items: string[] = [];
+    let len = 0;
+    for (let guard = 0; guard < 400; guard++) {
+      const i = this.next();
+      const u = this.units[i];
+      const room = n - len - (items.length ? 1 : 0);
+      if (u.length <= room) {
+        this.used[i] = true;
+        items.push(u);
+        len = n - room + u.length;
+        continue;
+      }
+      if (!items.length) {
+        this.used[i] = true;
+        if (u.length <= n * 1.3) return [u];
+        continue;
+      }
+      if (len / n >= 0.6) break;
+      let j = -1;
+      for (let k = i + 1; k < Math.min(i + 4, this.units.length); k++) {
+        if (!this.used[k] && this.units[k].length <= room) {
+          j = k;
+          break;
+        }
+      }
+      if (j < 0) break;
+      this.used[j] = true;
+      items.push(this.units[j]);
+      len = n - room + this.units[j].length;
+    }
+    return items;
   }
 }
+
+/** A small set used over and over (names): the least used one that fits, in order or longest first. */
+class Names {
+  private used: number[];
+  constructor(private units: string[]) {
+    this.used = units.map(() => 0);
+  }
+  take(room: number, longest = false): string | null {
+    let best = -1;
+    this.units.forEach((u, i) => {
+      if (u.length > room) return;
+      if (
+        best < 0 ||
+        this.used[i] < this.used[best] ||
+        (longest && this.used[i] === this.used[best] && u.length > this.units[best].length)
+      )
+        best = i;
+    });
+    if (best < 0) return null;
+    this.used[best]++;
+    return this.units[best];
+  }
+}
+
+/**
+ * Rows of whole names with a dot between them. Where no further full name fits, the row is
+ * topped up with a surname or a given name on its own.
+ */
+function nameRows(full: string[]): Source {
+  const pools = [new Names(full), new Names(uniq(full.flatMap((n) => n.split(' '))))];
+  return {
+    fill(n) {
+      const items: string[] = [];
+      let len = 0;
+      pools.forEach((pool, p) => {
+        for (;;) {
+          const room = n - len - (items.length ? 3 : 0);
+          const u = room > 0 ? pool.take(room, p === 1) : null;
+          if (!u) break;
+          len = n - room + u.length;
+          items.push(u);
+        }
+      });
+      return items.flatMap((u, i) => (i ? ['·', u] : [u]));
+    },
+  };
+}
+
+/** Titles and venues as words; the last word of each carries the separator. */
+const words = (items: string[]) =>
+  items.flatMap((item) => {
+    const ws = item.split(' ');
+    ws[ws.length - 1] += ' ·';
+    return ws;
+  });
 
 const FS = 5;
 const PITCH = 6;
@@ -62,24 +187,44 @@ const INK = 'var(--ink)';
 const MUTED = 'var(--muted)';
 const RED = 'var(--accent)';
 
-type Row = { y: number; x0: number; w: number; n: number; stream: Stream };
+type Row = { y: number; x0: number; w: number; n: number; src: Source };
 type Pt = [number, number];
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const f1 = (n: number) => n.toFixed(1);
 
-function row(stream: Stream, x0: number, x1: number, y: number, fs = FS): Row[] {
+function row(src: Source, x0: number, x1: number, y: number, fs = FS): Row[] {
   const w = x1 - x0;
   const n = Math.floor(w / (fs * 0.6) + 1e-6);
-  return n < 2 ? [] : [{ y, x0, w, n, stream }];
+  return n < 2 ? [] : [{ y, x0, w, n, src }];
+}
+const piece = (x: number, y: number, len: number, text: string, adjust = 'spacingAndGlyphs') =>
+  `<text x="${f1(x)}" y="${f1(y)}" textLength="${f1(len)}" lengthAdjust="${adjust}">${esc(text)}</text>`;
+/** Pieces keep their natural width and the spare room goes between them; a lone piece is letterspaced. */
+function setRow(r: Row, fs = FS): string {
+  const items = r.src.fill(r.n);
+  const cw = fs * 0.6;
+  if (!items.length) return '';
+  if (items.length === 1) {
+    const natural = items[0].length * cw;
+    return piece(r.x0, r.y, r.w, items[0], r.w / natural > 1.12 ? 'spacing' : 'spacingAndGlyphs');
+  }
+  const chars = items.reduce((sum, u) => sum + u.length, 0);
+  const gap = (r.w - chars * cw) / (items.length - 1);
+  let x = r.x0;
+  return items
+    .map((u) => {
+      const out = piece(x, r.y, u.length * cw, u);
+      x += u.length * cw + gap;
+      return out;
+    })
+    .join('');
 }
 /** Rows are filled top to bottom, left to right, so the text reads in order. */
 function group(rows: Row[], fill: string, weight: number): string {
-  const body = [...rows]
-    .sort((a, b) => a.y - b.y || a.x0 - b.x0)
-    .map(
-      (r) =>
-        `<text x="${f1(r.x0)}" y="${f1(r.y)}" textLength="${f1(r.w)}" lengthAdjust="spacingAndGlyphs">${esc(r.stream.take(r.n))}</text>`,
-    )
+  const sorted = [...rows].sort((a, b) => a.y - b.y || a.x0 - b.x0);
+  sorted[0]?.src.fresh?.();
+  const body = sorted
+    .map((r) => setRow(r))
     .join('');
   return `<g style="fill:${fill}" font-size="${FS}" font-weight="${weight}">${body}</g>`;
 }
@@ -94,22 +239,26 @@ function scan(poly: Pt[], y: number): Pt[] {
   for (let i = 0; i + 1 < xs.length; i += 2) spans.push([xs[i], xs[i + 1]]);
   return spans;
 }
-function fillPoly(stream: Stream, poly: Pt[]): Row[] {
+function fillPoly(src: Source, poly: Pt[]): Row[] {
   const ys = poly.map((p) => p[1]);
   const top = Math.min(...ys);
   const rows: Row[] = [];
   for (let y = Math.max(...ys) - 1; y - FS * 0.7 >= top - 0.01; y -= PITCH) {
-    for (const [a, b] of scan(poly, y - FS * 0.35)) rows.push(...row(stream, a, b, y));
+    for (const [a, b] of scan(poly, y - FS * 0.35)) rows.push(...row(src, a, b, y));
   }
   return rows;
 }
 /** Points given as [x, height above ground]. */
 const up = (pts: Pt[]): Pt[] => pts.map(([x, h]) => [x, G - h]);
 
-const T = new Stream(titles);
-const V = new Stream(venues);
-const NU = new Stream(names.map((n) => n.toUpperCase()));
-const NL = new Stream(names);
+const T = new Words(words(titles));
+const V = new Words(words(venues));
+// The gate: whole names, topped up with a surname or given name where a full name will not fit.
+const upper = names.map((n) => n.toUpperCase());
+const NU = nameRows(upper);
+const NL = nameRows(names);
+// Each pillar line is one name, the longest that fits so the pillars stay full height.
+const pillarNames = new Names(names);
 const parts: string[] = [];
 
 // West Gate, drawn at full size around x = 295 and then scaled down next to the towers.
@@ -120,17 +269,20 @@ const roof: Row[] = [];
   const y = G - 49 - 6 * k;
   roof.push(...row(NU, cx - hw, cx + hw, y));
   // upturned eave tips on the lowest course
-  if (k === 0) roof.push(...row(NU, cx - 104.5, cx - 98, y - 2.6), ...row(NU, cx + 98, cx + 104.5, y - 2.6));
+  if (k === 0) roof.push(...row(mark('\\_'), cx - 104.5, cx - 98, y - 2.6), ...row(mark('_/'), cx + 98, cx + 104.5, y - 2.6));
 });
-roof.push(...row(NU, cx - 63, cx - 56, G - 72.5), ...row(NU, cx + 56, cx + 63, G - 72.5));
+// ridge ornaments
+roof.push(...row(mark('/\\'), cx - 63, cx - 56, G - 72.5), ...row(mark('/\\'), cx + 56, cx + 63, G - 72.5));
 gate.push(group(roof, INK, 600));
 gate.push(group([...row(NU, 211, 274, G - 43), ...row(NU, 316, 379, G - 43), ...row(NU, 211, 379, G - 37)], INK, 400));
 const columns = [215, 259, 321, 365]
   .flatMap((x0) => [4.2, 9.4].map((dx) => x0 + dx))
-  .map(
-    (x) =>
-      `<text transform="translate(${f1(x)} ${G - 1}) rotate(-90)" textLength="34" lengthAdjust="spacingAndGlyphs">${esc(NL.take(11))}</text>`,
-  )
+  .map((x) => {
+    const name = pillarNames.take(11, true);
+    if (!name) return '';
+    const adjust = name.length < 10 ? 'spacing' : 'spacingAndGlyphs';
+    return `<text transform="translate(${f1(x)} ${G - 1}) rotate(-90)" textLength="34" lengthAdjust="${adjust}">${esc(name)}</text>`;
+  })
   .join('');
 gate.push(`<g style="fill:${RED}" font-size="${FS}" font-weight="600">${columns}</g>`);
 gate.push(
@@ -173,7 +325,7 @@ parts.push(group(fillPoly(T, [...left, ...right.reverse()]), INK, 600));
 parts.push(group(fillPoly(T, up([[620, 0], [620, 120], [646, 108], [646, 0]])), MUTED, 400));
 parts.push(group(fillPoly(V, up([[651, 0], [651, 56], [655, 56], [655, 80], [673, 80], [673, 56], [677, 56], [677, 0]])), MUTED, 600));
 // The ground is one line of venue names, starting from the least frequent.
-parts.push(group(row(new Stream([...venues].reverse()), 60, 680, G + 9), INK, 400));
+parts.push(group(row(new Words(words([...venues].reverse())), 60, 680, G + 9), INK, 400));
 ---
 
 <svg class="skyline" viewBox="60 100 620 190" role="img" aria-label={label} set:html={parts.join('')} />

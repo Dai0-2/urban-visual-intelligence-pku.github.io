@@ -7,7 +7,8 @@ type: paper
 year: 2026
 date: 2026-07-03
 venue: arXiv preprint
-authors: Changjian Liu, Yong Gao, Yuqing Wang, Leyi Su, Honglei Guo, Zhiyang Wang, Xiaoyu Wang, Fan Zhang
+# Full byline: Changjian Liu, Yong Gao, Yuqing Wang, Leyi Su, Honglei Guo, Zhiyang Wang, Xiaoyu Wang, Fan Zhang
+authors: Yuqing Wang, Fan Zhang (仅列课题组作者 / Lab authors only)
 members: [yuqing-wang, fan-zhang]
 summary:
   en: >-

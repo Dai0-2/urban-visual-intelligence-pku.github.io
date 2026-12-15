@@ -3,3 +3,10 @@ name:
   zh: 王润霖
 role: master
 enrollmentYear: 2026
+interests:
+  en: Urban ecology
+  zh: 城市生态
+avatar: ./avatars/runlin-wang.jpg
+email: 3508702550(at)qq.com
+links:
+  github: https://github.com/wang-runlin

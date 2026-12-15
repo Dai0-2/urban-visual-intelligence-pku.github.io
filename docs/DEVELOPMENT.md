@@ -45,8 +45,9 @@ scripts/                extra content checks run by npm run check
 ## Pages and components
 
 - **Home** (`src/pages/[...lang]/index.astro`): hero with counts, research themes, the project carousel, people, news and the join section. Projects are `ProjectRow` components with `layout="card"` in a two-row grid (`.track`, `#projectList`) that scrolls sideways; touch and trackpads scroll natively, a mouse can drag, and the arrow buttons page by the visible width. The theme and type chips filter cards by their `data-theme` and `data-type` attributes.
-- **Project page** (`projects/[slug].astro`): cover, summary, links, lab members and other projects in the same theme.
-- **Person page** (`people/[id].astro`): profile and the person's projects as `ProjectRow` list items (`layout="row"`).
+- **Publication page** (`publications/[slug].astro`, URL `/publications/<id>/`): cover, summary, links, lab members and other projects in the same theme.
+- **Person page** (`team/[id].astro`, URL `/team/<id>/`): profile and the person's projects as `ProjectRow` list items (`layout="row"`).
+- **Old URLs** (`people/[id].astro`, `projects/[slug].astro`): redirect pages from the pre-rename `/people/` and `/projects/` URLs; they are left out of the sitemap. Old home anchors `#people` and `#projects` are mapped to `#team` and `#publications` by the home-page script.
 
 ## Deployment
 

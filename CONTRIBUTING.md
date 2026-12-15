@@ -30,7 +30,7 @@ src/content/
 
 ## 第一次：添加你自己
 
-文件名就是你的 id，用「名-姓」的小写拼音并用连字符连接，例如 `ruizhe-ou.yaml`。这个 id 会出现在网址里（`/people/ruizhe-ou/`），项目也用它来引用你，**创建后不要再改**。
+文件名就是你的 id，用「名-姓」的小写拼音并用连字符连接，例如 `ruizhe-ou.yaml`。这个 id 会出现在网址里（`/team/ruizhe-ou/`），项目也用它来引用你，**创建后不要再改**。
 
 ```yaml
 # src/content/people/ruizhe-ou.yaml
@@ -94,7 +94,7 @@ links:                  # 都是选填
 
 ## 添加一个项目
 
-项目文件夹名就是项目 id，用小写英文单词加连字符，例如 `geopix`、`street-view-safety`。它会出现在网址里（`/projects/geopix/`），**创建后不要再改**。
+项目文件夹名就是项目 id，用小写英文单词加连字符，例如 `geopix`、`street-view-safety`。它会出现在网址里（`/publications/geopix/`），**创建后不要再改**。
 
 ```md
 ---
@@ -147,7 +147,7 @@ featured: false          # 是否为重点项目，由管理员决定，请保�
   text:
     en: GeoPix was accepted by IEEE GRSM.
     zh: GeoPix 被 IEEE GRSM 接收。
-  link: /projects/geopix/   # 选填
+  link: /publications/geopix/   # 选填
 ```
 
 ## 本地预览（可选）

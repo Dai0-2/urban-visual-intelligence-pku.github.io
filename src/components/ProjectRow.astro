@@ -18,7 +18,7 @@ const t = useT(lang);
 const d = project.data;
 const theme = themes.find((th) => th.id === d.theme.id)!;
 const members = membersOf(project, people);
-const url = href(lang, `/projects/${project.id}/`);
+const url = href(lang, `/publications/${project.id}/`);
 ---
 
 <article class:list={['row', { card: layout === 'card' }]} data-theme={d.theme.id} data-type={d.type}>
@@ -38,7 +38,7 @@ const url = href(lang, `/projects/${project.id}/`);
       {
         members.map((m) => (
           <li>
-            <a href={href(lang, `/people/${m.id}/`)}>
+            <a href={href(lang, `/team/${m.id}/`)}>
               <Avatar person={m} size={22} />
               <span>{pick(m.data.name, lang)}</span>
             </a>

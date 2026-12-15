@@ -27,8 +27,6 @@ const groups = roleOrder
   .filter((g) => g.members.length);
 const types = (['paper', 'dataset', 'code', 'demo'] as const).filter((ty) => projects.some((p) => p.data.type === ty));
 const memberCount = people.filter((p) => p.data.role !== 'alumni').length;
-// The home carousel runs newest to oldest by date alone; `featured` does not pin a card here.
-const byDate = [...projects].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 ---
 
@@ -107,7 +105,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       </div>
       <div class="carousel">
         <div class="track" id="projectList" tabindex="0" aria-label={t('nav.projects')}>
-          {byDate.map((p) => <ProjectRow project={p} people={people} themes={themes} lang={lang} layout="card" />)}
+          {projects.map((p) => <ProjectRow project={p} people={people} themes={themes} lang={lang} layout="card" />)}
         </div>
       </div>
       <p class="empty" id="emptyMsg" hidden>{t('filter.empty')}</p>

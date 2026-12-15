@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 1 展示了如何结合街景描述、文本情感分析与图像分割，解释不同地点的感知得分差异。"
 links:
   paper: https://doi.org/10.1111/tgis.70280
-featured: false
 ---

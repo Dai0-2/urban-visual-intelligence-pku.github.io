@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.isprsjprs.2025.09.024
   code: https://github.com/RCAIG/CrowdsourcingGeoLocalization
-featured: false
 ---

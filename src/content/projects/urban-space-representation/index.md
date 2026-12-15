@@ -23,5 +23,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.compenvurbsys.2023.102043
   code: https://github.com/yingjinghuang/Vision-LSTM
-featured: false
 ---

@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：从原始 OD 计数到可迁移的“暴露—选择”机制。
 links:
   arxiv: https://arxiv.org/abs/2607.03200
-featured: false
 ---

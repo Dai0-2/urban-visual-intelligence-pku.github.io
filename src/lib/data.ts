@@ -29,9 +29,7 @@ export async function getAllProjects(): Promise<Project[]> {
       );
     }
   }
-  return all.sort(
-    (a, b) => Number(b.data.featured) - Number(a.data.featured) || b.data.date.getTime() - a.data.date.getTime(),
-  );
+  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
 export async function getThemes(): Promise<Theme[]> {

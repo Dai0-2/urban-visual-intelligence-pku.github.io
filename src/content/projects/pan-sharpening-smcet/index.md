@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.neunet.2025.107226
   code: https://github.com/yonglleee/SMCET
-featured: false
 ---

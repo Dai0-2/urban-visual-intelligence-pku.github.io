@@ -88,7 +88,6 @@ const projects = defineCollection({
         })
         .partial()
         .default({}),
-      featured: z.boolean().default(false),
     }),
 });
 

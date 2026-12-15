@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：BAPN 框架，从建筑属性、图构建到图学习与推断。
 links:
   paper: https://doi.org/10.1016/j.isprsjprs.2024.10.011
-featured: false
 ---

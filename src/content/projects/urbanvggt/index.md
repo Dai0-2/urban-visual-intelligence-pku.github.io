@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.5194/isprs-archives-xlix-b2-2026-559-2026
   arxiv: https://arxiv.org/abs/2603.22531
-featured: false
 ---

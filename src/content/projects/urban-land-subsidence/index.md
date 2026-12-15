@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1038/s44284-026-00527-8
   code: https://github.com/LandSinking/GlobalUrbanSubsidence
-featured: false
 ---

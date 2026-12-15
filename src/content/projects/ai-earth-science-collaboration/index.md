@@ -22,5 +22,4 @@ coverAlt:
     论文图 1：人工智能与地球科学相互促进、走向 AIXES 的合作框架。
 links:
   paper: https://doi.org/10.1038/s41561-024-01550-x
-featured: false
 ---

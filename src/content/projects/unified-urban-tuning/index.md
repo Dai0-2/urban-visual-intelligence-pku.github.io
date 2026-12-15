@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1109/CVPRF71909.2026.00605
   code: https://github.com/yonglleee/uut
-featured: false
 ---

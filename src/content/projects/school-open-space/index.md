@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 5 标出香港中小学步行范围内校外开放空间的可达情况。绿色表示有可达的开放空间，红色表示没有。"
 links:
   paper: https://doi.org/10.1016/j.cities.2026.107673
-featured: false
 ---

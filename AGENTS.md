@@ -17,7 +17,7 @@ Talk to lab members in the language they use, usually Chinese.
 - Project titles are exactly as published, without venue prefixes such as `[NeurIPS 2026]`; the venue goes in `venue`.
 - Never invent facts about papers or people. Authors, venue, dates and links come from the paper's official record (Crossref, arXiv, publisher page) or from the person; names, years and roles that are not on record are asked, not guessed.
 - When a content field changes, update `src/content.config.ts`, `CONTRIBUTING.md`, `docs/TUTORIAL.md` and `.agents/skills/add-lab-content/SKILL.md` together.
-- `src/content/themes.yaml` and `featured: true` are admin decisions.
+- `src/content/themes.yaml` is an admin decision.
 
 ## Before committing
 

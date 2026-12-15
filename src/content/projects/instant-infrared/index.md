@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 3：生成器（Pix2PixHD 或 ViT-MAE）将 RGB 街景图像及太阳、朝向等条件转换为预测热红外图像，并用 VGG、GAN 和 L1 损失训练。
 links:
   paper: https://doi.org/10.1016/j.buildenv.2024.112122
-featured: false
 ---

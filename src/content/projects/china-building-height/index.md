@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.5194/essd-18-5329-2026
   dataset: https://doi.org/10.6084/m9.figshare.29918978
-featured: false
 ---

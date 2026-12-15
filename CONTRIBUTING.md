@@ -126,7 +126,6 @@ links:                   # 都是选填，有哪个填哪个
   arxiv: https://arxiv.org/abs/...
   code: https://github.com/...
   # dataset / demo / project / video
-featured: false          # 是否为重点项目，由管理员决定，请保持 false
 ---
 
 （正文选填。可以用 Markdown 写更详细的介绍，会显示在项目页的摘要下方。）

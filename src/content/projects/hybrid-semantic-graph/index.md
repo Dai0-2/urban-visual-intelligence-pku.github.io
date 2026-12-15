@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.isprsjprs.2024.09.032
   code: https://github.com/giserzy/HybridGraph
-featured: false
 ---

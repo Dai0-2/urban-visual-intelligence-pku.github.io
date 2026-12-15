@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 6 对比了同一组全景街景的人工标注与 DeepLabV3+、PSPNet 和 SegNet 的植被分割结果。"
 links:
   paper: https://doi.org/10.1016/j.ufug.2023.128028
-featured: false
 ---

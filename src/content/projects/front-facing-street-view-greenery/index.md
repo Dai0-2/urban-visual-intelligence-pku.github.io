@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 1：四方向绿视率与沿视线方向的前向视角对比。"
 links:
   paper: https://doi.org/10.3390/ijgi14080287
-featured: false
 ---

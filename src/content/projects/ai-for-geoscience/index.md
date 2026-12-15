@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：地球科学研究的四种范式，从观测假设驱动到模型-数据联合驱动。
 links:
   paper: https://doi.org/10.1016/j.xinn.2024.100691
-featured: false
 ---

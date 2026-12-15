@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.isprsjprs.2022.06.011
   code: https://github.com/LandscapeWL/SHAPClab_UrbanPerception_StreetAccessibility
-featured: false
 ---

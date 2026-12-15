@@ -22,5 +22,4 @@ coverAlt:
     论文图形摘要：综述流程、全球无人机限飞高度地图，以及主流平台、传感器和应用领域。
 links:
   paper: https://doi.org/10.1016/j.jag.2026.105324
-featured: false
 ---

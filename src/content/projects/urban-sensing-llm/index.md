@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 1：大语言模型赋能的下一代城市感知。"
 links:
   paper: https://doi.org/10.1016/j.xinn.2024.100749
-featured: false
 ---

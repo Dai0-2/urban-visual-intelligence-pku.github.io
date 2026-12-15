@@ -21,5 +21,4 @@ coverAlt:
   zh: "论文图 6 对比了北京五环内街景采样点的感知得分与按交通分析区汇总后的空间分布。"
 links:
   paper: https://doi.org/10.12082/dqxxkx.2026.250586
-featured: false
 ---

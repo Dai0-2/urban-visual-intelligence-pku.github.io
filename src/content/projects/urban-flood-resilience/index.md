@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：京津冀研究区的位置、高程和 2020 年土地利用。
 links:
   paper: https://doi.org/10.1016/j.ijdrr.2025.105608
-featured: false
 ---

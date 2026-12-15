@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图形摘要：综述流程与主要发现。"
 links:
   paper: https://doi.org/10.1016/j.envres.2024.120213
-featured: false
 ---

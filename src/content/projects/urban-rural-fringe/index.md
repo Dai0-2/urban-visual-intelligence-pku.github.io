@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：整体框架，从街景标注到对乡村、城市和城乡结合部的多模态遥感分类。
 links:
   paper: https://doi.org/10.1109/jstars.2024.3439429
-featured: false
 ---

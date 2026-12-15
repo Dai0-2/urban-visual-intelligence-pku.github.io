@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：用 DeepLab V3+ 对街景图像做语义分割，以测量树木、草地等视觉要素。
 links:
   paper: https://doi.org/10.1029/2024GH001012
-featured: false
 ---

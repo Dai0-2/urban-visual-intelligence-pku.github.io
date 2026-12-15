@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 1：Neural City 概览，从真实城市到神经表示与推理引擎。"
 links:
   paper: https://doi.org/10.1016/j.xinn.2025.101149
-featured: false
 ---

@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：城市观测从航空摄影、卫星遥感、无人机到街景图像和地理标记数据的演进，以及四个新兴趋势。
 links:
   paper: https://doi.org/10.1038/s42949-024-00188-3
-featured: false
 ---

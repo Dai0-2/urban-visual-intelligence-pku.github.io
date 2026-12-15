@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 1：城市景观图像深度特征的提取、解读与应用框架。
 links:
   paper: https://doi.org/10.1016/j.cities.2025.106196
-featured: false
 ---

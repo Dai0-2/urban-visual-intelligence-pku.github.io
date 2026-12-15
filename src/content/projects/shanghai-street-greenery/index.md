@@ -21,5 +21,4 @@ coverAlt:
   zh: "论文图 7 用桑基图展示各采样点在 2013 年与 2019 年间的绿化类型变化。聚类 1 代表乔、灌、草三层兼备的绿化结构。"
 links:
   paper: https://doi.org/10.3724/j.fjyl.202401070016
-featured: false
 ---

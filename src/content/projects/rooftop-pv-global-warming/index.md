@@ -22,5 +22,4 @@ links:
   paper: https://doi.org/10.1038/s41558-025-02276-3
   code: https://doi.org/10.5281/zenodo.14749963
   dataset: https://doi.org/10.11888/HumanNat.tpdc.302010
-featured: false
 ---

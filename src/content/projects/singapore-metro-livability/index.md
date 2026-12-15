@@ -20,5 +20,4 @@ coverAlt:
   zh: "论文图 2 标出了新加坡地铁和轻轨车站及各站的 15 分钟步行圈。"
 links:
   paper: https://doi.org/10.1016/j.cities.2025.105727
-featured: false
 ---

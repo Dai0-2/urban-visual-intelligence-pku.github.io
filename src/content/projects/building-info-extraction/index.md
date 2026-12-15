@@ -23,5 +23,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.scs.2024.105393
   arxiv: https://arxiv.org/abs/2310.18899
-featured: false
 ---

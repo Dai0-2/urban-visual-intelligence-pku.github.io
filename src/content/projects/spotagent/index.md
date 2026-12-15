@@ -23,5 +23,4 @@ links:
   code: https://github.com/Dai0-2/Spotagent
   dataset: https://huggingface.co/datasets/jiafr1802/SpotAgenticCoT
   project: https://jiafr1802.github.io/SpotAgent-Paper/
-featured: true
 ---

@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 2：ALI-GRU 模型结构，包括 ALI-GC 层、编码器和解码器。
 links:
   paper: https://doi.org/10.1016/j.neunet.2025.107268
-featured: false
 ---

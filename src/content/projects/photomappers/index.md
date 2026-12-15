@@ -21,5 +21,4 @@ coverAlt:
 links:
   arxiv: https://arxiv.org/abs/2610.15403
   code: https://github.com/bobleegogogo/PhotoMappers-VLM
-featured: false
 ---

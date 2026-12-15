@@ -20,5 +20,4 @@ coverAlt:
   zh: 论文图 2：先将卫星影像转换为街景视角，再用地理身份与纹理引导的生成器合成街景。
 links:
   paper: https://doi.org/10.1016/j.isprsjprs.2026.03.049
-featured: false
 ---

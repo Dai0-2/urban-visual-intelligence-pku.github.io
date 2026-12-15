@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1016/j.jag.2024.104058
   code: https://github.com/LandscapeWL/SHAPClab_SolarRadiation_StreetOrientation
-featured: false
 ---

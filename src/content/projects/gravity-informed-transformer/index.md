@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1109/tpami.2025.3625859
   arxiv: https://arxiv.org/abs/2506.13678
-featured: false
 ---

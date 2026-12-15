@@ -21,5 +21,4 @@ coverAlt:
 links:
   paper: https://doi.org/10.1080/24694452.2024.2313515
   arxiv: https://arxiv.org/abs/2301.00580
-featured: false
 ---

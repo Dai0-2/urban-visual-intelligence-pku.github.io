@@ -86,7 +86,6 @@ claude   # 或 codex
     links:
       paper: https://ieeexplore.ieee.org/document/10994415
       code: https://github.com/Norman-Ou/GeoPix
-    featured: false
     ---
 
     （正文选填，可以用 Markdown 写更详细的介绍。）
@@ -151,7 +150,6 @@ git push -u origin add/ruizhe-ou-geopix
 
 - 只改自己的文件。多位实验室成员合作的项目，由一个人建项目，其他人的 id 写进 `members`。
 - 不要改 `src/components/`、`src/layouts/`、`src/pages/`、`src/styles/`、`src/i18n/`。页面外观有意见请提 issue。
-- `featured` 保持 `false`，由管理员决定。
 - 内容以正式发表版本为准，未公开的工作不要放。
 
 

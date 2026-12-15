@@ -15,7 +15,7 @@ Talk to the user in the language they use (usually Chinese).
 - Never edit another member's person file or project unless the user is a listed member of that project and only adds themselves to `members`.
 - Never invent facts. Authors, venue, year, date and links must come from the user or from the paper's official page (DOI, arXiv, publisher page). If you look something up, show it to the user and get confirmation before writing it.
 - Do not guess Chinese names, years of study or roles. Ask.
-- Do not change `themes.yaml` or set `featured: true`; those are admin decisions.
+- Do not change `themes.yaml`; it is an admin decision.
 
 ## 1. Find out what to add
 

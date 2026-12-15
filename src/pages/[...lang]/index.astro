@@ -101,8 +101,14 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
           }
         </div>
       </div>
-      <div class="list" id="projectList">
-        {projects.map((p) => <ProjectRow project={p} people={people} themes={themes} lang={lang} />)}
+      <div class="carousel">
+        <div class="track" id="projectList" tabindex="0" aria-label={t('nav.projects')}>
+          {projects.map((p) => <ProjectRow project={p} people={people} themes={themes} lang={lang} layout="card" />)}
+        </div>
+        <div class="car-nav">
+          <button class="arrow" type="button" data-dir="-1" aria-label={t('projects.prev')}>←</button>
+          <button class="arrow" type="button" data-dir="1" aria-label={t('projects.next')}>→</button>
+        </div>
       </div>
       <p class="empty" id="emptyMsg" hidden>{t('filter.empty')}</p>
     </div>
@@ -197,6 +203,68 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   const rows = [...document.querySelectorAll<HTMLElement>('#projectList > article')];
   const chips = [...document.querySelectorAll<HTMLButtonElement>('#filters .chip')];
   const empty = document.getElementById('emptyMsg')!;
+  const track = document.getElementById('projectList')!;
+  const arrows = [...document.querySelectorAll<HTMLButtonElement>('.car-nav .arrow')];
+
+  // Carousel: two rows of cards scrolling sideways. Touch and trackpads scroll natively;
+  // a mouse can drag the track, and the arrows page by the visible width.
+  function updateArrows() {
+    const max = track.scrollWidth - track.clientWidth - 1;
+    arrows[0].disabled = track.scrollLeft <= 0;
+    arrows[1].disabled = track.scrollLeft >= max;
+  }
+  for (const a of arrows) {
+    a.addEventListener('click', () => {
+      track.scrollBy({ left: Number(a.dataset.dir) * track.clientWidth * 0.9, behavior: 'smooth' });
+    });
+  }
+  track.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 320, behavior: 'smooth' });
+    }
+  });
+
+  let drag: { x: number; left: number; moved: boolean } | null = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) {
+      drag.moved = true;
+      track.classList.add('dragging');
+    }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const moved = drag.moved;
+    drag = null;
+    track.classList.remove('dragging');
+    // A drag that ends on a link should not open it.
+    if (moved) {
+      suppressClick = true;
+      setTimeout(() => (suppressClick = false), 0);
+    }
+  });
+  let suppressClick = false;
+  track.addEventListener(
+    'click',
+    (e) => {
+      if (suppressClick) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    },
+    { capture: true },
+  );
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+  updateArrows();
 
   function apply() {
     let shown = 0;
@@ -206,6 +274,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       if (ok) shown++;
     }
     empty.hidden = shown > 0;
+    track.scrollTo({ left: 0 });
+    updateArrows();
     for (const c of chips) c.setAttribute('aria-pressed', String(state[c.dataset.f!] === c.dataset.v));
   }
 
@@ -288,7 +358,37 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     cursor: pointer;
   }
   .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .list { border-top: 1px solid var(--line); margin-top: 16px; }
+  .carousel { margin-top: 16px; }
+  .track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 300px;
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-bottom: 12px;
+    cursor: grab;
+    scrollbar-color: var(--line) transparent;
+  }
+  .track > :global(article) { scroll-snap-align: start; }
+  .track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .track.dragging :global(a) { pointer-events: none; }
+  .car-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .arrow {
+    font: inherit;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .arrow:disabled { opacity: 0.4; cursor: default; }
+  @media (max-width: 640px) { .track { grid-auto-columns: 78vw; } }
   .empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
 
   .pi {

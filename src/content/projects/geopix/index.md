@@ -23,6 +23,7 @@ coverAlt:
   zh: GeoPix 在一个模型中完成描述、问答、指代分割等多种任务。
 links:
   paper: https://ieeexplore.ieee.org/document/10994415
+  arxiv: https://arxiv.org/abs/2501.06828
   code: https://github.com/Norman-Ou/GeoPix
 featured: true
 ---

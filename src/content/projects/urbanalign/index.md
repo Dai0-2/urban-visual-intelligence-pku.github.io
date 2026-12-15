@@ -11,9 +11,9 @@ authors: Yecheng Zhang, Rong Zhao, Zhizhou Sha, Yong Li, Lei Wang, Ce Hou, Wen J
 members: [yong-li, lei-wang, ce-hou]
 summary:
   en: >-
-    UrbanAlign aligns a frozen vision-language model with human judgements of urban scenes without changing any model weights. It mines interpretable evaluation dimensions, extracts concept scores with an Observer-Debater-Judge chain, and calibrates them to human ratings with locally weighted ridge regression. On Place Pulse 2.0 it reaches 72.2% accuracy across six perception categories, 15.5 points above zero-shot VLM prompting.
+    This paper introduces UrbanAlign, a post-hoc semantic calibration framework that aligns frozen vision-language models (VLMs) with human judgments of urban scenes without modifying model weights. The method mines interpretable evaluation dimensions, extracts concept scores through an Observer-Debater-Judge chain, and calibrates them to human ratings via locally weighted ridge regression. Evaluated on Place Pulse 2.0 across six perception categories, UrbanAlign achieves 72.2% accuracy, outperforming zero-shot VLM prompting by 15.5 percentage points.
   zh: >-
-    UrbanAlign 在不修改任何模型权重的情况下，让冻结的视觉语言模型与人类对城市场景的判断对齐。它先自动挖掘可解释的评价维度，再用 Observer-Debater-Judge 链提取概念得分，最后用局部加权岭回归把得分校准到人类评分。在 Place Pulse 2.0 的六类感知任务上，准确率达到 72.2%，比零样本 VLM 高 15.5 个百分点。
+    本文提出了事后语义校准框架 UrbanAlign，旨在不修改模型权重的前提下，使冻结参数的视觉语言模型（VLM）与人类对城市场景的评判保持一致。该方法挖掘可解释的评估维度，通过“观察者—辩论者—评判者”链式结构提取概念得分，并采用局部加权岭回归将其校准至人类评分。在 Place Pulse 2.0 数据集的六个感知类别评测中，UrbanAlign 取得了 72.2% 的准确率，较零样本视觉语言模型提示高出 15.5 个百分点。
 cover: ./cover.png
 coverAlt:
   en: >-

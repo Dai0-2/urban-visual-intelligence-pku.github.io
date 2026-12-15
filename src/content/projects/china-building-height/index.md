@@ -11,11 +11,9 @@ authors: Yizhi Zhang, Yi Wang, Quanhua Dong, Xiao-Jian Chen, Fan Zhang, Xuecao L
 members: [yi-wang, fan-zhang]
 summary:
   en: >-
-    An open dataset of annual building height across China at 30 m resolution from 1990 to 2019, produced with XGBoost from Landsat, Sentinel-1/2 and other remote sensing data.
-    Nationwide RMSE ranges from 3.20 to 4.27 m, and the maps show total building volume rising from 365.98 to 882.43 km³ over the period.
+    Addressing the scarcity of long-term, fine-resolution urban vertical data, this study generates an open 30 m annual building height dataset for China (1990–2019) by integrating multi-source remote sensing imagery via XGBoost, CCDC-derived references, and Total Variation denoising. Validation confirms stable nationwide accuracy with RMSEs of 3.20–4.27 m. Results reveal rapid three-dimensional urban expansion, as impervious surface area grew from 54,407.03 to 170,595.06 km² and total building volume rose from 365.98 to 882.43 km³, supporting longitudinal urban morphology research.
   zh: >-
-    这是一套覆盖全国、30 米分辨率的逐年建筑高度数据集（1990–2019），基于 Landsat、Sentinel-1/2 等多源遥感数据和 XGBoost 模型生成。
-    全国尺度 RMSE 在 3.20 到 4.27 米之间，数据显示这三十年间全国建筑总体积从 365.98 km³ 增长到 882.43 km³。
+    针对长时序精细分辨率城市三维建筑高度数据稀缺的问题，本研究融合多源遥感影像，结合XGBoost模型、CCDC参考样本与全变分去噪，构建了1990至2019年中国30米逐年开源建筑高度数据集。验证表明该数据集在全国尺度上精度稳定，均方根误差（RMSE）介于3.20至4.27米之间。数据集揭示了中国城市显著的水平与垂直扩张：不透水表面面积由54407.03平方公里增至170595.06平方公里，建筑总体积由365.98立方公里增至882.43立方公里，为长期三维城市形态研究奠定了数据基础。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 2 from the paper: workflow from variable preparation and model development to accuracy assessment and analysis of building growth."

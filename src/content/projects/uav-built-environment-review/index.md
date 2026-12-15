@@ -11,9 +11,9 @@ authors: Xinya Kong, Filip Biljecki, Jing Yao, Fan Zhang, Yan Zhang, Shensheng C
 members: [fan-zhang]
 summary:
   en: >-
-    This systematic review analyses 201 peer-reviewed studies (2015–2025) that use drones (UAVs) to perceive the built environment, together with a new dataset of UAV flight rules in 80 countries. Research is concentrated in the Global North, relies mostly on multirotor drones with RGB cameras, and 91% of studies use self-collected data that is often not shared. The authors propose an agenda centred on open science and more diverse technologies and methods.
+    To critically evaluate methodological practices in UAV-based built environment perception, this study systematically reviews 201 peer-reviewed articles (2015–2025) alongside a new dataset of UAV flight policies across 80 countries, combining PRISMA, machine learning, and large language models. The analysis reveals marked convergence: research clusters in the Global North with permissive regulations, relies heavily on multirotor UAVs with RGB sensors, and uses self-collected, largely non-public data (91%). The authors advocate open science, technological diversification, and broader methodologies for an equitable research future.
   zh: >-
-    这篇系统综述分析了 2015–2025 年间 201 篇利用无人机感知建成环境的研究，并整理了 80 个国家的无人机飞行政策数据。研究主要集中在全球北方，大多使用多旋翼无人机和 RGB 相机，91% 的研究依赖自行采集且往往不公开的数据。作者据此提出以开放科学、技术多样化和方法拓展为核心的研究议程。
+    为系统评估无人机建成环境感知中的方法学实践，本研究结合PRISMA、机器学习与大语言模型，系统综述了2015至2025年间的201篇同行评审论文，并构建了覆盖80个国家的无人机飞行政策数据集。分析揭示出显著的研究趋同特征：相关研究集中于法规较为宽松的全球北方地区，高度依赖多旋翼无人机与RGB传感器的标准化组合，且91%的研究采用往往不公开的自采数据。作者进而提出推进开放科学、拓展技术多样性与丰富研究方法的前瞻议程，以构建更稳健、公平的学术生态。
 cover: ./cover.jpg
 coverAlt:
   en: >-

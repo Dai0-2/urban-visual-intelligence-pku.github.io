@@ -11,14 +11,9 @@ authors: Haoran Li, Zhenzhou Yuan, Rui Yue, Guangchuan Yang, Chuang Zhu, Fan Zha
 members: [fan-zhang]
 summary:
   en: >-
-    The paper proposes a dynamic bus priority lane (DBPL) strategy for mixed traffic of human-driven and connected
-    autonomous vehicles. It lets selected autonomous vehicles use the bus lane and uses their leading effect to guide
-    platoons through intersections, with the right-of-way allocation solved by a mixed-integer linear program in a
-    rolling-horizon control loop. Simulations test the strategy at different autonomous vehicle penetration rates.
+    This study proposes a dynamic bus priority lane (DBPL) strategy for mixed traffic comprising human-driven vehicles (HDVs), connected and autonomous vehicles (CAVs), and connected autonomous buses (CABs). Leveraging CAVs' autonomous trajectory planning, the strategy grants selected CAVs right-of-way (ROW) in bus lanes while using their leading effects in general lanes to guide vehicle platoons through intersections. A mixed-integer linear programming (MILP) model incorporating lane-change effects minimizes total travel time within a rolling-horizon control framework, and two-scenario simulations evaluate performance across varying CAV market penetration rates.
   zh: >-
-    论文针对人工驾驶车辆与网联自动驾驶车辆混行的场景，提出动态公交优先车道（DBPL）策略。
-    策略允许部分自动驾驶车辆借用公交车道，并利用其头车效应引导车队通过交叉口；路权分配用混合整数线性规划求解，并在滚动时域框架中动态执行。
-    研究通过仿真评估了不同自动驾驶渗透率下的效果。
+    本研究面向由人工驾驶车辆（HDV）、网联自动驾驶车辆（CAV）与网联自动驾驶公交车（CAB）构成的混合交通环境，提出了一种动态公交优先车道（DBPL）策略。借助 CAV 的自主轨迹规划能力，该策略赋予部分 CAV 公交车道路权（ROW），并利用其在普通车道中的引导效应带领车队通过交叉口。研究构建了考虑换道影响的混合整数线性规划（MILP）模型，在滚动时域动态控制框架下最小化总行程时间，并通过双场景仿真评估了不同 CAV 市场渗透率下的策略表现。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: the dynamic bus priority lane concept with a central controller, buses, human-driven and autonomous vehicles."

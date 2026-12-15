@@ -6,20 +6,14 @@ theme: mobility
 type: paper
 year: 2026
 date: 2026-07-03
-venue: arXiv preprint
-# Full byline: Changjian Liu, Yong Gao, Yuqing Wang, Leyi Su, Honglei Guo, Zhiyang Wang, Xiaoyu Wang, Fan Zhang
-authors: Yuqing Wang, Fan Zhang (仅列课题组作者 / Lab authors only)
+venue: arXiv
+authors: Changjian Liu, Yong Gao, Yuqing Wang, Leyi Su, Honglei Guo, Zhiyang Wang, Xiaoyu Wang, Fan Zhang
 members: [yuqing-wang, fan-zhang]
 summary:
   en: >-
-    OpFlow makes origin–destination flow prediction more robust to distribution shift. Instead of fitting
-    raw counts, it learns how spatial conditions shape relative destination choices, then rebuilds flows
-    by combining this allocation with a separately calibrated origin scale. Synthetic shifts and a
-    real-world experiment show improved robustness when the environment changes.
+    Deep origin-destination (OD) flow models trained on raw counts suffer under distribution shift because count supervision conflates origin demand scale with destination allocation. To improve transferability, this study proposes OpFlow, a mechanism-constrained framework that learns identifiable row-centered choice potentials conditioned on spatial exposures and combines the induced allocation with a separately calibrated origin scale. Theoretical analysis shows classical spatial interaction laws emerge as restricted cases, and both synthetic shift benchmarks and a real-world experiment confirm enhanced robustness under environment shifts.
   zh: >-
-    OpFlow 关注 OD 流量预测在分布偏移下的稳健性。它不直接拟合原始计数，
-    而是学习空间条件如何决定对各目的地的相对选择偏好，再与单独校准的出发地总量结合来重建流量。
-    合成偏移实验和真实数据实验都表明，环境变化时该方法更稳健。
+    基于原始流量计数训练的深度起讫点（OD）流量预测模型在分布偏移下表现脆弱，因为原始计数监督混淆了出发地需求规模与目的地分配机制。为此，本研究提出机制约束框架OpFlow，通过学习以空间暴露条件为前提的可识别行中心化选择势能，并将由此导出的分配比例与独立校准的出发地规模相结合以重构流量。理论分析表明经典空间交互定律是其受限特例，合成偏移基准与真实世界实验均验证了该框架在环境变化下的更强稳健性。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: from raw OD counts to the transferable exposure-to-choice mechanism."

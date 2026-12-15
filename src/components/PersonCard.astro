@@ -27,9 +27,9 @@ const links = Object.entries(d.links).filter(([, url]) => url) as [string, strin
   </div>
   <p class="int">
     {pick(d.interests, lang)}
-    {links.map(([k, url]) => (
+    {links.map(([k, url], index) => (
       <>
-        {' · '}
+        {(index > 0 || d.interests) && ' · '}
         <a href={url} target="_blank" rel="noopener">{t(`link.${k}` as UIKey)} ↗</a>
       </>
     ))}

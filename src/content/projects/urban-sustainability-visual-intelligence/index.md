@@ -11,13 +11,9 @@ authors: Yingjing Huang, Fan Zhang
 members: [yingjing-huang, fan-zhang]
 summary:
   en: >-
-    A perspective on how visual intelligence applied to satellite, aerial, street view and crowdsourced imagery can
-    support urban sustainability. It organises the field into three levels: observation (measuring visible conditions),
-    inference (linking visible cues to socio-environmental outcomes) and intervention (planning and design support),
-    with humans kept in the loop.
+    This perspective examines how visual intelligence applied to satellite, aerial, street-view, and crowdsourced imagery can advance urban sustainability. It organizes the field into three progressive levels—observation for measuring visible urban conditions, inference for linking visual cues to socio-environmental outcomes, and intervention for supporting urban planning and design—while emphasizing the essential role of keeping humans in the loop.
   zh: >-
-    这篇观点文章讨论如何利用卫星、航空、街景和众包图像上的视觉智能支持城市可持续发展。
-    文章将相关研究分为观测（测量可见的城市状况）、推断（把视觉线索与社会和环境结果联系起来）和干预（支持规划与设计）三个层次，并强调人在回路中的作用。
+    本评述探讨了将视觉智能应用于卫星、航空、街景及众包影像以推动城市可持续发展的路径。文章将该领域系统划分为三个递进层次——用于测量可见城市状况的观测、将视觉线索关联至社会环境结果的推断，以及支持城市规划与设计的干预——同时强调在全过程中保持“人在回路”的关键作用。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: urban visual data support sustainability through observation, inference and intervention."

@@ -11,11 +11,9 @@ authors: Ce Hou, Fan Zhang, Yuhao Kang, Song Gao, Yong Li, Fábio Duarte, Sen Li
 members: [ce-hou, fan-zhang, yong-li]
 summary:
   en: >-
-    The study trains deep learning models that estimate house prices from street view images in each city, then applies one city's model to another city's neighborhoods.
-    The resulting "transferred bias" measures how cities differ in their physical and socioeconomic environments and how balanced the two are.
+    To holistically assess the balance between urban physical and socioeconomic environmental development, this study introduces a transfer-inference framework grounded in house prices and street view imagery. Deep learning models are first trained for individual cities to predict house prices from neighborhood visual appearance, and then applied across cities to measure transferred bias—the prediction disparity caused by mismatches between local streetscapes and external models. Results show that transferred bias effectively quantifies inter-city disparities between physical and socioeconomic environments, enabling systematic evaluation of urban developmental balance.
   zh: >-
-    研究为每个城市训练一个由街景图像估计房价的深度学习模型，再把某个城市的模型用于另一个城市的街区。
-    由此得到的"迁移偏差"可以衡量城市之间物理环境与社会经济环境的差异，以及两者发展是否平衡。
+    为整体评估城市物质环境与社会经济环境发展的平衡性，本研究提出一种基于房价与街景影像的迁移推断框架。该方法首先为各城市分别训练深度学习模型，以街景呈现的社区外观预测房价；随后通过跨城市迁移推断，将一城社区外观输入另一城模型，提取因外观与模型失配导致的预测偏差即“迁移偏差”。结果表明，迁移偏差能够有效量化城市间物质环境与社会经济环境的差异，为深入评估二者的城市发展平衡提供了新途径。
 cover: ./cover.jpg
 coverAlt:
   en: "Framework figure from the paper: house-price models trained on neighborhood appearance (stage 1) and transfer inference that yields the transferred bias (stage 2)."

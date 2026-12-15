@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Avatar from '../../../components/Avatar.astro';
 import ProjectRow from '../../../components/ProjectRow.astro';
 import { getLang, href, pick, useT, type UIKey } from '../../../i18n';
-import { altName as getAltName, getPeople, getProjects, getThemes, projectsOf, years } from '../../../lib/data';
+import { altName as getAltName, getPeople, getAllProjects, getThemes, projectsOf, years } from '../../../lib/data';
 
 export async function getStaticPaths() {
   const people = await getPeople();
@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 
 const lang = getLang(Astro.params.lang);
 const t = useT(lang);
-const [projects, people, themes] = await Promise.all([getProjects(), getPeople(), getThemes()]);
+const [projects, people, themes] = await Promise.all([getAllProjects(), getPeople(), getThemes()]);
 const person = people.find((p) => p.id === Astro.props.id)!;
 const d = person.data;
 const mine = projectsOf(person.id, projects);

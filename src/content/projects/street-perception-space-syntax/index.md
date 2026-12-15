@@ -11,11 +11,9 @@ authors: Lei Wang, Xin Han, Jie He, Taeyeol Jung
 members: [lei-wang]
 summary:
   en: >-
-    Which streets are easy to reach but unpleasant to walk along?
-    In Hangzhou’s Binjiang District, a deep learning model rated six aspects of each street scene.
-    Combining the ratings with a space syntax analysis of pedestrian access helped identify priorities for street improvements.
+    This study integrates deep learning and space syntax to evaluate large-scale street space quality and support human-centered urban planning in Binjiang District, Hangzhou. A deep learning model scores street images across six positive and negative perceptual dimensions, identifying top-20% high- and low-quality streets and overlaying accessibility to locate high-priority planning areas. Multiple linear regression reveals that positive perceptions correlate positively with plants and roads and negatively with walls, ground, water, and fences, while negative perceptions correlate positively with walls and buildings.
   zh: >-
-    哪些街道容易到达，沿途体验却不佳？研究用深度学习评估杭州滨江区街景的六个感知维度，再结合空间句法测算步行可达性，找出值得优先改善的路段。
+    本研究结合深度学习与空间句法，在杭州滨江区开展大尺度街道空间品质评估，以支持以人为本的城市规划。研究利用深度学习模型对街景影像在六个正向与负向感知维度上进行评分，识别出排名前 20% 的高品质与低品质街道，并叠加街道可达性以确定优先规划区域。多元线性回归表明，正向感知与植物和道路呈正相关，与墙体、地面、水体和围栏呈负相关，而负向感知与墙体和建筑呈正相关。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 5 maps predicted ratings of beauty, liveliness, safety, wealth, depression and boredom along streets in Binjiang District."

@@ -11,14 +11,9 @@ authors: Zhenghong Wang, Yi Wang, Furong Jia, Kun Liu, Yishan Zhang, Fan Zhang, 
 members: [yi-wang, furong-jia, fan-zhang]
 summary:
   en: >-
-    Some electricity generation series in a grid fluctuate earlier than others and can serve as leading indicators.
-    This work models these cross-source, cross-region relations with a graph module (ALI-GC) and builds ALI-GRU for
-    forecasting hourly generation up to a month ahead. On U.S. regional hourly data from 2018 to 2024 it outperforms
-    state-of-the-art models by up to 11.63%.
+    To balance multi-source electricity generation under renewable energy instability, this study examines cross-regional energy correlations and identifies early-fluctuating time series as leading indicators. It proposes ALI-GC to model global energy source interactions and ALI-GRU, a deep learning model for collaborative hourly forecasting up to one month ahead. Evaluated on U.S. regional hourly data from 2018 to 2024, ALI-GRU outperforms state-of-the-art models by up to 11.63% in end-to-end and online learning scenarios, demonstrating strong real-time adaptability for renewable energy management.
   zh: >-
-    电网中部分发电时间序列会比其他序列更早出现波动，可以作为“先行指标”。
-    本文用图模块 ALI-GC 刻画不同能源、不同区域之间的这种关系，并提出 ALI-GRU 预测未来最长一个月的逐时发电量。
-    在 2018–2024 年美国区域逐时发电数据上，其表现比现有最优模型最多提升 11.63%。
+    为应对可再生能源波动并平衡多源电力生产，本研究重新审视了跨区域能源间的互相关性，将呈现早期波动的时间序列识别为先行指标。基于先行指标，本文提出用于全局能源交互建模的 ALI-GC，以及面向长达一个月跨度协同逐小时发电预测的深度学习模型 ALI-GRU。基于 2018 至 2024 年全美区域级逐小时发电数据的实验表明，ALI-GRU 在端到端预测与在线学习场景中较现有最优模型性能提升最高达 11.63%，展现出优异的实时适应性，有助于提升可再生能源管理与利用水平。
 cover: ./cover.png
 coverAlt:
   en: "Figure 2 from the paper: the ALI-GRU architecture with the ALI-GC layer, encoder and decoder."

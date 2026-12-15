@@ -11,11 +11,9 @@ authors: Hou Jiang, Ling Yao, Jun Qin, Wenli Zhao, Tang Liu, Rui Zhu, Fangyu Din
 members: [fan-zhang]
 summary:
   en: >-
-    A global assessment of façade-integrated photovoltaics (FIPV) combining building datasets, climate projections and façade-scale simulations.
-    Deployable FIPV could generate about 732.5 TWh of electricity a year, over 80% of urban districts would save money over the system lifetime, and adoption by 2050 could cut up to 37.7 GtCO2 of emissions.
+    This study conducts a global assessment of façade-integrated photovoltaics (FIPV) by combining building datasets, climate projections, and façade-scale simulations. The results indicate that deployable FIPV could generate approximately 732.5 TWh of electricity annually, while over 80% of urban districts would achieve net cost savings over the system lifetime. Furthermore, widespread adoption by 2050 could reduce carbon emissions by up to 37.7 GtCO2, underscoring FIPV’s potential to strengthen global climate resilience.
   zh: >-
-    研究结合全球建筑数据、气候情景和立面尺度模拟，评估了建筑立面光伏（FIPV）在全球的潜力。
-    可部署的立面光伏每年可发电约 732.5 TWh，超过 80% 的城市片区在全生命周期内能节省开支，到 2050 年推广后可累计减排最多 37.7 GtCO2。
+    本研究综合建筑数据集、气候预测与立面尺度模拟，对建筑立面一体化光伏（FIPV）开展了全球评估。结果表明，可部署的FIPV每年可发电约732.5 TWh，且超过80%的城市区域在系统全生命周期内能够实现成本节约。此外，到2050年推广应用FIPV最高可削减37.7 GtCO2的碳排放，凸显其在增强全球气候韧性方面的重要潜力。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: spatial and temporal characteristics of FIPV generation in meeting building electricity demand."

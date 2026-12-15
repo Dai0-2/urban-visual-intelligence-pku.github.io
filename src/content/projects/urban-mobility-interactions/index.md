@@ -6,20 +6,14 @@ theme: mobility
 type: paper
 year: 2026
 date: 2026-09-07
-venue: arXiv preprint
+venue: arXiv
 authors: Yi Wang, Jing Li, Jinliang Deng, Zhenghong Wang, Yizhi Zhang, Fan Zhang, Ivor W. Tsang, Yu Liu
 members: [yi-wang, fan-zhang]
 summary:
   en: >-
-    This work shows that future origin-destination (OD) flows can be inferred from area-level aggregated
-    counts alone, without tracking individuals. An uncertainty-aware, physics-informed framework tested on
-    twelve mobility datasets from US and Chinese cities reaches accuracy comparable to models that use
-    historical OD matrices as input, and its probabilistic modelling corrects the underestimation of sparse,
-    high-value corridors.
+    To infer directional urban mobility flows without continuous individual-level tracking, this study demonstrates that aggregated area-level counts retain sufficient signal to reconstruct evolving origin–destination (OD) matrices. Using an uncertainty-aware, physics-informed framework evaluated across twelve mobility datasets from cities in the United States and China, the method predicts future OD flows solely from aggregated counts with accuracy comparable to models using historical OD inputs. Probabilistic modeling mitigates underestimation of sparse high-value corridors, while generation-before-assignment architectures better preserve spatial heterogeneity, enabling lower-exposure, deployable urban intelligence.
   zh: >-
-    该工作表明，仅凭城市已有的区域级聚合人数统计，无需追踪个体轨迹，也能推断未来的 OD（起讫点）流量。
-    作者提出一个考虑不确定性的物理约束框架，在美国和中国城市的 12 个出行数据集上，其精度可与以历史 OD 矩阵为输入的模型相当，
-    概率建模还纠正了对稀疏但重要通道流量的系统性低估。
+    为在不依赖持续个体追踪的前提下推断城市定向出行流，本研究表明仅凭区域聚合计数即可保留足够信息以重构动态演化的起讫点（OD）矩阵。研究提出了一种不确定性感知的物理信息融合框架，并在中美城市共12个出行数据集上验证，仅利用聚合计数便实现了与输入历史OD矩阵模型相当的未来OD流预测精度。概率建模有效缓解了稀疏高值走廊的系统性低估，而“先生成后分配”架构更好地保留了空间异质性，为低隐私暴露、可部署的城市智能提供了新路径。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: the ODIN framework, combining spatio-temporal transformer blocks with a temporal resolved gravity model and a disentangled Gaussian mixture model to predict OD flows from inflow/outflow."

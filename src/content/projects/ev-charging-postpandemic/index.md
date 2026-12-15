@@ -11,14 +11,9 @@ authors: Linlin You, Rui Zhu, Mei-Po Kwan, Min Chen, Fan Zhang, Bisheng Yang, Ma
 members: [fan-zhang]
 summary:
   en: >-
-    Using EV charging records from 292 Chinese cities (February to May 2022) and a federated meta-learning model,
-    the study measures how local and nearby COVID-19 cases changed charging behavior. Charging in 74 cities was
-    affected, but charging counts fell by less than 25% in most of them, and some cities saw longer, larger charging
-    sessions, suggesting drivers adapted by switching to fast charging rather than giving up EV travel.
+    Rapid growth in electric vehicle adoption has intensified charging anxiety, manifesting in prolonged reservation and waiting times at public stations. Infectious disease outbreaks such as COVID-19 further disrupted travel patterns and dampened willingness to use electric vehicles due to time costs and infection risks during public charging. Addressing these challenges, this study investigates adaptive shifts in electric vehicle charging behavior toward the postpandemic era using federated meta-learning.
   zh: >-
-    研究收集了全国 292 个城市 2022 年 2 至 5 月的电动汽车充电记录，用联邦元学习模型分析本地和周边城市新冠病例对充电行为的影响。
-    结果显示有 74 个城市的充电行为受到影响，但多数城市充电次数降幅不足 25%，部分城市单次充电时长和电量反而增加，
-    说明用户更多是转向快充来适应，而不是放弃电动车出行。
+    电动汽车的快速普及加剧了充电焦虑，表现为公共充电站的预约与等待时间显著延长。新冠疫情等传染病带来的出行限制进一步改变了人们的出行行为，并因公共场所充电耗时且增加感染风险而降低了电动汽车的使用意愿。针对上述挑战，本研究采用联邦元学习方法，探究面向后疫情时代的电动汽车充电行为适应性演变。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: analysis of hourly EV charging behavior in 74 Chinese cities."

@@ -11,13 +11,9 @@ authors: Lijun Wang, Zurui Ao, Shengli Tao, Xie Hu, Xiaomei Hu, Yongxuan Ran, Gu
 members: [fan-zhang]
 summary:
   en: >-
-    Using satellite InSAR data from 2014 to 2023, the authors map local land subsidence at high resolution
-    for 465 cities worldwide with more than one million people. Subsidence is most severe in Southeast Asia,
-    West–Central Asia and North America, and many Southeast and East Asian cities are slowing down while
-    large urban areas there still show accelerating subsidence.
+    Using satellite InSAR observations from 2014 to 2023, this study maps high-resolution local land subsidence and its changing trajectories across 465 global cities with populations exceeding one million. The analysis reveals that land subsidence is most severe in Southeast Asia, West–Central Asia, and North America. While subsidence rates are decelerating in many Southeast and East Asian cities, major urban areas within these regions continue to experience accelerating subsidence.
   zh: >-
-    作者利用 2014—2023 年的卫星 InSAR 数据，为全球 465 个百万人口以上城市绘制了高分辨率的地面沉降图。
-    沉降在东南亚、中西亚和北美最为严重；东南亚和东亚不少城市的沉降在减缓，但这些地区仍有大片城区沉降在加速。
+    本研究利用2014至2023年的卫星合成孔径雷达干涉测量（InSAR）数据，对全球465座百万人口以上城市的局部地面沉降及其演变轨迹进行了高分辨率制图。分析显示，地面沉降在东南亚、西亚—中亚及北美地区最为严峻。尽管东南亚和东亚许多城市的沉降速率正在放缓，但这些地区的部分大型城市群仍呈现沉降加速趋势。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: InSAR-derived and VLM-aligned land subsidence patterns for 465 major cities worldwide."

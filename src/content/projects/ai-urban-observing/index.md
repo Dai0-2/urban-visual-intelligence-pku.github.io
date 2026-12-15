@@ -11,13 +11,9 @@ authors: Qihao Weng, Zhiwei Li, Yinxia Cao, Xiaoyan Lu, Paolo Gamba, Xiaoxiang Z
 members: [fan-zhang]
 summary:
   en: >-
-    A commentary on how combining artificial intelligence with Earth observation is changing urban studies.
-    The authors expect AI to enable deeper interpretation, autonomous identification of urban issues and
-    customized urban design, while integrating diverse geospatial big data, data security and a general
-    analytical framework remain open problems.
+    This commentary examines how integrating artificial intelligence (AI) with Earth observation (EO) advances urban observing, sensing, imaging, mapping, and related applications. It highlights AI’s potential to enable deeper interpretation of urban environments, autonomous identification of urban issues, and customized urban design. Meanwhile, key open challenges persist, particularly in integrating heterogeneous geospatial big data, ensuring data security, and establishing a general analytical framework.
   zh: >-
-    这篇评论文章讨论人工智能与对地观测的结合如何改变城市研究。作者认为 AI 将带来更深入的解译、
-    对城市问题的自主识别以及定制化的城市设计；而多源地理空间大数据的融合、数据安全和通用分析框架仍是待解决的问题。
+    这篇评述文章探讨了人工智能（AI）与地球观测（EO）的融合如何推动城市观测、感知、成像、制图及相关应用的发展。文章指出，人工智能有望实现对城市环境的深度解译、城市问题的自主识别以及定制化城市设计。同时，该领域仍面临诸多开放性挑战，尤其是在多源地理空间大数据融合、数据安全保障以及通用分析框架构建等方面。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: the evolution of urban observation from aerial photography to satellites, UAVs, street-level imagery and geo-tagged data, with four emerging trends."

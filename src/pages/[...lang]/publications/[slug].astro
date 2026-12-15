@@ -16,10 +16,11 @@ const t = useT(lang);
 const [projects, people, themes] = await Promise.all([getProjects(), getPeople(), getThemes()]);
 const project = projects.find((p) => p.id === Astro.props.id)!;
 const d = project.data;
+const [byline, labOnly] = d.authors.split(' (仅列课题组作者');
 const theme = themes.find((th) => th.id === d.theme.id)!;
 const members = membersOf(project, people);
 const related = projects.filter((p) => p.id !== project.id && p.data.theme.id === d.theme.id).slice(0, 4);
-const links = Object.entries(d.links).filter(([, url]) => url) as [string, string][];
+const links = Object.entries(d.links).filter(([key, url]) => url && !(key === 'arxiv' && d.links.paper)) as [string, string][];
 const { Content } = await render(project);
 const hasBody = Boolean(project.body?.trim());
 ---
@@ -31,15 +32,15 @@ const hasBody = Boolean(project.body?.trim());
       <span class:list={['tag', { accent: d.type === 'paper' }]}>{t(`type.${d.type}`)}</span>
       <span>{theme.data.code} · {pick(theme.data.name, lang)}</span>
       <span>{d.year}</span>
-      {d.venue && <span>{d.venue}</span>}
     </p>
+    {d.venue && <p class="meta">{d.venue}</p>}
     <h1>{pick(d.title, lang)}</h1>
-    <p class="authors"><span class="eyebrow">{t('project.authors')}</span> {d.authors}</p>
+    <p class="authors"><span class="eyebrow">{t(labOnly ? 'project.members' : 'project.authors')}</span> {byline}</p>
 
-    <figure>
+    {d.cover && <figure>
       <Image src={d.cover} alt={pick(d.coverAlt, lang) || pick(d.title, lang)} width={1600} />
       {d.coverAlt && <figcaption>{pick(d.coverAlt, lang)}</figcaption>}
-    </figure>
+    </figure>}
 
     <div class="cols">
       <div class="main">

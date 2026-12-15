@@ -11,14 +11,9 @@ authors: Zongrong Li, Fan Zhang, Shaoqing Dai, Wufan Zhao
 members: [fan-zhang]
 summary:
   en: >-
-    Street view imagery is sparse in many parts of the world. GeoIdentity-Sat2Street generates street views from
-    satellite images, combining a polar transformation, ControlNet guidance and location-aware text prompts so the
-    results keep the look of the place. The authors also build a benchmark of 50,000 paired satellite and street
-    view images from five cities on five continents.
+    To address global disparities in street-view imagery coverage, this study introduces GeoIdentity-Sat2Street, a framework that synthesizes street-level views from satellite imagery while preserving local geographic identity. The method integrates polar transformation, ControlNet guidance, and location-aware text prompts to maintain place-specific visual characteristics. In addition, the authors construct a benchmark dataset comprising 50,000 paired satellite and street-view images across five cities spanning five continents.
   zh: >-
-    全球许多地区缺少街景影像。GeoIdentity-Sat2Street 从卫星影像生成街景，
-    结合极坐标变换、ControlNet 引导和带地点信息的文本提示，使生成结果保留当地的地理特征。
-    作者还构建了一个包含五大洲五个城市、5 万对卫星与街景图像的评测数据集。
+    为弥补全球街景影像覆盖的不均衡问题，本研究提出了GeoIdentity-Sat2Street框架，旨在从卫星影像生成保留地域身份特征的街景图像。该方法融合了极坐标变换、ControlNet引导以及位置感知文本提示，以维持特定地区的视觉风貌。此外，作者还构建了涵盖五大洲五座城市、包含50,000对卫星与街景配对影像的基准数据集。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 2 from the paper: satellite-to-street-view conversion followed by a geographic identity and texture-guided generator."

@@ -7,7 +7,17 @@ export type Theme = CollectionEntry<'themes'>;
 
 export const roleOrder = ['pi', 'postdoc', 'phd', 'master', 'undergrad', 'assistant', 'alumni'] as const;
 
+const labLeads = new Set(['fan-zhang', 'lei-wang', 'yong-li']);
+
+export function isLabProject(project: Project): boolean {
+  return project.data.members.some(({ id }) => labLeads.has(id));
+}
+
 export async function getProjects(): Promise<Project[]> {
+  return (await getAllProjects()).filter(isLabProject);
+}
+
+export async function getAllProjects(): Promise<Project[]> {
   const all = await getCollection('projects');
   // Astro only logs broken references inside arrays; fail the build instead so CI catches typos.
   const ids = new Set((await getCollection('people')).map((p) => p.id));

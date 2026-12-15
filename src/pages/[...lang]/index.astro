@@ -140,6 +140,10 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
                   </>
                 )}
               </dl>
+              <div class="link-row">
+                {pi.data.links.profile && <a href={pi.data.links.profile}>{t('link.profile')} ↗</a>}
+                {pi.data.links.scholar && <a href={pi.data.links.scholar}>{t('link.scholar')} ↗</a>}
+              </div>
             </div>
           </article>
         )
@@ -221,7 +225,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   track.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
-      track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * 320, behavior: 'smooth' });
+      const width = rows.find((row) => !row.hidden)?.offsetWidth || track.clientWidth;
+      track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * width, behavior: 'smooth' });
     }
   });
 
@@ -374,7 +379,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     display: grid;
     grid-auto-flow: column;
     grid-template-rows: repeat(2, auto);
-    grid-auto-columns: 300px;
+    grid-auto-columns: 360px;
     gap: 16px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -399,7 +404,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   }
   .arrow:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
   .arrow:disabled { opacity: 0.4; cursor: default; }
-  @media (max-width: 640px) { .track { grid-auto-columns: 78vw; } }
+  @media (max-width: 640px) { .track { grid-auto-columns: min(90vw, 380px); } }
   .empty { padding: 28px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: var(--radius); }
 
   .pi {
@@ -418,6 +423,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   .pi h3 small { font-family: var(--font-body); font-size: 16px; font-weight: 400; color: var(--muted); margin-left: 10px; }
   .pi .role { color: var(--accent); font-weight: 600; font-size: 14px; margin: 6px 0 12px; }
   .pi p { margin: 0 0 12px; }
+  .pi .link-row { margin-top: 14px; }
   .pi dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 14px 0 0; font-size: 14px; }
   .pi dt { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 2px; }
   .pi dd { margin: 0; }

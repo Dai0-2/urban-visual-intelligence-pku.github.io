@@ -40,8 +40,6 @@ const ui = {
     'hero.title': '用影像与人工智能理解城市',
     'hero.lede':
       '我们研究城市的样貌、感受与运行方式：利用街景影像、遥感数据和多模态大模型，度量建成环境以及生活在其中的人。',
-    'hero.browse': '浏览项目',
-    'hero.join': '加入实验室',
     'stats.themes': '研究方向',
     'stats.projects': '项目与成果',
     'stats.members': '成员',
@@ -118,8 +116,6 @@ const ui = {
     'hero.title': 'Seeing cities through images and AI',
     'hero.lede':
       'We study how cities look, feel and function, using street-level imagery, remote sensing and multimodal foundation models to measure the built environment and the people who live in it.',
-    'hero.browse': 'Browse projects',
-    'hero.join': 'Join the lab',
     'stats.themes': 'Themes',
     'stats.projects': 'Projects',
     'stats.members': 'Members',

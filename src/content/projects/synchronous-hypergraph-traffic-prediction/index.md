@@ -2,7 +2,7 @@
 title:
   en: "SHGCN"
 theme: mobility
-type: paper
+type: model
 year: 2022
 date: "2022-11"
 venue: "Proceedings of the 5th ACM SIGSPATIAL International Workshop on AI for Geographic Knowledge Discovery"

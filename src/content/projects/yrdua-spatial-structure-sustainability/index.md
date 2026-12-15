@@ -2,7 +2,7 @@
 title:
   en: "Analyzing “economy-society-environment” sustainability from the perspective of urban spatial structure: A case study of the Yangtze River delta urban agglomeration"
 theme: climate
-type: paper
+type: empirical
 year: 2023
 date: "2023-09"
 venue: "Sustainable Cities and Society"

@@ -2,7 +2,7 @@
 title:
   en: "Evaluating healthcare resource inequality in Beijing, China based on an improved spatial accessibility measurement"
 theme: mobility
-type: paper
+type: empirical
 year: 2021
 date: "2021-03-02"
 venue: "Transactions in GIS"

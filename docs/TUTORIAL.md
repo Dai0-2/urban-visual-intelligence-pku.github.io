@@ -71,7 +71,7 @@ claude   # 或 codex
       en: "GeoPix: A Multimodal Large Language Model for Pixel-level Image Understanding in Remote Sensing"   # 按论文原样，不加 [会议 年份] 前缀
     short: GeoPix            # 简称，显示在成员卡片上，最多 24 个字符
     theme: foundation        # foundation | geoagent | sensing | perception | mobility | climate
-    type: paper              # paper | dataset | code | demo
+    type: model              # model 模型 | method 方法 | empirical 实证 | dataset 数据 | review 综述
     year: 2025
     date: 2025-05            # 发表日期，用于排序
     venue: IEEE Geoscience and Remote Sensing Magazine

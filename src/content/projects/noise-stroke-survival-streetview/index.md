@@ -2,7 +2,7 @@
 title:
   en: "Street view images help to reveal the impact of noisy environments on the survival duration of stroke patients"
 theme: climate
-type: paper
+type: empirical
 year: 2025
 date: "2025-09-26"
 venue: "International Journal of Health Geographics"

@@ -2,7 +2,7 @@
 title:
   en: "Decoding the public gaze: a deep learning framework for assessing the perception of architectural heritage"
 theme: perception
-type: paper
+type: empirical
 year: 2026
 date: "2026-07-14"
 venue: "Civil Engineering and Environmental Systems"

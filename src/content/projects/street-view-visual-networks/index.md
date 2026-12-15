@@ -2,7 +2,7 @@
 title:
   en: "From street view to visual networks: Image-based mapping of landmark visibility and urban visual connections"
 theme: perception
-type: paper
+type: method
 year: 2027
 date: "2027-02"
 venue: "Cities"

@@ -3,7 +3,7 @@ title:
   en: "GeoBanana: Unified Generative Learning for Remote Sensing Perception"
 short: GeoBanana
 theme: foundation
-type: paper
+type: model
 year: 2026
 date: 2026-12-13
 venue: arXiv

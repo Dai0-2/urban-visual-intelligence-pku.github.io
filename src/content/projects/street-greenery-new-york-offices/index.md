@@ -2,7 +2,7 @@
 title:
   en: "The financial impact of street-level greenery on New York commercial buildings"
 theme: sensing
-type: paper
+type: empirical
 year: 2021
 date: "2021-10"
 venue: "Landscape and Urban Planning"

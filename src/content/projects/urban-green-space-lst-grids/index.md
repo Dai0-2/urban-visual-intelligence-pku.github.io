@@ -2,7 +2,7 @@
 title:
   en: "Impact of Spatial Configuration of Urban Green Space and Urban Impervious Surface on Land Surface Temperature: A Multi-Grid Perspective"
 theme: climate
-type: paper
+type: empirical
 year: 2022
 date: "2022-09-01"
 venue: "Photogrammetric Engineering & Remote Sensing"

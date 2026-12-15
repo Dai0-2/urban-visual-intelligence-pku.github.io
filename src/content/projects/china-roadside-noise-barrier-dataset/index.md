@@ -2,7 +2,7 @@
 title:
   en: "Vectorized dataset of roadside noise barriers in China using street view imagery"
 theme: sensing
-type: paper
+type: dataset
 year: 2022
 date: "2022-09-06"
 venue: "Earth System Science Data"

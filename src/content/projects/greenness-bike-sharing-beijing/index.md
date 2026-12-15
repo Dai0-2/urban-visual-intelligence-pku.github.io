@@ -2,7 +2,7 @@
 title:
   en: "Does greenness bring more green travelling? Evidence from free-floating bike-sharing in Beijing"
 theme: mobility
-type: paper
+type: empirical
 year: 2023
 date: "2023-05"
 venue: "Journal of Transport Geography"

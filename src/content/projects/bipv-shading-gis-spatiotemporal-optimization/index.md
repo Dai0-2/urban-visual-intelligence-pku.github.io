@@ -2,7 +2,7 @@
 title:
   en: "Planning the installation of building-integrated photovoltaic shading devices: A GIS-based spatiotemporal analysis and optimization approach"
 theme: climate
-type: paper
+type: method
 year: 2023
 date: "2023-11"
 venue: "Renewable Energy"

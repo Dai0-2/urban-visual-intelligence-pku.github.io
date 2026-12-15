@@ -3,7 +3,7 @@ title:
   en: "What Makes a Place Safe? Assessing AI-Generated Safety Perception Scores Using Stockholm’s Street View Images"
 short: Safety perception
 theme: perception
-type: paper
+type: empirical
 year: 2025
 date: 2025-05-22
 venue: The British Journal of Criminology

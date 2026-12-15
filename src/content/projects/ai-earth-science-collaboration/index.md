@@ -3,7 +3,7 @@ title:
   en: "Collaboration between artificial intelligence and Earth science communities for mutual benefit"
 short: AI and Earth science
 theme: foundation
-type: paper
+type: review
 year: 2024
 date: 2024-10-09
 venue: Nature Geoscience

@@ -2,7 +2,7 @@
 title:
   en: "Measuring Urban Green Space Exposure Based on Street View Images and Machine Learning"
 theme: sensing
-type: paper
+type: empirical
 year: 2024
 date: "2024-04-03"
 venue: "Forests"

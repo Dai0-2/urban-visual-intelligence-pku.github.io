@@ -2,7 +2,7 @@
 title:
   en: "The Heterogeneous Effects of Microscale-Built Environments on Land Surface Temperature Based on Machine Learning and Street View Images"
 theme: climate
-type: paper
+type: empirical
 year: 2024
 date: "2024-04-29"
 venue: "Atmosphere"

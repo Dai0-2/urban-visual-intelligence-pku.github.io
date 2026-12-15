@@ -2,7 +2,7 @@
 title:
   en: "Human settlement value assessment from a place perspective: Considering human dynamics and perceptions in house price modeling"
 theme: perception
-type: paper
+type: method
 year: 2021
 date: "2021-11"
 venue: "Cities"

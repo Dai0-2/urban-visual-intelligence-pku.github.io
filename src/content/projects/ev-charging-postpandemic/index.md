@@ -3,7 +3,7 @@ title:
   en: "Unraveling adaptive changes in electric vehicle charging behavior toward the postpandemic era by federated meta-learning"
 short: EV charging
 theme: climate
-type: paper
+type: empirical
 year: 2024
 date: 2024-02-09
 venue: The Innovation

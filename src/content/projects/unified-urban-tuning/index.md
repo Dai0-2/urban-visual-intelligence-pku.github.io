@@ -3,7 +3,7 @@ title:
   en: "Unified Urban Tuning: Co-Enhancing Satellite and Street View Reasoning with a Progressive Tuning Framework"
 short: UUT
 theme: foundation
-type: paper
+type: model
 year: 2026
 date: 2026-06
 venue: CVPR 2026 Findings

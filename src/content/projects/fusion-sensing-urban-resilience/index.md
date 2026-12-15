@@ -2,7 +2,7 @@
 title:
   en: "Fusion sensing for urban resilience"
 theme: sensing
-type: paper
+type: review
 year: 2026
 date: "2026-07"
 venue: "The Innovation"

@@ -2,7 +2,7 @@
 title:
   en: "Towards Cartographic Knowledge Encoding with Deep Learning: A Case Study of Building Generalization"
 theme: foundation
-type: paper
+type: method
 year: 2020
 date: "2020"
 venue: AutoCarto

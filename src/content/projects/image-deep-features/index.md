@@ -3,7 +3,7 @@ title:
   en: "Measuring urban physical environments using image deep features"
 short: Image deep features
 theme: sensing
-type: paper
+type: method
 year: 2025
 date: 2025-07-02
 venue: Cities

@@ -106,7 +106,7 @@ title:
   # zh: 中文标题，选填。论文一般只写英文标题
 short: GeoPix            # 简称，显示在成员卡片的成果标签上；选填，最多 24 个字符，不填则显示截断的标题
 theme: foundation        # 必须是 themes.yaml 里的某个 id：foundation | geoagent | sensing | perception | mobility | climate
-type: paper              # paper | dataset | code | demo
+type: model              # model | method | empirical | dataset | review：按主要贡献选，见下方「成果类型」
 year: 2025
 date: 2025-05            # 发表或发布日期，用于排序；YYYY-MM 或 YYYY-MM-DD
 venue: IEEE Geoscience and Remote Sensing Magazine   # 选填
@@ -130,6 +130,20 @@ links:                   # 都是选填，有哪个填哪个
 
 （正文选填。可以用 Markdown 写更详细的介绍，会显示在项目页的摘要下方。）
 ```
+
+### 成果类型
+
+`type` 按论文的**主要贡献**选一个：
+
+| type | 中文 | 什么时候选 |
+| --- | --- | --- |
+| `model` | 模型 | 提出新的 AI/机器学习模型、架构、训练或对齐方法、智能体或优化算法 |
+| `method` | 方法 | 针对某个城市任务、可复用的测度、制图、感知、规划或可视化流程、指标或系统 |
+| `empirical` | 实证 | 在真实城市中发现规律、机制或社会环境效应，或实证评测城市数据与 AI 模型的偏差 |
+| `dataset` | 数据 | 主要成果是公开的数据集、大尺度数据产品或评测基准（benchmark） |
+| `review` | 综述 | 综述、观点、评论、社论、专著、章节或百科词条 |
+
+提出模型同时发布数据集的论文，按模型算 `model`（或 `method`）；只有数据本身就是主要成果时才选 `dataset`。为回答科学问题而做的全国或全球制图算 `empirical`。
 
 封面图要求：
 

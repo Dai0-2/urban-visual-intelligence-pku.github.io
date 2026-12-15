@@ -2,7 +2,7 @@
 title:
   en: "Mapping Human Activity Volumes Through Remote Sensing Imagery"
 theme: mobility
-type: paper
+type: method
 year: 2020
 date: "2020"
 venue: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"

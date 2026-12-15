@@ -2,7 +2,7 @@
 title:
   en: "Spatiotemporal Analysis of Urban Perception Using Multi-Year Street View Images and Deep Learning"
 theme: perception
-type: paper
+type: empirical
 year: 2025
 date: "2025-10-08"
 venue: "ISPRS International Journal of Geo-Information"

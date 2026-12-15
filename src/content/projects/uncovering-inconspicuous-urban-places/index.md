@@ -2,7 +2,7 @@
 title:
   en: "Uncovering inconspicuous places using social media check-ins and street view images"
 theme: perception
-type: paper
+type: empirical
 year: 2020
 date: "2020-05"
 venue: "Computers, Environment and Urban Systems"

@@ -2,7 +2,7 @@
 title:
   en: "Urban function recognition by integrating social media and street-level imagery"
 theme: sensing
-type: paper
+type: method
 year: 2020
 date: "2020-07-15"
 venue: "Environment and Planning B: Urban Analytics and City Science"

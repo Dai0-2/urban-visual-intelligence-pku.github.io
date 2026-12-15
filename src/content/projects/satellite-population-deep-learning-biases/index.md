@@ -2,7 +2,7 @@
 title:
   en: "Sensing Population Distribution from Satellite Imagery Via Deep Learning:Model Selection, Neighboring Effects, and Systematic Biases"
 theme: sensing
-type: paper
+type: empirical
 year: 2021
 date: "2021"
 venue: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"

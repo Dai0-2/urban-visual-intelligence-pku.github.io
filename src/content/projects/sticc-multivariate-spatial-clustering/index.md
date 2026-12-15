@@ -2,7 +2,7 @@
 title:
   en: "STICC: a multivariate spatial clustering method for repeated geographic pattern discovery with consideration of spatial contiguity"
 theme: foundation
-type: paper
+type: model
 year: 2022
 date: "2022-03-30"
 venue: "International Journal of Geographical Information Science"

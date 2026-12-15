@@ -2,7 +2,7 @@
 title:
   en: "WeMMU: Enhanced Bridging of Vision-Language Models and Diffusion Models via Noisy Query Tokens"
 theme: foundation
-type: paper
+type: model
 year: 2026
 date: "2026"
 venue: CVPR

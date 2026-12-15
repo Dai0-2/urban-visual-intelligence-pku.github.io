@@ -3,7 +3,7 @@ title:
   en: "Bridging street view coverage disparities through geographic identity preserving generation from satellite view"
 short: GeoIdentity-Sat2Street
 theme: foundation
-type: paper
+type: model
 year: 2026
 date: 2026-04-13
 venue: ISPRS Journal of Photogrammetry and Remote Sensing

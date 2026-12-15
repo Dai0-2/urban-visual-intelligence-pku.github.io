@@ -2,7 +2,7 @@
 title:
   en: "Simultaneous Update of High-Resolution Land-Cover Mapping Attempt: Wuhan and the Surrounding Satellite Cities Cartography Using L2HNet"
 theme: sensing
-type: paper
+type: dataset
 year: 2023
 date: "2023"
 venue: "IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing"

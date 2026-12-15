@@ -2,7 +2,7 @@
 title:
   en: "Automatic Building Age Prediction from Street View Images"
 theme: sensing
-type: paper
+type: method
 year: 2021
 date: "2021-11-17"
 venue: "2021 7th IEEE International Conference on Network Intelligence and Digital Content (IC-NIDC)"

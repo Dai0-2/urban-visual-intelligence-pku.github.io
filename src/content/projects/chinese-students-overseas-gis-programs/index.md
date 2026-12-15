@@ -2,7 +2,7 @@
 title:
   en: "Choosing GIS graduate programs from afar: Chinese students' perspectives"
 theme: mobility
-type: paper
+type: empirical
 year: 2023
 date: "2023-03-15"
 venue: "Transactions in GIS"

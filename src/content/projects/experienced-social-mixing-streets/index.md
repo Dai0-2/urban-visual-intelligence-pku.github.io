@@ -2,7 +2,7 @@
 title:
   en: "Diversity beyond density: Experienced social mixing of urban streets"
 theme: mobility
-type: paper
+type: empirical
 year: 2023
 date: "2023-03-10"
 venue: "PNAS Nexus"

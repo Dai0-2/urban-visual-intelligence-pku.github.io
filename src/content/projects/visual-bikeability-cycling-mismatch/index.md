@@ -2,7 +2,7 @@
 title:
   en: "Why people cycle? Uncovering the mismatch between cycling visual environment and cycling behavior"
 theme: mobility
-type: paper
+type: empirical
 year: 2026
 date: "2026-03"
 venue: "Transactions in Urban Data, Science, and Technology"

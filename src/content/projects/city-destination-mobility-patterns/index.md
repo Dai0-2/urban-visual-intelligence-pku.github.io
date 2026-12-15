@@ -2,7 +2,7 @@
 title:
   en: "Analyzing travel mobility patterns in city destinations: Implications for destination design"
 theme: mobility
-type: paper
+type: empirical
 year: 2023
 date: "2023-06"
 venue: "Tourism Management"

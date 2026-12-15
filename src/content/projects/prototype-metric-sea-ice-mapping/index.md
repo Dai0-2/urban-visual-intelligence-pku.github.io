@@ -2,7 +2,7 @@
 title:
   en: "A prototype-based metric-learning model for sea-ice type mapping from Sentinel-1 SAR and ancillary data"
 theme: foundation
-type: paper
+type: model
 year: 2027
 date: "2027-01"
 venue: "ISPRS Journal of Photogrammetry and Remote Sensing"

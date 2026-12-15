@@ -3,7 +3,7 @@ title:
   en: "Worldwide rooftop photovoltaic electricity generation may mitigate global warming"
 short: Rooftop PV
 theme: climate
-type: paper
+type: empirical
 year: 2025
 date: 2025-03-07
 venue: Nature Climate Change

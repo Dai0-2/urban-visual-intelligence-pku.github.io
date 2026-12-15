@@ -29,7 +29,7 @@ const hasBody = Boolean(project.body?.trim());
   <article class="wrap project">
     <p class="back"><a href={`${href(lang, '/')}#publications`}>← {t('project.back')}</a></p>
     <p class="meta">
-      <span class:list={['tag', { accent: d.type === 'paper' }]}>{t(`type.${d.type}`)}</span>
+      <span class="tag accent">{t(`type.${d.type}`)}</span>
       <span>{theme.data.code} · {pick(theme.data.name, lang)}</span>
       <span>{d.year}</span>
     </p>

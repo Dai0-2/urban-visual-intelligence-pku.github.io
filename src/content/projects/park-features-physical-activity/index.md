@@ -2,7 +2,7 @@
 title:
   en: "Assessing the relationship between urban park spatial features and physical activity levels in Residents: A spatial analysis Utilizing drone remote sensing"
 theme: mobility
-type: paper
+type: empirical
 year: 2024
 date: "2024-09"
 venue: "Ecological Indicators"

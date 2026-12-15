@@ -2,7 +2,7 @@
 title:
   en: "Regional Growth and Local Heterogeneity in Built Cover, Nighttime Light and Vegetation in Qinghai"
 theme: sensing
-type: paper
+type: empirical
 year: 2026
 date: "2026-11-05"
 venue: "Applied Sciences"

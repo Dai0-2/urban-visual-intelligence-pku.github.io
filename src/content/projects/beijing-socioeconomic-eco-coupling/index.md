@@ -2,7 +2,7 @@
 title:
   en: "Finer-scale spatiotemporal coupling coordination model between socioeconomic activity and eco-environment: A case study of Beijing, China"
 theme: climate
-type: paper
+type: empirical
 year: 2021
 date: "2021-11"
 venue: "Ecological Indicators"

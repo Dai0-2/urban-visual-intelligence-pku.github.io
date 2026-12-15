@@ -2,7 +2,7 @@
 title:
   en: "Prediction of InSAR time-series deformation using deep convolutional neural networks"
 theme: climate
-type: paper
+type: method
 year: 2019
 date: "2019-11-18"
 venue: "Remote Sensing Letters"

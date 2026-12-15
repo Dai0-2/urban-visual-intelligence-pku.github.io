@@ -2,7 +2,7 @@
 title:
   en: "Assessing differences in safety perceptions using GeoAI and survey across neighbourhoods in Stockholm, Sweden"
 theme: perception
-type: paper
+type: empirical
 year: 2023
 date: "2023-08"
 venue: "Landscape and Urban Planning"

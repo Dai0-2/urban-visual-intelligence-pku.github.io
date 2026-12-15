@@ -2,7 +2,7 @@
 title:
   en: "Bridging the healthcare gap for aging populations: rethinking spatial equity in high-density cities based on the SDMI index"
 theme: mobility
-type: paper
+type: method
 year: 2026
 date: "2026-02-25"
 venue: "BMC Health Services Research"

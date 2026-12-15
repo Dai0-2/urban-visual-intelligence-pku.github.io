@@ -2,7 +2,7 @@
 title:
   en: "Spatial interpolation using conditional generative adversarial neural networks"
 theme: foundation
-type: paper
+type: model
 year: 2019
 date: "2019-04-16"
 venue: "International Journal of Geographical Information Science"

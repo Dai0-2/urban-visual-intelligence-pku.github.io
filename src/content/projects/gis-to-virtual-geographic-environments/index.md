@@ -3,7 +3,7 @@ title:
   en: "Cognitive Transformation from Geographic Information System to Virtual Geographic Environments"
   zh: 从地理信息系统到虚拟地理环境的认知转变
 theme: perception
-type: paper
+type: review
 year: 2020
 date: "2020-04-25"
 venue: Journal of Geo-information Science

@@ -2,7 +2,7 @@
 title:
   en: "Sensing Urban Physical Environment with GeoAI and Street-Level Imagery"
 theme: sensing
-type: paper
+type: review
 year: 2024
 date: "2024-03-19"
 venue: "Handbook of Geospatial Approaches to Sustainable Cities"

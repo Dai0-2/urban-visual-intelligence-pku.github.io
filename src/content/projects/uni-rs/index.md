@@ -2,7 +2,7 @@
 title:
   en: "Uni-RS: A Spatially Faithful Unified Understanding and Generation Model for Remote Sensing"
 theme: foundation
-type: paper
+type: model
 year: 2026
 date: "2026-09"
 venue: "Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence"

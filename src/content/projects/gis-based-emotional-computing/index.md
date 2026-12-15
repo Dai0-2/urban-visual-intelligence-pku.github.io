@@ -2,7 +2,7 @@
 title:
   en: "GIS-Based Emotional Computing: A Review of Quantitative Approaches to Measure the Emotion Layer of Human–Environment Relationships"
 theme: perception
-type: paper
+type: review
 year: 2020
 date: "2020-09-15"
 venue: "ISPRS International Journal of Geo-Information"

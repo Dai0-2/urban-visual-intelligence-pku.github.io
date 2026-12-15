@@ -2,7 +2,7 @@
 title:
   en: "Urban Visual Intelligence"
 theme: sensing
-type: paper
+type: review
 year: 2024
 date: "2024-09-18"
 venue: "International Encyclopedia of Geography"

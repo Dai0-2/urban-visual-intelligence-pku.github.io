@@ -2,7 +2,7 @@
 title:
   en: "Refined understanding of street vitality: comparing the spatial effects of pedestrian vitality and cycling vitality and the spatial heterogeneity of factors"
 theme: mobility
-type: paper
+type: empirical
 year: 2025
 date: "2025-05-16"
 venue: "International Journal of Digital Earth"

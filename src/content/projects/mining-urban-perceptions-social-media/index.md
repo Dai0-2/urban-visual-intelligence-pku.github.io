@@ -2,7 +2,7 @@
 title:
   en: "Mining urban perceptions from social media data"
 theme: perception
-type: paper
+type: review
 year: 2020
 date: "2020-06-25"
 venue: "Journal of Spatial Information Science"

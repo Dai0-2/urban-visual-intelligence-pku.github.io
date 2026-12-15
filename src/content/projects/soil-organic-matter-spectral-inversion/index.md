@@ -3,7 +3,7 @@ title:
   en: "Optimization Method of Calibration Dataset for VIS-NIR Spectral Inversion Model of Soil Organic Matter Content"
   zh: "土壤有机质含量可见-近红外光谱反演模型校正集优选方法"
 theme: sensing
-type: paper
+type: method
 year: 2017
 date: "2017-03"
 venue: "Transactions of the Chinese Society of Agricultural Engineering"

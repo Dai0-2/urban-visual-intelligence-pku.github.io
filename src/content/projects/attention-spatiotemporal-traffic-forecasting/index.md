@@ -2,7 +2,7 @@
 title:
   en: "Attention based spatiotemporal graph attention networks for traffic flow forecasting"
 theme: mobility
-type: paper
+type: model
 year: 2022
 date: "2022-08"
 venue: "Information Sciences"

@@ -25,7 +25,7 @@ const groups = roleOrder
   .filter((r) => r !== 'pi')
   .map((role) => ({ role, members: people.filter((p) => p.data.role === role) }))
   .filter((g) => g.members.length);
-const types = (['paper', 'dataset', 'code', 'demo'] as const).filter((ty) => projects.some((p) => p.data.type === ty));
+const types = (['model', 'method', 'empirical', 'dataset', 'review'] as const).filter((ty) => projects.some((p) => p.data.type === ty));
 const memberCount = people.filter((p) => p.data.role !== 'alumni').length;
 const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}`;
 ---

@@ -2,7 +2,7 @@
 title:
   en: "How Geographic Information Influences Vision-Language Model Judgments of Urban Scenes"
 theme: foundation
-type: paper
+type: empirical
 year: 2026
 date: "2026-11-03"
 venue: "Proceedings of the 9th International Workshop on AI for Geographic Knowledge Discovery"

@@ -2,7 +2,7 @@
 title:
   en: "The evolution of restorative perception in urban development: insights from temporal street view images and explanatory machine learning"
 theme: perception
-type: paper
+type: empirical
 year: 2025
 date: "2025-12-16"
 venue: "International Journal of Urban Sciences"

@@ -2,7 +2,7 @@
 title:
   en: "Conceptual Vagueness in Human and LLM Representations: Evidence from Migration Distance Categorization"
 theme: foundation
-type: paper
+type: empirical
 year: 2026
 date: "2026-09"
 venue: "17th International Conference on Spatial Information Theory (COSIT 2026)"

@@ -2,7 +2,7 @@
 title:
   en: "Investigating the Multi-Scale Reproducibility of GeoAI Models for Urban Perception"
 theme: perception
-type: paper
+type: empirical
 year: 2026
 date: "2026-11"
 venue: "The 34th ACM International Conference on Advances in Geographic Information Systems (SIGSPATIAL '26)"

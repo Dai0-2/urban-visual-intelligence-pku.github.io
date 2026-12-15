@@ -2,7 +2,7 @@
 title:
   en: "From Artifact Removal to Super-Resolution"
 theme: foundation
-type: paper
+type: model
 year: 2022
 date: "2022"
 venue: "IEEE Transactions on Geoscience and Remote Sensing"

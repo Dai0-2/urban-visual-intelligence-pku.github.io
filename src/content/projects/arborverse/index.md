@@ -3,7 +3,7 @@ title:
   en: "ArborVerse: Scaling Fine-Grained Urban Tree Species Classification to Millions of Trees Worldwide"
 short: ArborVerse
 theme: sensing
-type: paper
+type: dataset
 year: 2026
 date: 2026-10-21
 venue: Earth System Science Data Discussions

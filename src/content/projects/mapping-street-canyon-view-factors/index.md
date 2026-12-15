@@ -2,7 +2,7 @@
 title:
   en: "Mapping sky, tree, and building view factors of street canyons in a high-density urban environment"
 theme: sensing
-type: paper
+type: method
 year: 2018
 date: "2018-04"
 venue: "Building and Environment"

@@ -3,7 +3,7 @@ title:
   en: "How AI Sees the City: Urban Visual Intelligence"
 short: How AI Sees the City
 theme: sensing
-type: paper
+type: review
 year: 2026
 date: 2026-07-23
 venue: Routledge

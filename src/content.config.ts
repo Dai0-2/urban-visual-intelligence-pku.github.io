@@ -63,7 +63,9 @@ const projects = defineCollection({
       // Short name for member-card chips, e.g. the method name "GeoPix". Falls back to the title.
       short: z.string().max(24).optional(),
       theme: reference('themes'),
-      type: z.enum(['paper', 'dataset', 'code', 'demo']),
+      // Kind of contribution: model (new AI model/algorithm), method (reusable applied urban method or system),
+      // empirical (urban-science findings or audits), dataset (data resource or benchmark), review (review, perspective, book).
+      type: z.enum(['model', 'method', 'empirical', 'dataset', 'review']),
       year: z.number().int().min(2000).max(2100),
       // Publication date, used for sorting. YYYY, YYYY-MM or YYYY-MM-DD.
       date: z.coerce.date(),

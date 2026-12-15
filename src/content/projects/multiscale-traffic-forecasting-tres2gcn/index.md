@@ -2,7 +2,7 @@
 title:
   en: "Spatiotemporal Graph Convolutional Network for Multi-Scale Traffic Forecasting"
 theme: mobility
-type: paper
+type: model
 year: 2022
 date: "2022-02-01"
 venue: "ISPRS International Journal of Geo-Information"

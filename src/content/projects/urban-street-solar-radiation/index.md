@@ -2,7 +2,7 @@
 title:
   en: "Analysing the Spatio-Temporal Variations of Urban Street Summer Solar Radiation through Historical Street View Images: A Case Study of Shanghai, China"
 theme: climate
-type: paper
+type: empirical
 year: 2024
 date: "2024-06-07"
 venue: "ISPRS International Journal of Geo-Information"

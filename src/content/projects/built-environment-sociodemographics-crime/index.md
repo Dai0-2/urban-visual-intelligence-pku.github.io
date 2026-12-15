@@ -2,7 +2,7 @@
 title:
   en: "Exploring the Complex Association Between Urban Built Environment, Sociodemographic Characteristics and Crime: Evidence from Washington, D.C."
 theme: perception
-type: paper
+type: empirical
 year: 2024
 date: "2024-11-11"
 venue: "Land"

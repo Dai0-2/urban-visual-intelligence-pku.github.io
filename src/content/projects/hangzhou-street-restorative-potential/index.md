@@ -2,7 +2,7 @@
 title:
   en: "Restorative Potential of Urban Streets: Visual and Spatial Associations Using Street-View Imagery and Language Models in Hangzhou, China"
 theme: perception
-type: paper
+type: empirical
 year: 2026
 date: "2026-11-24"
 venue: "Buildings"

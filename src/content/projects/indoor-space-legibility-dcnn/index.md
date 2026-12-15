@@ -2,7 +2,7 @@
 title:
   en: "Quantifying legibility of indoor spaces using Deep Convolutional Neural Networks: Case studies in train stations"
 theme: geoagent
-type: paper
+type: method
 year: 2019
 date: "2019-08"
 venue: "Building and Environment"

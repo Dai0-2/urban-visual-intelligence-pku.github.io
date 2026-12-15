@@ -3,7 +3,7 @@ title:
   en: "Pan-sharpening via Symmetric Multi-Scale Correction-Enhancement Transformers"
 short: SMCET
 theme: foundation
-type: paper
+type: model
 year: 2025
 date: 2025-02-01
 venue: Neural Networks

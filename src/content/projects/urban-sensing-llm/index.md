@@ -3,7 +3,7 @@ title:
   en: "Urban sensing in the era of large language models"
 short: Urban sensing LLMs
 theme: foundation
-type: paper
+type: review
 year: 2025
 date: 2025-01
 venue: The Innovation

@@ -3,7 +3,7 @@ title:
   en: "Learning from leading indicators to predict long-term dynamics of hourly electricity generation from multiple resources"
 short: ALI-GRU
 theme: climate
-type: paper
+type: model
 year: 2025
 date: 2025-02-19
 venue: Neural Networks

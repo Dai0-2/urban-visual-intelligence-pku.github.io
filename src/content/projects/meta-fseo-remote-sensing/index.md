@@ -2,7 +2,7 @@
 title:
   en: "Meta-FSEO: A Meta-Learning Fast Adaptation with Self-Supervised Embedding Optimization for Few-Shot Remote Sensing Scene Classification"
 theme: foundation
-type: paper
+type: model
 year: 2021
 date: "2021-07-14"
 venue: "Remote Sensing"

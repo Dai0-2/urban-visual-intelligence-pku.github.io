@@ -2,7 +2,7 @@
 title:
   en: "Places for play: Understanding human perception of playability in cities using street view images and deep learning"
 theme: perception
-type: paper
+type: method
 year: 2021
 date: "2021-11"
 venue: "Computers, Environment and Urban Systems"

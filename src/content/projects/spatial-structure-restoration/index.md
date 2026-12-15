@@ -3,7 +3,7 @@ title:
   en: "How does spatial structure affect psychological restoration? A method based on graph neural networks and street view imagery"
 short: Restoration quality
 theme: perception
-type: paper
+type: method
 year: 2024
 date: 2024-08-01
 venue: Landscape and Urban Planning

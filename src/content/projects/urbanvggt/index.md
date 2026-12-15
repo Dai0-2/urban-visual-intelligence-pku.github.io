@@ -3,7 +3,7 @@ title:
   en: "UrbanVGGT: Scalable Sidewalk Width Estimation from Street View Images"
 short: UrbanVGGT
 theme: sensing
-type: paper
+type: method
 year: 2026
 date: 2026-07-23
 venue: The International Archives of the Photogrammetry, Remote Sensing and Spatial Information Sciences

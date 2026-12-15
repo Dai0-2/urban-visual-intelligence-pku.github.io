@@ -3,7 +3,7 @@ title:
   en: "Measuring residents’ perceptions of city streets to inform better street planning through deep learning and space syntax"
 short: Street space syntax
 theme: perception
-type: paper
+type: empirical
 year: 2022
 date: 2022-06-27
 venue: ISPRS Journal of Photogrammetry and Remote Sensing

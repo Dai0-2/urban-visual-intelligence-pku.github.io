@@ -2,7 +2,7 @@
 title:
   en: "Smart curbs: Measuring street activities in real-time using computer vision"
 theme: sensing
-type: paper
+type: method
 year: 2023
 date: "2023-06"
 venue: "Landscape and Urban Planning"

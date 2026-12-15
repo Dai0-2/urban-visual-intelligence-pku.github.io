@@ -3,7 +3,7 @@ title:
   en: A Method of Efficient Synthesizing Post-disaster Remote Sensing Image with Diffusion Model and LLM
 short: DisasterDiffusion
 theme: foundation
-type: paper
+type: method
 year: 2023
 date: 2023-10
 venue: APSIPA ASC 2023

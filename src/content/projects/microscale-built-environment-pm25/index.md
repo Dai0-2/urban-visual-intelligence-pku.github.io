@@ -2,7 +2,7 @@
 title:
   en: "Spatially Heterogeneous Effects of Microscale Built Environments on PM2.5 Concentrations Based on Street View Imagery and Machine Learning"
 theme: climate
-type: paper
+type: empirical
 year: 2025
 date: "2025-10-16"
 venue: "Buildings"

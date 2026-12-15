@@ -3,7 +3,7 @@ title:
   en: "Identifying Potential Urban Greenways by Considering Green Space Exposure Levels and Maximizing Recreational Flows: A Case Study in Beijing’s Built-Up Areas"
 short: Urban greenways
 theme: mobility
-type: paper
+type: method
 year: 2024
 date: 2024-10-31
 venue: Land

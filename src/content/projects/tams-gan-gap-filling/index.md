@@ -3,7 +3,7 @@ title:
   en: "A temporal attention-based multi-scale generative adversarial network to fill gaps in time series of MODIS data for land surface phenology extraction"
 short: MODIS gap filling
 theme: foundation
-type: paper
+type: model
 year: 2024
 date: 2024-12-09
 venue: Remote Sensing of Environment

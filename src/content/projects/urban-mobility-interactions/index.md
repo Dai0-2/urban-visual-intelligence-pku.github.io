@@ -3,7 +3,7 @@ title:
   en: "Inferring Urban Mobility Interactions from Aggregated Dynamics"
 short: ODIN
 theme: mobility
-type: paper
+type: model
 year: 2026
 date: 2026-09-07
 venue: arXiv

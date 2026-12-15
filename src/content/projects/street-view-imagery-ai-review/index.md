@@ -3,7 +3,7 @@ title:
   en: "Street view imagery： Methods and applications based on artificial intelligence"
   zh: "街景影像——基于人工智能的方法与应用"
 theme: sensing
-type: paper
+type: review
 year: 2021
 date: "2021-05-07"
 venue: "National Remote Sensing Bulletin"

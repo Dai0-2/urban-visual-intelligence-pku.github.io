@@ -2,7 +2,7 @@
 title:
   en: "Sustainable network analysis and coordinated development simulation of urban agglomerations from multiple perspectives"
 theme: climate
-type: paper
+type: empirical
 year: 2023
 date: "2023-08"
 venue: "Journal of Cleaner Production"

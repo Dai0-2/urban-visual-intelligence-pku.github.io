@@ -2,7 +2,7 @@
 title:
   en: "Multi-scale attention integrated hierarchical networks for high-resolution building footprint extraction"
 theme: sensing
-type: paper
+type: model
 year: 2022
 date: "2022-05"
 venue: "International Journal of Applied Earth Observation and Geoinformation"

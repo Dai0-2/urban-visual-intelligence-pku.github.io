@@ -2,7 +2,7 @@
 title:
   en: "Restorative perception of urban streets: Interpretation using deep learning and MGWR models"
 theme: perception
-type: paper
+type: empirical
 year: 2023
 date: "2023-03-30"
 venue: "Frontiers in Public Health"

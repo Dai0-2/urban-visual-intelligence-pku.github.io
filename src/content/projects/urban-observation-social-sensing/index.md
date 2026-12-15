@@ -2,7 +2,7 @@
 title:
   en: "Urban Observation and Social Sensing"
 theme: sensing
-type: paper
+type: review
 year: 2026
 date: "2026-06-30"
 venue: "CRC Press"

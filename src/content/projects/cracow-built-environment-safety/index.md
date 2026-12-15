@@ -2,7 +2,7 @@
 title:
   en: "Analyzing the Relationship Between Built-Environment Factors and Safety Threat Reports in Cracow, Poland"
 theme: perception
-type: paper
+type: empirical
 year: 2025
 date: "2025-10-20"
 venue: "Sustainability"

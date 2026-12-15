@@ -3,7 +3,7 @@ title:
   en: "Measuring residential visual quality from indoor and outdoor perspectives"
 short: Indoor–Outdoor Quality
 theme: perception
-type: paper
+type: empirical
 year: 2026
 date: "2026"
 venue: Cities

@@ -2,7 +2,7 @@
 title:
   en: "Machines’ Perception of Space: Employing 3D Isovist Methods and a Convolutional Neural Network in Architectural Space Classification"
 theme: perception
-type: paper
+type: method
 year: 2017
 date: "2017"
 venue: "Proceedings of the 37th Annual Conference of the Association for Computer Aided Design in Architecture (ACADIA)"

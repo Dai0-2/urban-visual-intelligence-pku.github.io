@@ -2,7 +2,7 @@
 title:
   en: "Understanding Place Characteristics in Geographic Contexts through Graph Convolutional Neural Networks"
 theme: foundation
-type: paper
+type: model
 year: 2020
 date: "2020-01-27"
 venue: "Annals of the American Association of Geographers"

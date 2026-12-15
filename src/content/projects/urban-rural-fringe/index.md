@@ -3,7 +3,7 @@ title:
   en: "A Transformer-Based Multimodal Model for Urban–Rural Fringe Identification"
 short: Urban-rural fringe
 theme: sensing
-type: paper
+type: model
 year: 2024
 date: 2024-08
 venue: IEEE Journal of Selected Topics in Applied Earth Observations and Remote Sensing

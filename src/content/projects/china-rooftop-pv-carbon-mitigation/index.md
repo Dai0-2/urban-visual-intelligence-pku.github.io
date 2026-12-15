@@ -2,7 +2,7 @@
 title:
   en: "Carbon mitigation potential afforded by rooftop photovoltaic in China"
 theme: climate
-type: paper
+type: empirical
 year: 2023
 date: "2023-04-24"
 venue: "Nature Communications"

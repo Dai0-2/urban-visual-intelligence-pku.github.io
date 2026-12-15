@@ -2,7 +2,7 @@
 title:
   en: "Spatio-Temporal Dynamic Hypergraph Neural Network for Large-Scale Long-Term Online Precipitation Forecasting"
 theme: climate
-type: paper
+type: model
 year: 2026
 date: "2026"
 venue: "IEEE Transactions on Geoscience and Remote Sensing"

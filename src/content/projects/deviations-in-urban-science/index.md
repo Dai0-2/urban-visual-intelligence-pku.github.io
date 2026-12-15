@@ -2,7 +2,7 @@
 title:
   en: "What Can We Learn from “Deviations” in Urban Science?"
 theme: sensing
-type: paper
+type: review
 year: 2022
 date: "2022"
 venue: "New Thinking in GIScience"

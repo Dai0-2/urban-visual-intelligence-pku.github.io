@@ -3,7 +3,7 @@ title:
   en: "SkyVLaM: Multimodal Large Language Model for UAV Video Understanding in Remote Sensing"
 short: SkyVLaM
 theme: foundation
-type: paper
+type: model
 year: 2026
 date: 2026-07
 venue: WAICA 2026

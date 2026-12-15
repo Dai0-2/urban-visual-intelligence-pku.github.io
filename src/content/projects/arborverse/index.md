@@ -8,7 +8,7 @@ year: 2026
 date: 2026-10-21
 venue: Earth System Science Data Discussions
 authors: Jiapeng Li, Yingjing Huang, Fan Zhang, Shengli Tao, Zhen Dong, Jun Yang, Yu Liu
-members: [jiapeng-li, fan-zhang]
+members: [jiapeng-li, yingjing-huang, fan-zhang]
 summary:
   en: >-
     ArborVerse links more than 12 million street-view observations to 3.36 million urban trees across 132 countries, covering 8,363 species.

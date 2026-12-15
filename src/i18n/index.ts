@@ -110,7 +110,7 @@ const ui = {
       'Urban Visual Intelligence Lab at Peking University studies cities with street-level imagery, remote sensing and AI.',
     'nav.research': 'Research',
     'nav.projects': 'Projects',
-    'nav.people': 'People',
+    'nav.people': 'Team',
     'nav.news': 'News',
     'nav.join': 'Join us',
     'hero.title': 'Seeing cities through images and AI',

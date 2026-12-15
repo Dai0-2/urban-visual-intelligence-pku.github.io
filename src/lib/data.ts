@@ -50,11 +50,12 @@ export function membersOf(project: Project, people: Person[]): Person[] {
     .filter((p): p is Person => Boolean(p));
 }
 
-// The smaller second name next to the main one: the nickname if set, else the other language's name.
+// The smaller second name next to the main one.
+// zh pages: the nickname, else the pinyin name. en pages: the nickname only.
 export function altName(p: Person, lang: Lang): string {
   const { name, nickname } = p.data;
-  if (nickname) return nickname;
-  return lang === 'zh' ? (name.zh ? name.en : '') : name.zh ?? '';
+  if (lang === 'en') return nickname ?? '';
+  return name.zh ? nickname ?? name.en : '';
 }
 
 export function years(p: Person, lang: Lang): string {

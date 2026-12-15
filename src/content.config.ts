@@ -23,7 +23,7 @@ const people = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: localized,
-      // Optional English name the person goes by (e.g. Riki Wang). Shown as the second name on both language pages.
+      // Optional English name the person goes by (e.g. Riki Wang). Shown after the main name on both language pages; on English pages nothing is shown without it.
       nickname: z.string().min(1).optional(),
       role: z.enum(['pi', 'postdoc', 'phd', 'master', 'undergrad', 'assistant', 'alumni']),
       since: z.number().int().min(2000).max(2100).optional(),

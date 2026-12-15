@@ -49,7 +49,10 @@ const showCover = !card && d.cover;
     {d.venue && <p class="venue">{d.venue}</p>}
     <h3 title={title}>{url ? <a href={url}>{title}</a> : title}</h3>
     {card ? (
-      <div class="sum-box"><p class="sum">{pick(d.summary, lang)}</p></div>
+      <div class="sum-box">
+        {url && <a class="more" href={url}>{t('project.details')} →</a>}
+        <p class="sum">{pick(d.summary, lang)}</p>
+      </div>
     ) : (
     <div class="abstract">
       <p class="sum" id={`summary-${project.id}`}>{pick(d.summary, lang)}</p>
@@ -95,16 +98,10 @@ const showCover = !card && d.cover;
     });
   }
 
-  // Home-page cards have a fixed height; the abstract takes whatever room is left,
-  // so clamp it to the number of whole lines that fit.
-  const fit = (box: HTMLElement) => {
-    const sum = box.firstElementChild as HTMLElement;
-    const lh = parseFloat(getComputedStyle(sum).lineHeight);
-    const lines = Math.floor(box.clientHeight / lh);
-    sum.style.webkitLineClamp = String(Math.max(lines, 1));
-    sum.style.visibility = lines < 1 ? 'hidden' : '';
-  };
-  const ro = new ResizeObserver((entries) => entries.forEach((e) => fit(e.target as HTMLElement)));
+  // Card abstracts are cut at three lines; mark the cut ones so the link gets a leading ellipsis.
+  const ro = new ResizeObserver((entries) =>
+    entries.forEach(({ target: box }) => box.classList.toggle('clipped', box.scrollHeight > box.clientHeight + 1)),
+  );
   document.querySelectorAll<HTMLElement>('.card .sum-box').forEach((box) => ro.observe(box));
 </script>
 
@@ -143,13 +140,12 @@ const showCover = !card && d.cover;
   .who a:hover { text-decoration: underline; }
   .resources { gap: 5px 10px; font-size: 13px; margin-top: auto; padding-top: 6px; }
   .resources a { white-space: nowrap; }
-  /* Home-page card: fixed height. Top to bottom: figure, meta, venue (1 line), title (3 lines),
-     abstract (fills the rest), lab members (1 line), links (1 line). */
+  /* Home-page card. Top to bottom: figure, meta, venue (1 line), title (3 lines),
+     abstract (3 lines, ending in a details link), lab members (1 line), links (1 line). */
   .card {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    height: 600px;
     padding: 14px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
@@ -170,19 +166,26 @@ const showCover = !card && d.cover;
     font-size: 14px;
   }
   .card .ph b { font-family: var(--font-display); font-size: 34px; color: var(--accent); line-height: 1; }
-  .card .body { flex: 1; min-height: 0; gap: 8px; }
+  .card .body { flex: 1; gap: 8px; }
   .card .meta, .card .venue { flex: none; }
   .card .venue { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card h3 { flex: none; font-size: 16.5px; line-height: 1.3; height: 3.9em; }
-  .card .sum-box { flex: 1 1 0; min-height: 0; overflow: hidden; }
-  .card .sum {
-    font-size: 13.5px;
-    line-height: 1.55;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 6;
-    overflow: hidden;
+  /* Three lines exactly. A float column pushes the link to the end of the third line;
+     the text wraps around it and anything after line three is hidden. */
+  .card .sum-box { flex: none; font-size: 13.5px; line-height: 1.55; height: 4.65em; overflow: hidden; }
+  .card .sum-box::before { content: ''; float: right; height: calc(100% - 1.55em + 1px); }
+  .card .more {
+    float: right;
+    clear: right;
+    margin-left: 6px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
   }
+  .card .more:hover { text-decoration: underline; }
+  .card .clipped .more::before { content: '… '; color: var(--muted); font-weight: 400; }
+  .card .sum { margin: 0; font-size: inherit; line-height: inherit; }
   .crew {
     flex: none;
     display: flex;

@@ -4,8 +4,8 @@ name:
 role: phd
 enrollmentYear: 2025
 interests:
-  en: Multimodal LLMs; agent system optimization
-  zh: 多模态大模型；智能体系统优化
+  en: Multimodal LLMs; Agentic RL
+  zh: 多模态大模型；Agentic RL
 email: jpli25@stu.pku.edu.cn
 avatar: ./avatars/jiapeng-li.jpg
 links:

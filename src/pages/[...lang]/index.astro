@@ -54,7 +54,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       <div class="themes">
         {
           themes.map((th) => (
-            <a class="theme" href={`#projects`} data-pick-theme={th.id}>
+            <a class="theme" href={`#publications`} data-pick-theme={th.id}>
               <span class="code">{th.data.code}</span>
               <h3>{pick(th.data.name, lang)}</h3>
               <p>{pick(th.data.description, lang)}</p>
@@ -69,7 +69,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   </section>
   </div>
 
-  <section class="section" id="projects">
+  <section class="section" id="publications">
     <div class="wrap">
       <div class="sec-head">
         <h2>{t('nav.projects')}</h2>
@@ -112,7 +112,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     </div>
   </section>
 
-  <section class="section" id="people">
+  <section class="section" id="team">
     <div class="wrap">
       <div class="sec-head">
         <h2>{t('nav.people')}</h2>
@@ -125,7 +125,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
             <div class="pi-body">
               <p class="eyebrow">{t('role.pi')}</p>
               <h3>
-                <a href={href(lang, `/people/${pi.id}/`)}>{pick(pi.data.name, lang)}</a>
+                <a href={href(lang, `/team/${pi.id}/`)}>{pick(pi.data.name, lang)}</a>
                 <small>{lang === 'zh' ? pi.data.name.en : pi.data.name.zh}</small>
               </h3>
               {pi.data.title && <p class="role">{pick(pi.data.title, lang)}</p>}
@@ -263,6 +263,10 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   );
   track.addEventListener('dragstart', (e) => e.preventDefault());
   updateArrows();
+
+  // Old section anchors (#people, #projects) from before the rename.
+  const oldHash: Record<string, string> = { '#people': '#team', '#projects': '#publications' };
+  if (oldHash[location.hash]) location.replace(oldHash[location.hash]);
 
   function apply() {
     let shown = 0;

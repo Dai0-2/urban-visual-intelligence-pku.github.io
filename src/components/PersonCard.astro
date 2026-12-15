@@ -13,7 +13,7 @@ const t = useT(lang);
 const d = person.data;
 const name = pick(d.name, lang);
 const altName = lang === 'zh' ? (d.name.zh ? d.name.en : '') : d.name.zh ?? '';
-const page = href(lang, `/people/${person.id}/`);
+const page = href(lang, `/team/${person.id}/`);
 const links = Object.entries(d.links).filter(([, url]) => url) as [string, string][];
 ---
 
@@ -41,7 +41,7 @@ const links = Object.entries(d.links).filter(([, url]) => url) as [string, strin
           const title = pick(p.data.title, lang);
           return (
             <li>
-              <a href={href(lang, `/projects/${p.id}/`)} title={title}>{p.data.short ?? title}</a>
+              <a href={href(lang, `/publications/${p.id}/`)} title={title}>{p.data.short ?? title}</a>
             </li>
           );
         })}

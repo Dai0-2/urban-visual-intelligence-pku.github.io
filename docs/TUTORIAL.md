@@ -111,13 +111,13 @@ npm run dev        # 打开 http://localhost:4321 预览，改文件会自动刷
 
 1. 新建 `src/content/people/ruizhe-ou.yaml`，内容同 B1 的模板。
 2. 把头像放到 `src/content/people/avatars/ruizhe-ou.jpg`。
-3. 在预览里打开 `http://localhost:4321/people/ruizhe-ou/` 检查。
+3. 在预览里打开 `http://localhost:4321/team/ruizhe-ou/` 检查。
 
 ### C2. 添加项目
 
 1. 新建文件夹 `src/content/projects/geopix/`。
 2. 在里面新建 `index.md`，内容同 B2 的模板；封面图放成同目录的 `cover.jpg`。
-3. 在预览里打开 `http://localhost:4321/projects/geopix/` 检查，英文页是 `/en/projects/geopix/`。
+3. 在预览里打开 `http://localhost:4321/publications/geopix/` 检查，英文页是 `/en/publications/geopix/`。
 
 ### C3. 检查并提交
 

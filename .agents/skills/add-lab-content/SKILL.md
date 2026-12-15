@@ -87,7 +87,7 @@ npm run check      # schema, member ids, image sizes, file names
 npm run build      # must finish without errors
 ```
 
-Fix every error and rerun until both pass. Then offer `npm run dev` so the user can look at `http://localhost:4321/` (zh) and `http://localhost:4321/en/` (en), including the new project page `/projects/<id>/` and their person page `/people/<id>/`.
+Fix every error and rerun until both pass. Then offer `npm run dev` so the user can look at `http://localhost:4321/` (zh) and `http://localhost:4321/en/` (en), including the new project page `/publications/<id>/` and their person page `/team/<id>/`.
 
 If Node is not available, say so; CI runs the same checks on the PR.
 

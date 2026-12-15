@@ -1,7 +1,7 @@
 ---
 /**
- * Hero illustration: PKU's West Gate and the Beijing CBD (China Zun, CCTV, China World Tower)
- * drawn entirely from text. The gate is set in team members' names (pinyin and nicknames); the towers and the ground
+ * Hero illustration: PKU's West Gate and Boya Pagoda, and the Beijing CBD (China Zun, CCTV, China World Tower)
+ * drawn entirely from text. The gate and the pagoda are set in team members' names (pinyin and nicknames); the towers and the ground
  * line are set in publication titles and venue names. Built from content at build time, so it
  * follows the site as papers and people are added.
  *
@@ -300,10 +300,25 @@ gate.push(
   `<rect x="279" y="${G - 48.3}" width="32" height="6.6" style="fill:var(--bg);stroke:${RED}" stroke-width="0.6"/>` +
     `<text x="295" y="${G - 43.1}" text-anchor="middle" font-size="5" font-weight="600" letter-spacing="0.6" style="fill:${RED};font-family:var(--font-display)">北京大学</text>`,
 );
-parts.push(`<g transform="translate(180 ${G}) scale(0.6) translate(${-cx} ${-G})">${gate.join('')}</g>`);
+parts.push(`<g transform="translate(170 ${G}) scale(0.6) translate(${-cx} ${-G})">${gate.join('')}</g>`);
+
+// Boya Pagoda, between the gate and the towers, also in names: a platform, the tall first
+// storey, thirteen close-set eaves tapering upwards, and the finial.
+const px = 100;
+const tier = (k: number) => G - 1 - PITCH * k;
+const pagodaBody = [1, 2, 3, 4].flatMap((k) => row(NL, px - 17, px + 17, tier(k)));
+const pagodaEaves = [
+  ...row(NU, px - 24, px + 24, tier(0)),
+  ...Array.from({ length: 13 }, (_, e) => row(NU, px - (23 - e * 1.08), px + (23 - e * 1.08), tier(5 + e))).flat(),
+  ...row(NU, px - 6, px + 6, tier(18)),
+  ...row(mark('/\\'), px - 3.5, px + 3.5, tier(19)),
+  ...row(mark('||'), px - 3.5, px + 3.5, tier(20)),
+];
+parts.push(
+  `<g transform="translate(272 ${G}) scale(0.64) translate(${-px} ${-G})">${group(pagodaBody, MUTED, 400)}${group(pagodaEaves, INK, 600)}</g>`,
+);
 
 // Low blocks stepping up towards the CBD.
-parts.push(group(fillPoly(T, up([[318, 0], [318, 34], [346, 34], [346, 0]])), MUTED, 400));
 parts.push(group(fillPoly(V, up([[351, 0], [351, 52], [355, 52], [355, 58], [372, 58], [372, 52], [376, 52], [376, 0]])), MUTED, 600));
 parts.push(group(fillPoly(T, up([[381, 0], [381, 64], [403, 76], [403, 0]])), MUTED, 400));
 parts.push(group(fillPoly(V, up([[408, 0], [408, 88], [429, 88], [429, 0]])), MUTED, 600));

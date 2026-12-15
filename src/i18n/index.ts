@@ -38,7 +38,7 @@ const ui = {
     'nav.news': '动态',
     'nav.join': '加入我们',
     'hero.title': '用影像与人工智能理解城市',
-    'hero.art': '由团队成员姓名拼成的北大西门，以及由论文标题和发表刊物名称拼成的北京 CBD 天际线',
+    'hero.art': '由团队成员姓名拼成的北大西门和博雅塔，以及由论文标题和发表刊物名称拼成的北京 CBD 天际线',
     'hero.lede':
       '我们研究城市的样貌、感受与运行方式：利用街景影像、遥感数据和多模态大模型，度量建成环境以及生活在其中的人。',
     'stats.themes': '研究方向',
@@ -122,7 +122,7 @@ const ui = {
     'nav.join': 'Join us',
     'hero.title': 'Seeing cities through images and AI',
     'hero.art':
-      "Peking University's West Gate drawn from team members' names, beside the Beijing CBD skyline drawn from the lab's paper titles and venue names",
+      "Peking University's West Gate and Boya Pagoda drawn from team members' names, beside the Beijing CBD skyline drawn from the lab's paper titles and venue names",
     'hero.lede':
       'We study how cities look, feel and function, using street-level imagery, remote sensing and multimodal foundation models to measure the built environment and the people who live in it.',
     'stats.themes': 'Themes',

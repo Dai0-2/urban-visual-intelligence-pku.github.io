@@ -28,7 +28,7 @@ src/pages/[...lang]/    pages, generated once per language
 src/layouts/Base.astro  page shell: header (PKU and lab logos), nav, footer
 src/components/         shared components (ProjectRow, PersonCard, Avatar)
 src/assets/             images used by layouts and components
-src/styles/global.css   design tokens, light and dark
+src/styles/global.css   design tokens (light only)
 scripts/                extra content checks run by npm run check
 .github/workflows/      check.yml (pull requests), deploy.yml (main)
 .agents/skills/         agent skills, shared by Codex and Claude Code
@@ -37,14 +37,14 @@ scripts/                extra content checks run by npm run check
 ## Conventions
 
 - **Bilingual text.** Every user-facing text field in content is `{ en, zh }` with `en` required; `zh` falls back to `en`. UI strings live in `src/i18n/index.ts` for both languages and are never hard-coded in components.
-- **Design tokens.** Colors and fonts come only from the CSS custom properties in `src/styles/global.css`, which also define dark mode through `prefers-color-scheme`. Images that need a different version in dark mode use a `<picture>` source with that media query (see the PKU logo in `Base.astro`).
+- **Design tokens.** Colors and fonts come only from the CSS custom properties in `src/styles/global.css`, The site has a light theme only; there is no dark mode.
 - **Text wrapping.** Text wraps only where it runs out of room. Do not cap text blocks with `max-width` in `em`/`ch` or use `text-wrap: balance`.
 - **Schema changes.** When a content field changes, update together: `src/content.config.ts`, `CONTRIBUTING.md`, `docs/TUTORIAL.md` and `.agents/skills/add-lab-content/SKILL.md`.
 - **Themes.** `src/content/themes.yaml` is an admin decision. Adding a theme means adding an entry with the next `code` and `order`, and updating the theme id lists in `CONTRIBUTING.md` and `docs/TUTORIAL.md`.
 
 ## Pages and components
 
-- **Home** (`src/pages/[...lang]/index.astro`): hero with counts, research themes, the project carousel, people, news and the join section. Projects are `ProjectRow` components with `layout="card"` in a two-row grid (`.track`, `#projectList`) that scrolls sideways; touch and trackpads scroll natively, a mouse can drag, and the arrow buttons page by the visible width. The theme and type chips filter cards by their `data-theme` and `data-type` attributes.
+- **Home** (`src/pages/[...lang]/index.astro`): hero with counts, research themes, the project carousel, people, news and the join section. Projects are `ProjectRow` components with `layout="card"` in a row of columns (`.track`, `#projectList`) that scrolls sideways. The page script sizes every column to the screen height left below the filters when the nav link puts the section heading just under the header, packs cards in order (up to three per column, as many as fit with two-line abstracts) and gives each column's spare height to its abstracts a line at a time; covers keep their aspect ratio and cards without a cover have no figure. Cards and columns are rebuilt on filter, resize and font load; touch and trackpads scroll natively, a mouse can drag, and the arrow buttons page by the visible width. The theme and type chips filter cards by their `data-theme` and `data-type` attributes.
 - **Publication page** (`publications/[slug].astro`, URL `/publications/<id>/`): cover, summary, links, lab members and other projects in the same theme.
 - **Person page** (`team/[id].astro`, URL `/team/<id>/`): profile and the person's projects as `ProjectRow` list items (`layout="row"`).
 - **Old URLs** (`people/[id].astro`, `projects/[slug].astro`): redirect pages from the pre-rename `/people/` and `/projects/` URLs; they are left out of the sitemap. Old home anchors `#people` and `#projects` are mapped to `#team` and `#publications` by the home-page script.

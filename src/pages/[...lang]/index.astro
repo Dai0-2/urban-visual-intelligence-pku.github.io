@@ -98,14 +98,14 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
             ))
           }
         </div>
+        <div class="car-nav">
+          <button class="arrow" type="button" data-dir="-1" aria-label={t('projects.prev')}>←</button>
+          <button class="arrow" type="button" data-dir="1" aria-label={t('projects.next')}>→</button>
+        </div>
       </div>
       <div class="carousel">
         <div class="track" id="projectList" tabindex="0" aria-label={t('nav.projects')}>
           {projects.map((p) => <ProjectRow project={p} people={people} themes={themes} lang={lang} layout="card" />)}
-        </div>
-        <div class="car-nav">
-          <button class="arrow" type="button" data-dir="-1" aria-label={t('projects.prev')}>←</button>
-          <button class="arrow" type="button" data-dir="1" aria-label={t('projects.next')}>→</button>
         </div>
       </div>
       <p class="empty" id="emptyMsg" hidden>{t('filter.empty')}</p>
@@ -208,7 +208,79 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   const track = document.getElementById('projectList')!;
   const arrows = [...document.querySelectorAll<HTMLButtonElement>('.car-nav .arrow')];
 
-  // Carousel: two rows of cards scrolling sideways. Touch and trackpads scroll natively;
+  // Columns: the track is a row of columns, each exactly as tall as the screen below the
+  // filters when the section heading sits just under the header. Cards keep their order,
+  // top to bottom then left to right; a column takes up to three, as many as fit with
+  // two-line abstracts, and its spare height then goes to the abstracts a line at a time.
+  const section = document.getElementById('publications')!;
+  const head = section.querySelector<HTMLElement>('.sec-head')!;
+  const stash = document.createElement('div');
+  stash.hidden = true;
+  const HEADER = 61, HEAD_GAP = 30, BOTTOM_GAP = 32, MIN_COL = 460, PER_COL = 3, MIN_LINES = 2;
+
+  function layout() {
+    const above = track.getBoundingClientRect().top - head.getBoundingClientRect().top;
+    const colH = Math.max(MIN_COL, Math.floor(window.innerHeight - HEADER - HEAD_GAP - above - BOTTOM_GAP));
+    track.style.setProperty('--col-h', `${colH}px`);
+    track.style.setProperty('--fig-max', `${Math.round(colH * 0.45)}px`);
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
+
+    const shown = rows.filter((r) => !r.hidden);
+    const measure = document.createElement('div');
+    measure.className = 'col measure';
+    measure.append(...shown);
+    track.replaceChildren(measure, stash);
+    stash.append(...rows.filter((r) => r.hidden));
+
+    // Writes and reads in separate passes so the browser lays out only a few times.
+    const boxes = shown.map((r) => r.querySelector<HTMLElement>('.sum-box')!);
+    boxes.forEach((b) => (b.style.height = 'auto'));
+    const lineH = boxes.length ? parseFloat(getComputedStyle(boxes[0]).lineHeight) : 21;
+    const total = boxes.map((b) => Math.max(1, Math.round(b.getBoundingClientRect().height / lineH)));
+    const lines = total.map((n) => Math.min(n, MIN_LINES));
+    boxes.forEach((b, i) => (b.style.height = `${lines[i] * lineH}px`));
+    const heights = shown.map((r) => r.getBoundingClientRect().height);
+
+    const cols: number[][] = [];
+    let used = 0;
+    shown.forEach((_, i) => {
+      const col = cols[cols.length - 1];
+      if (col && col.length < PER_COL && used + gap + heights[i] <= colH) {
+        col.push(i);
+        used += gap + heights[i];
+      } else {
+        cols.push([i]);
+        used = heights[i];
+      }
+    });
+
+    const els = cols.map((col) => {
+      let spare = colH - col.reduce((h, i) => h + heights[i], 0) - gap * (col.length - 1);
+      let grew = true;
+      while (grew && spare >= lineH) {
+        grew = false;
+        for (const i of col) {
+          if (spare < lineH) break;
+          if (lines[i] < total[i]) {
+            lines[i]++;
+            spare -= lineH;
+            grew = true;
+          }
+        }
+      }
+      col.forEach((i) => (boxes[i].style.height = `${lines[i] * lineH}px`));
+      const el = document.createElement('div');
+      el.className = 'col';
+      // A card taller than the screen at its shortest gets a column of its own height.
+      if (heights[col[0]] > colH) el.style.height = 'auto';
+      el.append(...col.map((i) => shown[i]));
+      return el;
+    });
+    track.replaceChildren(...els, stash);
+    updateArrows();
+  }
+
+  // Carousel: columns of cards scrolling sideways. Touch and trackpads scroll natively;
   // a mouse can drag the track, and the arrows page by the visible width.
   function updateArrows() {
     const max = track.scrollWidth - track.clientWidth - 1;
@@ -225,7 +297,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   track.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
       e.preventDefault();
-      const width = rows.find((row) => !row.hidden)?.offsetWidth || track.clientWidth;
+      const width = (track.firstElementChild as HTMLElement | null)?.offsetWidth || track.clientWidth;
       track.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * width, behavior: 'smooth' });
     }
   });
@@ -267,7 +339,27 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     { capture: true },
   );
   track.addEventListener('dragstart', (e) => e.preventDefault());
-  updateArrows();
+  layout();
+  // Web-font subsets keep arriving as glyphs are needed, and each one changes line breaks.
+  let fontTimer = 0;
+  document.fonts.addEventListener('loadingdone', () => {
+    clearTimeout(fontTimer);
+    fontTimer = window.setTimeout(layout, 50);
+  });
+  document.fonts.ready.then(layout);
+  let resizeTimer = 0;
+  let lastSize = '';
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      // Phones fire resize when the address bar slides; only relayout for a real change.
+      const size = `${window.innerWidth}x${window.innerHeight}`;
+      if (size !== lastSize) {
+        lastSize = size;
+        layout();
+      }
+    }, 120);
+  });
 
   // Old section anchors (#people, #projects) from before the rename.
   const oldHash: Record<string, string> = { '#people': '#team', '#projects': '#publications' };
@@ -281,6 +373,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       if (ok) shown++;
     }
     empty.hidden = shown > 0;
+    layout();
     track.scrollTo({ left: 0 });
     updateArrows();
     for (const c of chips) c.setAttribute('aria-pressed', String(state[c.dataset.f!] === c.dataset.v));
@@ -374,12 +467,16 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     cursor: pointer;
   }
   .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  /*
+   * Publications fill one screen. Clicking the nav link puts the section heading 30px
+   * below the 61px sticky header (64px section padding, so 27px scroll margin); the
+   * script makes every column exactly as tall as what is left of the viewport below.
+   */
+  #publications { scroll-margin-top: 27px; }
   .carousel { margin-top: 16px; }
   .track {
-    display: grid;
-    grid-auto-flow: column;
-    grid-template-rows: repeat(2, auto);
-    grid-auto-columns: 360px;
+    display: flex;
+    align-items: flex-start;
     gap: 16px;
     overflow-x: auto;
     overscroll-behavior-x: contain;
@@ -388,10 +485,13 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     cursor: grab;
     scrollbar-color: var(--line) transparent;
   }
-  .track > :global(article) { scroll-snap-align: start; }
+  .track > :global(article) { flex: none; width: 360px; scroll-snap-align: start; }
+  /* Columns are made by the script, so they carry no Astro scope attribute: hence :global. */
+  .track > :global(.col) { flex: none; width: 360px; height: var(--col-h); display: flex; flex-direction: column; gap: 16px; scroll-snap-align: start; }
+  .track > :global(.col.measure) { height: auto; }
   .track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
   .track.dragging :global(a) { pointer-events: none; }
-  .car-nav { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+  .car-nav { display: flex; gap: 8px; margin-left: auto; }
   .arrow {
     font: inherit;
     width: 36px;

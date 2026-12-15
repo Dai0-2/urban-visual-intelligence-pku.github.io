@@ -50,6 +50,13 @@ export function membersOf(project: Project, people: Person[]): Person[] {
     .filter((p): p is Person => Boolean(p));
 }
 
+// The smaller second name next to the main one: the nickname if set, else the other language's name.
+export function altName(p: Person, lang: Lang): string {
+  const { name, nickname } = p.data;
+  if (nickname) return nickname;
+  return lang === 'zh' ? (name.zh ? name.en : '') : name.zh ?? '';
+}
+
 export function years(p: Person, lang: Lang): string {
   const year = p.data.enrollmentYear;
   return year ? `${useT(lang)('people.enrollmentYear')}: ${year}` : '';

@@ -41,6 +41,7 @@ claude   # 或 codex
     name:
       en: Ruizhe Ou
       zh: 区睿哲
+    # nickname: Riki Wang   # 选填，平时用的英文名，会显示在姓名后面
     role: phd               # pi | postdoc | phd | master | undergrad | alumni
     since: 2024             # 入组年份
     interests:

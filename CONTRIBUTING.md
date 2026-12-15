@@ -37,6 +37,7 @@ src/content/
 name:
   en: Ruizhe Ou
   zh: 区睿哲            # 选填
+# nickname: Riki Wang  # 选填，平时用的英文名；填了会代替另一种语言的名字，显示在中英文页面姓名后面
 role: phd               # pi | postdoc | phd | master | undergrad | alumni
 since: 2024             # 入学或入组年份，选填
 # until: 2028           # 毕业年份，毕业后再填，同时把 role 改成 alumni
@@ -75,7 +76,7 @@ links:                  # 都是选填
 | 部分 | 来自 | 规则 |
 | --- | --- | --- |
 | 头像 | 成员文件的 `avatar` | 显示为圆角方形，裁成正方形，人脸放在画面中上部 |
-| 姓名 | `name.en` / `name.zh` | 中文页先中文后英文，英文页反过来；只有一行 |
+| 姓名 | `name.en` / `name.zh` / `nickname` | 中文页先中文后英文，英文页反过来；填了 `nickname` 时，两种页面的第二个名字都换成它；只有一行 |
 | 年份 | `since` / `until` | 显示为 `2024–` 或 `2020–2024`；已毕业成员还会显示 `now` |
 | 研究领域 + 外链 | `interests` + `links` | **合起来最多 2 行**，超出部分被截掉，排在最后的外链最先被挤掉 |
 | 成果标签 | 项目文件的 `members` 里有你，标签文字是项目的 `short` | **最多 2 行**，按发表时间从新到旧，多出的只在个人页显示 |

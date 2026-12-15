@@ -3,7 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Avatar from '../../../components/Avatar.astro';
 import ProjectRow from '../../../components/ProjectRow.astro';
 import { getLang, href, pick, useT, type UIKey } from '../../../i18n';
-import { getPeople, getProjects, getThemes, projectsOf, years } from '../../../lib/data';
+import { altName as getAltName, getPeople, getProjects, getThemes, projectsOf, years } from '../../../lib/data';
 
 export async function getStaticPaths() {
   const people = await getPeople();
@@ -17,7 +17,7 @@ const person = people.find((p) => p.id === Astro.props.id)!;
 const d = person.data;
 const mine = projectsOf(person.id, projects);
 const links = Object.entries(d.links).filter(([, url]) => url) as [string, string][];
-const altName = lang === 'zh' ? (d.name.zh ? d.name.en : '') : d.name.zh ?? '';
+const altName = getAltName(person, lang);
 ---
 
 <Base lang={lang} title={pick(d.name, lang)} description={pick(d.interests, lang)}>

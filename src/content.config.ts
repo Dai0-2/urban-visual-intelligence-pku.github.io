@@ -39,6 +39,7 @@ const people = defineCollection({
       links: z
         .object({
           homepage: z.url(),
+          profile: z.url(),
           github: z.url(),
           huggingface: z.url(),
           scholar: z.url(),
@@ -64,7 +65,7 @@ const projects = defineCollection({
       theme: reference('themes'),
       type: z.enum(['paper', 'dataset', 'code', 'demo']),
       year: z.number().int().min(2000).max(2100),
-      // Publication date, used for sorting. YYYY-MM or YYYY-MM-DD.
+      // Publication date, used for sorting. YYYY, YYYY-MM or YYYY-MM-DD.
       date: z.coerce.date(),
       venue: z.string().optional(),
       // Full author list exactly as published, including people outside the lab.
@@ -72,7 +73,7 @@ const projects = defineCollection({
       // Lab members who worked on it; ids must match files in src/content/people.
       members: z.array(reference('people')).min(1),
       summary: localized,
-      cover: image(),
+      cover: image().optional(),
       coverAlt: localized.optional(),
       links: z
         .object({
@@ -80,6 +81,7 @@ const projects = defineCollection({
           arxiv: z.url(),
           code: z.url(),
           dataset: z.url(),
+          model: z.url(),
           demo: z.url(),
           project: z.url(),
           video: z.url(),

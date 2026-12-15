@@ -11,14 +11,9 @@ authors: Zhen Dong, Haiping Wang, Zhe Chen, Chen Long, Yuning Peng, Yuan Liu, Fu
 members: [fan-zhang]
 summary:
   en: >-
-    This commentary proposes the Neural City, a differentiable paradigm for holistic urban governance that tackles data
-    silos and domain barriers. A spatio-temporal feature field unifies images, point clouds, maps and sensor data into a
-    queryable digital twin, and a spatio-temporal reasoning model combines it with cross-domain knowledge to produce
-    interpretable governance decisions.
+    Addressing the growing complexity of modern cities spanning transportation, environment, safety, and the economy, this paper introduces the Neural City as a next-generation spatio-temporal intelligence paradigm for holistic urban governance. By integrating multi-domain information, the paradigm captures urban status through the “6W” framework—determining when, where, what, what change, why, and what reaction—to achieve “4R” governance that delivers the right data to the right person at the right time and place.
   zh: >-
-    这篇评论文章提出“神经城市”（Neural City），一种可微分的城市整体治理范式，用于打破数据孤岛与领域壁垒。
-    它以时空特征场把图像、点云、地图和传感器等多模态数据统一为可查询的数字孪生，
-    再由时空推理模型结合跨领域知识进行推理，生成可解释的治理方案。
+    针对现代城市在交通、环境、安全与经济等领域日益增长的系统复杂性，本文提出面向城市全域治理的新一代时空智能范式“神经城市”（Neural City）。该范式通过融合多领域信息，围绕何时、何地、何事、何变、为何及何应（“6W”）全面把握城市状态与因果推理，从而实现在正确时间与地点向正确对象提供正确数据的“4R”精准治理。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: overview of the Neural City, from real-world city to neural representation and reasoning engine."

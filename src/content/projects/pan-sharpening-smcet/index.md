@@ -11,14 +11,9 @@ authors: Yong Li, Yi Wang, Shuai Shi, Jiaming Wang, Ruiyang Wang, Mengqian Lu, F
 members: [yong-li, yi-wang, fan-zhang]
 summary:
   en: >-
-    SMCET is a pan-sharpening model that exploits self-similarity in remote sensing images, which existing deep methods
-    tend to ignore and which causes artifacts such as ringing. A Self-Similarity Refinement Transformer captures
-    self-similarity in the frequency and spatial domains, and a symmetric encoder-decoder models it across scales.
-    Experiments on several satellite datasets show better texture and spectral detail than existing methods.
+    Existing deep-learning pan-sharpening methods often overlook self-similarity in remote sensing imagery, causing inadequate texture–spectral fusion, ringing artifacts, and reduced clarity. To overcome these limitations, this paper proposes the Symmetric Multi-Scale Correction-Enhancement Transformers (SMCET) model. SMCET integrates a Self-Similarity Refinement Transformers (SSRT) module to capture intra-scale self-similarity across both frequency and spatial domains, alongside an encoder-decoder architecture that models cross-scale self-similarity through multi-scale transformations. Experiments across multiple satellite datasets demonstrate that SMCET surpasses existing methods, delivering superior texture and spectral detail preservation.
   zh: >-
-    SMCET 是一个利用遥感影像自相似性的全色锐化模型，现有深度方法往往忽略这一点，导致振铃等伪影。
-    模型用 Self-Similarity Refinement Transformer 在频域和空间域捕捉单一尺度内的自相似性，再用对称的编码器-解码器在多尺度上建模。
-    在多个卫星数据集上，其纹理和光谱细节优于现有方法。
+    现有基于深度学习的全色锐化方法常忽略遥感影像中的自相似性，易导致纹理与光谱细节融合不足、振铃伪影及清晰度下降等问题。为此，本文提出对称多尺度校正增强 Transformer（SMCET）模型。SMCET 一方面引入自相似性细化 Transformer（SSRT）模块以在单一尺度内同时捕获频域与空间域的自相似性，另一方面依托编解码架构通过多尺度变换模拟跨尺度自相似过程。多组卫星数据集上的实验表明，SMCET 性能优于现有方法，能够保留更优异的纹理与光谱细节。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: the symmetric multi-scale transformer architecture of SMCET."

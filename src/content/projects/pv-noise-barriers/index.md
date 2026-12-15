@@ -11,14 +11,9 @@ authors: Kai Zhang, Dajiang Wang, Min Chen, Rui Zhu, Fan Zhang, Teng Zhong, Zhen
 members: [fan-zhang]
 summary:
   en: >-
-    This study estimates how much electricity photovoltaic noise barriers along roads could generate in 52 major
-    Chinese cities, which hold 87.7% of the country's road noise barrier mileage. It combines barrier data,
-    2.5D building models for hourly shadows and weather-corrected hourly radiation. Building shadows cut the
-    radiation reaching barriers by about 30%; the estimated capacity is 2.04 GW, producing about 690.74 GWh a year.
+    This study evaluates the electricity generation potential of roadside photovoltaic noise barriers across 52 major Chinese cities, accounting for 87.7% of China's total road noise barrier mileage. By integrating noise barrier data with 2.5D building models for hourly shadow simulation and weather-corrected hourly solar radiation, the analysis quantifies real-world shading impacts. Results reveal that building shadows reduce incident radiation on barriers by approximately 30%, yielding an estimated installed capacity of 2.04 GW and annual generation of roughly 690.74 GWh.
   zh: >-
-    研究评估了中国 52 个主要城市道路声屏障加装光伏后的发电潜力，这些城市覆盖全国 87.7% 的道路声屏障里程。
-    方法结合声屏障数据、用于计算逐时阴影的 2.5 维建筑模型和经天气校正的逐时辐射数据。
-    建筑阴影使声屏障接收的辐射减少约 30%，估算装机容量约 2.04 GW，年发电量约 690.74 GWh。
+    本研究评估了中国52座主要城市道路光伏声屏障的发电潜力，所涉城市涵盖全国87.7%的道路声屏障里程。通过融合声屏障数据、用于逐时阴影模拟的2.5D建筑模型以及气象校正后的逐时太阳辐射数据，研究量化了真实城市环境下的遮挡效应。结果表明，建筑阴影使到达声屏障的太阳辐射减少约30%，估算总装机容量达2.04吉瓦，年发电量约为690.74吉瓦时。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: road noise barrier mileage across Chinese prefecture-level cities."

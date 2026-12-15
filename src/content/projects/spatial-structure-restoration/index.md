@@ -11,13 +11,9 @@ authors: Haoran Ma, Yan Zhang, Pengyuan Liu, Fan Zhang, Pengyu Zhu
 members: [fan-zhang]
 summary:
   en: >-
-    The study builds street-level graphs from sequences of street view images to describe the spatial structure of
-    road segments, and a city-level road graph that combines perception, spatial and socioeconomic features to predict
-    psychological restoration quality. The graph neural network model beats traditional methods (accuracy 0.735, F1 0.732),
-    and spatial structure turns out to have a significant effect on restoration quality.
+    Guided by Attention Restoration Theory, this study proposes a spatially dependent graph neural network (GNN) framework to investigate how spatial structure—defined by positional relationships among scene entities—affects psychological restoration at the urban scale. Street-level graphs built from sequential street view images capture local spatial structure, while a city-level non-Euclidean road-topology graph embeds perceptual, spatial, and socioeconomic features to estimate restoration quality. The model outperforms traditional methods (Acc = 0.735, F1 = 0.732), revealing that spatial structure significantly impacts restoration and varies across equally restorative spaces.
   zh: >-
-    研究用连续街景图像为每条道路构建街道级图来刻画空间结构，再把道路拓扑组织成城市级图，结合感知、空间和社会经济特征预测心理恢复质量。
-    基于图神经网络的模型优于传统方法（准确率 0.735，F1 0.732），并发现空间结构对恢复质量有显著影响。
+    在注意力恢复理论（ART）指导下，本研究提出一种空间依赖图神经网络（GNN）框架，用于在城市尺度上探究由场景实体位置关系构成的空间结构如何影响心理恢复质量。该方法一方面利用道路连续街景图像构建街道级图以刻画局部空间结构，另一方面构建融入感知、空间与社会经济特征的城市级非欧几里得路网拓扑图以度量恢复质量。结果表明，该模型性能优于传统方法（准确率 = 0.735，F1 = 0.732），并揭示空间结构显著影响心理恢复质量，且相同恢复质量的空间可呈现截然不同的空间结构模式。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: workflow from feature extraction and graph construction to GNN-based restoration quality prediction."

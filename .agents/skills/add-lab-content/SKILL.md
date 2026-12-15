@@ -106,3 +106,11 @@ Tell the user the PR link and that the site updates automatically a few minutes 
 ## Basic member roster and entry year
 
 `interests` is optional for basic member records. Use `enrollmentYear` for the displayed entry year (入学年份); omit unknown years. Entry years display as a labeled year, without a date range. `since` / `until` remain legacy metadata. The `assistant` role is for research assistants. Use localized `title` for specific distinctions such as Boya Postdoctoral Fellow or PhD alumni. Existing profiles and links should be preserved when updating the roster.
+
+## 成果收录与展示
+
+仅当 `members` 包含 `fan-zhang`、`lei-wang` 或 `yong-li` 时，成果才进入首页、统计、相关推荐和独立成果页。其他成果只在参与者的 `/team/<id>/` 展示。核实实际署名后再关联成员，不能只凭同名判断。
+
+`cover` 可选。用 `summary.en`、`summary.zh` 撰写忠实的双语学术摘要。用英文逗号分隔完整的 `authors`，按原文排序。`venue` 只填正式刊会或 arXiv，不写接收日期。正式论文链接放在 `links.paper`，预印本放在 `links.arxiv`。可选的 `links.code`、`links.dataset`、`links.model` 分别指向代码、数据集和已发布的模型。没有资源时省略对应字段。
+
+成员的 `links.homepage` 只填自建个人网站（含 GitHub Pages）。学校介绍页用 `links.profile`，GitHub 账号用 `links.github`，Google Scholar 用 `links.scholar`。仅有出版年份时，`date` 写带引号的年份，如 `"2023"`。

@@ -5,3 +5,8 @@ role: alumni
 title:
   en: PhD (alumnus)
   zh: 博士（已毕业）
+avatar: ./avatars/ce-hou.jpg
+links:
+  scholar: https://scholar.google.com/citations?user=8SC_Vj4AAAAJ
+  homepage: https://www.ce-hou.com/
+  github: https://github.com/CeHouGIS

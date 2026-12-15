@@ -11,9 +11,9 @@ authors: Min Chen, Zhen Qian, Niklas Boers, Felix Creutzig, Gustau Camps-Valls, 
 members: [fan-zhang]
 summary:
   en: >-
-    This Comment notes that artificial intelligence is quickly being adopted in Earth science, while what Earth science can give back to AI gets little attention. The authors argue for a two-way exchange, in which Earth science contributes data, domain knowledge and application contexts that improve AI, and call for closer collaboration between the two communities.
+    This Comment observes that while artificial intelligence is being rapidly adopted across Earth science, the reciprocal contributions of Earth science to AI receive far less attention. Advocating a two-way exchange, the authors highlight how Earth science can enrich AI through specialized datasets, domain knowledge, and complex application contexts, and call for closer collaboration between the two research communities for mutual benefit.
   zh: >-
-    这篇评论指出，人工智能正迅速进入地球科学研究，但地球科学能为人工智能带来什么却少有人关注。作者主张两个领域双向互促：地球科学可以提供数据、领域知识和应用场景来改进 AI，并呼吁两个学术群体加强合作。
+    本评述指出，尽管人工智能正在地球科学领域得到迅速应用，地球科学能够如何反哺人工智能却鲜受关注。作者倡导双向互惠交流，强调地球科学可通过独特数据、领域知识与复杂应用场景推动人工智能发展，并呼吁两大研究社群加强深度协作以实现互利共赢。
 cover: ./cover.png
 coverAlt:
   en: >-

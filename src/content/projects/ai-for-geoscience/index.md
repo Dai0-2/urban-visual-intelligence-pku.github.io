@@ -11,14 +11,9 @@ authors: Tianjie Zhao, Sheng Wang, Chaojun Ouyang, Min Chen, Chenying Liu, Jin Z
 members: [fan-zhang]
 summary:
   en: >-
-    This review traces how geoscience research has moved from physics-based models to data-driven machine learning
-    and deep learning. It discusses the limits of each, such as data scarcity, computing cost and the black-box nature
-    of AI, and argues for hybrid models that bring domain knowledge into AI. It also surveys large-scale models and
-    the open problems for AI in geoscience.
+    This review traces geoscientific research paradigms from traditional physics-based models to modern machine learning and deep learning approaches. While physical models offer mechanistic explanations yet struggle with Earth’s complexity, data-driven methods face data scarcity, computational demands, privacy concerns, and black-box limitations. Highlighting hybrid models that embed domain knowledge into AI to boost efficiency and accuracy with less training data, the review surveys core methodologies, large-scale model advances, and future challenges shaping AI-driven geoscience.
   zh: >-
-    这篇综述梳理了地球科学研究从物理模型到机器学习、深度学习等数据驱动方法的演进，
-    分析了两类方法各自的局限，如数据稀缺、计算开销和 AI 的“黑箱”问题，
-    并提出将领域知识融入 AI 的混合建模范式，同时讨论了大模型的进展与 AI 地学研究面临的挑战。
+    这篇综述梳理了地球科学研究范式从传统物理模型向现代机器学习与深度学习方法的演进历程。传统物理模型具备机制可解释性却难以全面刻画地球系统的复杂性，而数据驱动方法则面临数据稀缺、算力需求高、隐私保护及“黑箱”特性等挑战。文章重点探讨了将领域知识嵌入人工智能的物理-数据混合模型——其可在减少训练数据需求的同时提升效率与性能，并系统评述了核心方法、大模型进展及推动人工智能赋能地学探索的未来机遇与挑战。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: four paradigms of geoscience research, from observation-driven to model-data-driven."

@@ -6,19 +6,14 @@ theme: fusion
 type: paper
 year: 2025
 date: 2025-09-02
-venue: arXiv preprint
+venue: arXiv
 authors: Furong Jia, Lanxin Liu, Ce Hou, Fan Zhang, Xinyan Liu, Yu Liu
 members: [furong-jia, ce-hou, fan-zhang]
 summary:
   en: >-
-    This work makes worldwide image geo-localization interpretable by adding a concept bottleneck. A
-    Concept-Aware Alignment Module projects image and location embeddings onto a shared bank of geographic
-    concepts such as climate, terrain and architecture. On Im2GPS3k it beats GeoCLIP at every distance
-    threshold, for example 13.2% vs 10.8% accuracy at street level (1 km).
+    While contrastive models such as GeoCLIP advance worldwide image geo-localization, their decision-making processes remain largely opaque. To bridge this gap, this study introduces the first interpretable geo-localization framework by incorporating a Concept-Aware Alignment Module that jointly projects image and GPS embeddings onto a shared bank of geographic concepts and optimizes a concept-level alignment loss. Extensive experiments show that the framework surpasses GeoCLIP in geo-localization accuracy and improves performance across diverse geospatial prediction tasks while yielding semantically transparent geographic insights.
   zh: >-
-    该工作在全球图像地理定位中引入概念瓶颈，使模型的判断可以解释。其概念感知对齐模块把图像和位置嵌入投影到
-    气候、地形、建筑等共享的地理概念空间中进行对齐。在 Im2GPS3k 上，各距离阈值的精度均超过 GeoCLIP，
-    例如街道级（1 公里）为 13.2%，GeoCLIP 为 10.8%。
+    尽管GeoCLIP等对比学习模型显著推动了全球图像地理定位的发展，但其决策过程仍缺乏可解释性。为此，本研究首次将可解释性引入地理定位任务，提出一种概念感知对齐模块，将图像与GPS位置嵌入联合映射至共享地理概念库并最小化概念级对齐损失。大量实验表明，该框架不仅在地理定位精度上超越GeoCLIP，还提升了多项地理空间预测任务的性能，同时揭示了更具语义透明度的地理决策依据。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 2 from the paper: the framework, with location and CLIP image encoders, the Concept-Aware Alignment Module, concept set generation and GPS-gallery inference."

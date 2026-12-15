@@ -11,9 +11,9 @@ authors: Yidan Wang, Wei Wu, Zhicheng Zhang, Ziming Li, Fan Zhang, Qinchuan Xin
 members: [fan-zhang]
 summary:
   en: >-
-    Clouds and other quality problems leave gaps in MODIS image time series, which makes it harder to extract land surface phenology. This paper fills those gaps with a generative adversarial network whose generator combines multi-scale feature extraction with temporal attention. The reconstructed series are then used to extract land surface phenology, with test regions in North America, Europe and China.
+    Cloud contamination and data quality issues create gaps in MODIS image time series, hindering reliable land surface phenology extraction. To address this challenge, this study proposes a generative adversarial network whose generator integrates multi-scale feature extraction with a temporal attention mechanism to reconstruct missing observations. The gap-filled MODIS time series are subsequently applied to extract land surface phenology across test regions in North America, Europe, and China.
   zh: >-
-    云和其他质量问题会让 MODIS 影像时间序列出现缺失，影响地表物候的提取。本文用生成对抗网络填补这些缺失，生成器结合了多尺度特征提取和时间注意力机制。重建后的时间序列用于提取地表物候，测试区覆盖北美、欧洲和中国。
+    云层遮挡及其他数据质量问题会导致MODIS影像时间序列出现缺失，从而影响地表物候提取的可靠性。为此，本研究提出一种生成对抗网络，其生成器结合了多尺度特征提取与时间注意力机制以重构缺失观测数据。重建后的MODIS时间序列进一步应用于北美、欧洲和中国的测试区域，以开展地表物候提取。
 cover: ./cover.jpg
 coverAlt:
   en: >-

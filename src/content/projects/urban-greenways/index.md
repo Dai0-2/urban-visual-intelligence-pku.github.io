@@ -11,13 +11,9 @@ authors: Tao Liu, Le Yu, Xin Chen, Yunmiao Chen, Xiaomeng Li, Xinyi Liu, Yue Cao
 members: [fan-zhang]
 summary:
   en: >-
-    The study scores the green space exposure of 331 parks in Beijing's built-up area and uses 70 million public transport
-    swipe records to route greenways that connect parks along the paths most used for recreation. The resulting 1,566 km
-    network covers 93.88% of parks and could serve about 35% of bus recreation trips; street view images help locate gaps
-    where the network is broken.
+    To improve user-centered efficiency in greenway planning, this study proposes a behavior-driven framework linking parks with high green space exposure to maximize recreational mobility in Beijing’s built-up areas. Evaluating 331 parks and applying least-cost path optimization to 70 million public transit swipe records, the framework identifies a 1,566.36 km potential greenway network covering 93.88% of parks and serving 34.39%–35.92% of bus-based recreational passengers. Street-view-based perception further pinpoints non-greenway obstacle sections, offering actionable guidance for sustainable urban regeneration.
   zh: >-
-    研究评估了北京建成区 331 个公园的绿地暴露水平，并利用 7000 万条公交刷卡记录，沿游憩出行最集中的路径规划连接公园的绿道。
-    得到的绿道网络全长约 1566 公里，覆盖 93.88% 的公园，可服务约 35% 的公交游憩出行；街景图像还用于找出网络中的断点。
+    为提升绿道规划中以使用者为中心的体验效率，本研究提出一种用户行为驱动的评估框架，以北京市建成区为例串联高绿地暴露度公园并最大化游憩人流。通过评估331座公园的绿地暴露水平，并结合7000万条公共交通刷卡记录与最小成本路径优化，研究识别出全长1566.36公里的潜在多功能绿道网络，可串联93.88%的公园并服务34.39%–35.92%的公交游憩乘客。基于街景影像与居民视觉感知进一步定位了网络断点，为可持续城市更新提供实践参考。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 2 from the paper: the four-step framework for identifying potential urban greenways."

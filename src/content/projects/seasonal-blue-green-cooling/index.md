@@ -11,10 +11,9 @@ authors: Fei Yang, Lei Wang, Lei Wang, Youhui Lin, Tianlin Zhang, Hongcheng Wang
 members: [lei-wang]
 summary:
   en: >-
-    In central Tianjin, cooling from vegetation and water bodies matched local demand most closely in summer and least closely in winter.
-    Average coordination scores ranged from 0.38 in winter to 0.48 in summer, below the study’s threshold for basic coordination.
+    This case study of central Tianjin examines seasonal variations in the supply and demand of cooling services provided by urban blue-green spaces in a hot-summer, cold-winter city. The results show that cooling from vegetation and water bodies aligns most closely with local demand in summer and least closely in winter. Across seasons, average coordination scores range from 0.38 in winter to 0.48 in summer, remaining below the study's threshold for basic coordination.
   zh: >-
-    天津中心城区蓝绿空间的降温供需匹配程度夏季最高，冬季最低。平均供需协调度从冬季的 0.38 到夏季的 0.48，均未达到基本协调水平。
+    本研究以天津中心城区为例，探讨夏热冬冷地区城市蓝绿空间降温服务供需关系的季节性差异。结果表明，植被与水体提供的降温服务在夏季与局地需求的匹配度最高，在冬季最低。各季节的平均协调度得分介于冬季的 0.38 至夏季的 0.48 之间，整体仍低于研究所设定的基本协调阈值。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 2 shows how tree shade, water and vegetation supply cooling and how buildings and population patterns shape seasonal demand."

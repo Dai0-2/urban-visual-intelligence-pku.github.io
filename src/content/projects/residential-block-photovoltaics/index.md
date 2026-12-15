@@ -11,10 +11,9 @@ authors: Yueheng Tong, Wei Yang, Lei Wang
 members: [lei-wang]
 summary:
   en: >-
-    Adding energy storage to an optimized solar panel layout raised simulated energy self-sufficiency from 28.90% to 40.46% in Tianjin’s Hebei District.
-    The team used 15 representative residential blocks to weigh energy supply, carbon savings and financial returns.
+    This study assesses and optimizes photovoltaic planning at the urban residential block scale by jointly evaluating energy supply, carbon savings, and financial returns across 15 representative blocks in Tianjin’s Hebei District. Simulation results show that integrating energy storage with an optimized solar panel layout increases energy self-sufficiency from 28.90% to 40.46%.
   zh: >-
-    研究以天津市河北区 15 个住宅街区为样本，优化光伏布局。模拟显示，增配储能后，区域能源自给率从 28.90% 升至 40.46%。
+    本研究以天津市河北区15个典型居住街区为对象，在城市居住街区尺度上综合权衡能源供给、碳减排与经济回报，开展光伏规划的评估与优化。模拟结果表明，在优化光伏板布局的基础上配置储能系统，可使能源自给率从28.90%提升至40.46%。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 4 compares simulated solar energy potential on roofs and façades across 15 residential blocks in Tianjin’s Hebei District."

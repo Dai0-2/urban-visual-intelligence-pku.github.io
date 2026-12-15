@@ -11,10 +11,9 @@ authors: Longhao Zhang, Lei Wang, Jun Wu, Pengbo Li, Jiali Dong, Tianrun Wang
 members: [lei-wang]
 summary:
   en: >-
-    The team built the S-G-S-S dataset to train a model to identify trees, shrubs and grass in Google Street View panoramas.
-    All three appeared at 71.38% of the 13,255 sites in and around Livingston, New Jersey.
+    To measure urban greening structures from street-level imagery, this study constructs the S-G-S-S dataset and trains a deep learning model to identify trees, shrubs, and grass in Google Street View panoramas. Applied to 13,255 sites in and around Livingston, New Jersey, the method finds that all three vegetation layers co-occur at 71.38% of the sampled locations.
   zh: >-
-    研究用 S-G-S-S 数据集训练模型，识别全景街景中的乔、灌、草。美国利文斯顿及周边 13,255 个采样点中，71.38% 三者兼备。
+    为从街景影像中度量城市绿化结构，本研究构建了 S-G-S-S 数据集，并训练深度学习模型以识别谷歌街景全景图中的乔木、灌木与草地。该方法应用于美国新泽西州利文斯顿及周边的 13,255 个采样点，结果显示三类植被层次在 71.38% 的点位中同时出现。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 6 compares manual labels with the vegetation masks produced by DeepLabV3+, PSPNet and SegNet for the same panoramas."

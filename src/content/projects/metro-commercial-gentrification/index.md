@@ -11,11 +11,9 @@ authors: Yuanyuan Guo, Lei Wang, Fengliang Tang, He Xuan, Bin Chi
 members: [lei-wang]
 summary:
   en: >-
-    The study tracked commercial gentrification around Shenzhen Metro Line 7 stations from 2013 to 2021.
-    Within a 15-minute walk of the stations, average nighttime brightness rose from 37.28 during construction to 49.23 after the line opened.
-    Changes in street view ratings varied by land use.
+    Adopting dual lenses of subjective perception and objective nighttime light, this study tracks commercial gentrification within the catchment areas of Shenzhen Metro Line 7 stations from 2013 to 2021. Within a 15-minute walking distance of the stations, average nighttime brightness increased from 37.28 during construction to 49.23 following line opening, while corresponding shifts in street-view perception ratings varied across land-use types.
   zh: >-
-    深圳地铁 7 号线通车后，站点周边的夜间灯光亮度均值从 37.28 升至 49.23。研究结合街景感知评分，比较了不同用地类型的商业绅士化进程。
+    本研究结合主观街景感知与客观夜间灯光双重视角，追踪了2013年至2021年间深圳地铁7号线站点影响范围内的商业绅士化进程。研究发现，在站点15分钟步行范围内，平均夜间灯光亮度由建设期的37.28上升至开通后的49.23，而街景感知评分的变化则因土地利用类型而异。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 8 shows how the 15-minute walking areas along Shenzhen Metro Line 7 differ in their dominant land uses."

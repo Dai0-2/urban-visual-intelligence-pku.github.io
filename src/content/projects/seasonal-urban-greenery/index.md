@@ -11,9 +11,9 @@ authors: Jin Zhu, Fan Zhang, Yuan Ding, Kai Cao, Ziyue Cao, Xiangnan Gao
 members: [fan-zhang]
 summary:
   en: >-
-    Street view images are collected too rarely to show how street greenery changes across seasons. This paper proposes cross-season weight regression (CSWR), which combines local and seasonal weights with satellite NDVI to estimate the green view index for missing seasons. In Nanjing it reaches R² of 0.51–0.66 across the four seasons, 10–19 percentage points above ordinary least squares, and maps seasonal street greenery for the whole road network.
+    Addressing temporal gaps in street view imagery (SVI) for tracking streetscape greenery, this study proposes a Cross-Season Weight Regression (CSWR) model integrating SVI and satellite imagery to reconstruct missing-season green view index (GVI) values. CSWR combines Gaussian kernel local weights with Pearson-distance seasonal weights through weighted least squares. In Nanjing, China, CSWR achieves R² values of 0.513 in spring, 0.663 in summer, 0.557 in autumn, and 0.510 in winter—outperforming ordinary least squares by 9.8, 19.4, 14.9, and 10.9 percentage points—enabling city-wide seasonal greenery mapping.
   zh: >-
-    街景图像采集频率低，难以反映街道绿化的季节变化。本文提出跨季节加权回归（CSWR），结合局部权重、季节权重和卫星 NDVI，估算缺失季节的绿视率。在南京的实验中，四个季节的 R² 为 0.51–0.66，比普通最小二乘高 10–19 个百分点，并首次绘制了全市路网的分季节街道绿化地图。
+    针对街景影像时间分辨率低、难以连续刻画街道绿化季节变化的问题，本研究融合街景与卫星影像，提出了跨季节加权回归（CSWR）模型以重建缺失季节的绿视率（GVI）。该方法利用高斯核函数构建季内局部权重，结合皮尔逊距离构建跨季节权重，并通过加权最小二乘法估计模型参数。在南京市的实证中，CSWR 在春、夏、秋、冬四季的决定系数 R² 分别达到 0.513、0.663、0.557 和 0.510，较普通最小二乘法分别提升 9.8、19.4、14.9 和 10.9 个百分点，首次实现了覆盖全城路网的街道绿化季节性制图。
 cover: ./cover.jpg
 coverAlt:
   en: >-

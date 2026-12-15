@@ -11,10 +11,9 @@ authors: Xuan Zhang, Lei Wang, Yang Yang, Haoying Han, Guoqiang Shen, Thomas Sch
 members: [lei-wang]
 summary:
   en: >-
-    The team assessed livability within a 15-minute walk of 172 metro stations in Singapore.
-    Accessibility, environmental quality, the mix of amenities and passenger flows distinguished five types of station areas, from busy urban centres to quiet residential neighbourhoods.
+    This study evaluates the typology and livability of 15-minute walking catchments around 172 metro stations in high-density Singapore. By analyzing accessibility, environmental quality, amenity mix, and passenger flows, the research identifies five distinct categories of station areas ranging from bustling urban centers to quiet residential neighborhoods.
   zh: >-
-    研究比较了新加坡 172 座轨道交通车站 15 分钟步行圈的宜居性。根据可达性、环境质量、功能多样性和客流变化，站区可分为五类。
+    本研究以高密度城市新加坡为例，评估了172个地铁站点周边15分钟步行圈的社区类型与宜居性。通过综合分析可达性、环境质量、设施混合度与客流特征，研究将站点周边区域划分为从繁忙城市中心到静谧居住社区在内的五种典型类型。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 2 shows Singapore’s MRT and LRT stations and the areas within a 15-minute walk of each station."

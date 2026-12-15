@@ -5,15 +5,15 @@ short: UrbanNav
 theme: agent
 type: paper
 year: 2026
-date: 2026-12-09
-venue: Computers, Environment and Urban Systems (accepted 2026-12-09)
+date: "2026"
+venue: Computers, Environment and Urban Systems
 authors: Furong Jia, Yuqing Wang, Fan Zhang (仅列课题组作者 / Lab authors only)
 members: [furong-jia, yuqing-wang, fan-zhang]
 summary:
   en: >-
-    We trained an agent to navigate street networks in Manhattan and Paris using street views and a destination, without an explicit map or its current coordinates. The agent learned spatial representations that encode its location and the direction and distance to the goal. Disabling units that encode distance to the goal impaired navigation.
+    This study trains reinforcement learning agents to navigate street networks in Manhattan and Paris using only street view imagery and a target destination, without explicit maps or current coordinates. The agents spontaneously develop internal spatial representations encoding their own location as well as the direction and distance to the goal. Furthermore, disabling neural units that encode goal distance degrades navigation performance.
   zh: >-
-    我们让强化学习智能体根据街景和目的地信息，在曼哈顿和巴黎的街道上学习导航，训练时不提供地图或当前位置坐标。智能体学到的空间表征包含自身位置、目标方向和距离信息。禁用编码目标距离的神经单元后，智能体的导航表现随之下降。
+    本研究训练强化学习智能体仅依据街景影像与目标地点，在无显式地图和当前坐标的条件下完成曼哈顿与巴黎街道网络的导航任务。智能体自发习得了编码自身位置以及目标方向与距离的空间表征。进一步实验表明，抑制编码目标距离的神经单元会损害其导航性能。
 cover: ./cover.jpg
 coverAlt:
   en: Figure 2. The agent combines the current street view, its memory of previous views and the goal location to choose its next action.

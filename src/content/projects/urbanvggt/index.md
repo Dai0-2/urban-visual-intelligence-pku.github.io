@@ -11,14 +11,9 @@ authors: Kaizhen Tan, Fan Zhang
 members: [fan-zhang]
 summary:
   en: >-
-    UrbanVGGT estimates metric sidewalk width from a single street view image by combining semantic segmentation,
-    feed-forward 3D reconstruction, ground-plane fitting and camera-height-based scale calibration. On a Washington, D.C.
-    benchmark it reaches a mean absolute error of 0.252 m, with 95.5% of estimates within 0.5 m; the pipeline was also used
-    to build SV-SideWidth, a prototype dataset of 527 street segments in three cities.
+    This study introduces UrbanVGGT, a pipeline for estimating metric sidewalk width from a single street-view image by combining semantic segmentation, feed-forward 3D reconstruction, adaptive ground-plane fitting, and camera-height scale calibration. On a Washington, D.C. benchmark, UrbanVGGT achieves a mean absolute error of 0.252 m, with 95.5% of estimates within 0.50 m, and ablations confirm scale calibration as most critical. Applied across three cities to build the 527-segment SV-SideWidth prototype, it demonstrates scalable attribute generation while noting the need for broader cross-city validation.
   zh: >-
-    UrbanVGGT 从单张街景图像估计以米为单位的人行道宽度，流程包括语义分割、前馈式三维重建、地面平面拟合和基于相机高度的尺度标定。
-    在华盛顿特区的基准数据上，平均绝对误差为 0.252 米，95.5% 的估计误差在 0.5 米以内；
-    作者还用该方法为三个城市的 527 条街段生成了人行道宽度原型数据集 SV-SideWidth。
+    本研究提出UrbanVGGT方法，通过融合语义分割、前馈三维重建、自适应地平面拟合与基于相机高度的尺度标定，实现从单张街景影像中估算度量级人行道宽度。在华盛顿特区真值基准上的实验表明，UrbanVGGT的平均绝对误差为0.252米，95.5%的估算结果误差在0.50米以内，消融实验证实尺度标定为最关键模块。该方法在三座城市构建了涵盖527条OpenStreetMap路段的SV-SideWidth原型数据集，展现了可扩展属性生成的潜力，但投入权威规划应用前仍需更广泛的跨城验证。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: the UrbanVGGT pipeline from street view image to sidewalk width."

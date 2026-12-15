@@ -11,14 +11,9 @@ authors: Yingjing Huang, Rohit Priyadarshi Sanatani, Chang Liu, Yuhao Kang, Fan 
 members: [yingjing-huang, fan-zhang]
 summary:
   en: >-
-    The study compares satellite-based NDVI with the street-view Green View Index across ten cities and
-    identifies sources of bias between them, such as limited viewing range, single-angle views, access
-    restrictions and mismatched acquisition times. A machine-learning model maps bias risk across cities,
-    showing that neither measure is the "true" greenery and that each should be chosen for the task at hand.
+    Comparing satellite-derived NDVI and the street-view Green View Index across ten cities, this study examines discrepancies in urban greenery measurement and traces biases to limited viewing range, single-angle views, access restrictions, and mismatched acquisition times. Using a machine-learning model to map bias risk across cities, the authors demonstrate that neither metric represents “true” greenery and that measurement choices should align with specific research tasks.
   zh: >-
-    研究在全球十个城市比较了卫星 NDVI 与街景绿视率（GVI），归纳出两者差异的多种来源，
-    如视距与视角受限、单一拍摄角度、通行限制和数据时间不一致等。
-    作者用机器学习模型绘制了各城市的偏差风险分布，指出两种指标都不是“真实”的绿化，需要按具体任务选择和组合。
+    本研究在十座城市中对比了基于卫星影像的归一化植被指数（NDVI）与基于街景的绿视率（GVI），并将二者偏差溯源至视野受限、单视角观测、通行限制及影像采集时间不匹配等因素。研究进一步利用机器学习模型绘制各城市的偏差风险分布，表明两种指标均非“真实”绿化，应根据具体研究任务合理选用。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: inherent view and data-quality limitations of satellite and street view imagery for measuring greenery."

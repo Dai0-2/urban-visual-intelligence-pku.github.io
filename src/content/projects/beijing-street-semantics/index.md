@@ -12,10 +12,9 @@ authors: 仲文 (Wen Zhong), 邵彤 (Tong Shao), 王磊 (Lei Wang), 郭佳欣 (J
 members: [lei-wang]
 summary:
   en: >-
-    The team used Qwen2-VL to describe street scenes within Beijing’s Fifth Ring Road and mapped sentiment by traffic analysis zone.
-    Positive descriptions clustered around the Second and Third Ring Roads and often mentioned greenery, local culture and commercial activity.
+    This study investigates a large language model–driven approach for street space perception evaluation and semantic mining in Beijing. Using the vision-language model Qwen2-VL, the research generates textual descriptions of street scenes within Beijing’s Fifth Ring Road and maps spatial sentiment across traffic analysis zones. Results indicate that positive street-space descriptions cluster around the Second and Third Ring Roads, frequently highlighting urban greenery, local culture, and commercial activity.
   zh: >-
-    研究用通义千问 Qwen2-VL 描述北京五环内的街景，并从文本中提取感知得分。正向评价集中在二、三环一带，常提及绿化、历史文化和商业活力。
+    本研究探索了基于大语言模型的街道空间感知评价与语义挖掘方法。研究团队利用视觉语言模型Qwen2-VL对北京五环内的街景场景进行文本描述，并以交通分析小区为单元绘制了空间情感分布图。结果表明，正向的街道空间描述主要集聚在二环与三环沿线区域，且高频提及城市绿化、地方文化与商业活力等要素。
 cover: ./cover.webp
 coverAlt:
   en: "Figure 6 compares perception scores at individual street view locations with scores aggregated by traffic analysis zone in Beijing."

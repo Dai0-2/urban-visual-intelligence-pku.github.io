@@ -11,10 +11,9 @@ authors: Lei Wang, Tianlin Zhang, Jie He, Martin Kada
 members: [lei-wang]
 summary:
   en: >-
-    In Hong Kong, Google Street View covered an average of 3.98 dates per location and Baidu Street View covered 1.07.
-    Baidu returned images more often, but it also returned more duplicates at most sampling intervals.
+    To establish standards for jointly using Google Street View (GSV) and Baidu Street View (BSV), this study conducts a systematic comparison in Hong Kong using over 700,000 images collected via a search-oriented approach and processed with deep learning. Results show that BSV achieves higher acquisition efficiency and repeatability, whereas GSV offers superior temporal coverage. Moreover, extracted visual elements exhibit strong cross-platform correlations for buildings (R = 0.781), greenery (R = 0.664), and sky (R = 0.653), supporting global-scale multi-source street view research.
   zh: >-
-    在香港的街景采样点，谷歌街景平均每处有 3.98 期影像，百度街景为 1.07 期。百度的采集成功率更高，但在多数采样间距下也更容易采到重复影像。
+    为推动谷歌街景（GSV）与百度街景（BSV）联合应用的规范化，本研究以香港特别行政区为实验区，采用面向搜索的采集方法获取逾 70 万张街景影像，并结合深度学习提取视觉要素开展系统对比。结果表明，百度街景在数据采集效率与可重复性方面表现更优，而谷歌街景在时间覆盖度上更具优势。此外，两类平台提取的建筑（R = 0.781）、绿植（R = 0.664）与天空（R = 0.653）等视觉要素均呈高度相关，为全球尺度的多源街景研究提供了理论支撑。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 7 compares the dates of Google and Baidu street views available at the same location in Hong Kong."

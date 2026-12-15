@@ -11,14 +11,9 @@ authors: Xun Shi, Fan Zhang, Jonathan W. Chipman, Meifang Li, Camilo Khatchikian
 members: [fan-zhang]
 summary:
   en: >-
-    This study compares greenspace measured from Google Street View with satellite-based measures in rural
-    New Hampshire and Vermont, and tests both against birth outcomes. The two measures were only weakly to
-    moderately correlated, neither showed a greenspace effect on birth outcomes, while environmental diversity
-    was mostly negatively associated with outcomes such as gestational age.
+    To evaluate whether street view and remotely sensed greenspace metrics yield consistent health associations in non-urban settings, this study compares Google Street View–based and satellite-based measures of greenness and environmental diversity across predominantly rural New Hampshire and Vermont, USA, examining their links to birth outcomes. Correlations between the two greenness metrics are weak to moderate, with eye-level greenness mainly capturing immediate surroundings. Neither measure associates greenspace with birth outcomes, whereas environmental diversity is largely negatively associated with birth outcomes—especially gestational age—highlighting distinct rural–urban health dynamics.
   zh: >-
-    研究以美国新罕布什尔州和佛蒙特州的农村地区为例，比较了基于 Google 街景和基于卫星遥感的绿地测度，
-    并分别检验它们与出生结局的关系。两类测度之间仅呈弱到中等相关，且都未发现绿地对出生结局的显著影响；
-    环境多样性则大多与孕周等出生结局呈负相关。
+    为检验街景与遥感绿地指标在非城市区域的健康效应一致性，本研究以美国新罕布什尔州和佛蒙特州等乡村地区为研究区，对比了基于谷歌街景与卫星遥感测算的绿度及环境多样性指标，并评估二者与出生结局的关联。结果显示，两类绿度指标呈弱至中度相关，人眼视角绿度主要反映近距离周边环境。两类指标均未发现乡村绿地对出生结局具有显著影响，而环境多样性则大多与出生结局（尤其是孕周）呈负相关，揭示了乡村与城市地区绿地及环境多样性健康效应的显著差异。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 1 from the paper: semantic segmentation of a street view image with DeepLab V3+ to measure visual elements such as trees and grass."

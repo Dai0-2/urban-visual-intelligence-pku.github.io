@@ -11,9 +11,9 @@ authors: Yingjing Huang, Fan Zhang, Yong Gao, Wei Tu, Fabio Duarte, Carlo Ratti,
 members: [yingjing-huang, fan-zhang]
 summary:
   en: >-
-    A street or grid cell can contain anywhere from a few to hundreds of street-level images, but earlier studies analysed images one at a time. This paper proposes Vision-LSTM, a module that turns a variable-size set of street-level images into one vector for the spatial unit. Combined with remote sensing and social sensing data, it recognises urban villages with 91.6% overall accuracy.
+    Single-image analysis fails to represent spatial units such as streets or grids containing varying numbers of street-level images. This study proposes Vision-LSTM, a deep learning module that derives unified vector representations from variable-sized street-level image sets within a spatial unit. Validated on urban village recognition, multimodal learning integrating street-level imagery, remote sensing imagery, and social sensing data achieves 91.6% overall accuracy. Vision-LSTM outperforms existing image fusion methods in capturing inter-image associations, advancing comprehensive multimodal urban space representation.
   zh: >-
-    一条街道或一个网格里可能有几张到几百张街景图像，而以往研究大多只逐张分析。本文提出 Vision-LSTM 模块，把数量不定的一组街景图像聚合成代表该空间单元的向量。结合遥感和社会感知数据识别城中村，总体精度达到 91.6%。
+    既有研究多局限于单张街景图像分析，难以表征包含不定数量街景图像的街道或格网等空间单元。为此，本研究提出深度学习模块 Vision-LSTM，可从空间单元内可变数量的街景图像集中提取统一向量表征。在城中村识别验证实验中，融合街景图像、遥感影像与社会感知数据的多模态学习取得了 91.6% 的总体准确率。相较于现有图像融合方法，Vision-LSTM 在捕捉街景图像间关联方面优势显著，有助于推动多模态城市空间综合表征研究。
 cover: ./cover.jpg
 coverAlt:
   en: >-

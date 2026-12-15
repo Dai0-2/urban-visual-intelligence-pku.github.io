@@ -1,16 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import Avatar from './Avatar.astro';
 import { href, pick, useT, type Lang } from '../i18n';
-import type { Person, Project, Theme } from '../lib/data';
-import { membersOf } from '../lib/data';
+import { isLabProject, membersOf, type Person, type Project, type Theme } from '../lib/data';
 
 interface Props {
   project: Project;
   people: Person[];
   themes: Theme[];
   lang: Lang;
-  /** 'row' = wide list item (person pages); 'card' = vertical card for the home-page carousel. */
   layout?: 'row' | 'card';
 }
 const { project, people, themes, lang, layout = 'row' } = Astro.props;
@@ -18,92 +15,106 @@ const t = useT(lang);
 const d = project.data;
 const theme = themes.find((th) => th.id === d.theme.id)!;
 const members = membersOf(project, people);
-const url = href(lang, `/publications/${project.id}/`);
+const [byline, labOnly] = d.authors.split(' (仅列课题组作者');
+const authors = byline.split(/,\s*/).map((name) => {
+  const member = members.find((m) => m.data.name.en === name || name.endsWith(`(${m.data.name.en})`));
+  return { name, member };
+});
+const paper = d.links.paper || d.links.arxiv;
+const url = isLabProject(project) ? href(lang, `/publications/${project.id}/`) : paper;
+const github = d.links.code && new URL(d.links.code).hostname === 'github.com' ? d.links.code : undefined;
+const resources = [
+  [t('link.paper'), paper],
+  [t('link.github'), github],
+  [t('link.dataset'), d.links.dataset],
+  [t('link.model'), d.links.model],
+].filter((entry): entry is [string, string] => Boolean(entry[1]));
+const title = pick(d.title, lang);
+const showCover = layout === 'row' && d.cover;
 ---
 
-<article class:list={['row', { card: layout === 'card' }]} data-theme={d.theme.id} data-type={d.type}>
-  <a class="fig" href={url} tabindex="-1" aria-hidden="true">
-    <Image src={d.cover} alt="" width={560} />
-  </a>
+<article id={project.id} class:list={['row', { card: layout === 'card', illustrated: showCover }]} data-theme={d.theme.id} data-type={d.type}>
+  {showCover && <Image class="fig" src={showCover} alt="" width={560} />}
   <div class="body">
     <p class="meta">
       <span class:list={['tag', { accent: d.type === 'paper' }]}>{t(`type.${d.type}`)}</span>
       <span>{pick(theme.data.name, lang)}</span>
       <span>{d.year}</span>
-      {d.venue && <span>{d.venue}</span>}
     </p>
-    <h3><a href={url}>{pick(d.title, lang)}</a></h3>
-    <p class="sum">{pick(d.summary, lang)}</p>
-    <ul class="who">
-      {
-        members.map((m) => (
-          <li>
-            <a href={href(lang, `/team/${m.id}/`)}>
-              <Avatar person={m} size={22} />
-              <span>{pick(m.data.name, lang)}</span>
-            </a>
-          </li>
-        ))
-      }
+    {d.venue && <p class="venue">{d.venue}</p>}
+    <h3 title={title}>{url ? <a href={url}>{title}</a> : title}</h3>
+    <div class="abstract">
+      <p class="sum" id={`summary-${project.id}`}>{pick(d.summary, lang)}</p>
+      <button hidden aria-expanded="false" aria-controls={`summary-${project.id}`}>
+        <span>{t('project.expand')}</span><span>{t('project.collapse')}</span>
+      </button>
+    </div>
+    <ul class="who" aria-label={t('project.authors')}>
+      {labOnly && <li>{t('project.members')}</li>}
+      {authors.map(({ name, member }) => (
+        <li>{member
+          ? <a href={href(lang, `/team/${member.id}/`)}>{pick(member.data.name, lang)}</a>
+          : <span>{name}</span>}</li>
+      ))}
     </ul>
+    {resources.length > 0 && (
+      <div class="resources">
+        {resources.map(([label, link]) => <a href={link} target="_blank" rel="noopener">{label} ↗</a>)}
+      </div>
+    )}
   </div>
 </article>
 
-<style>
-  .row {
-    display: grid;
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: 24px;
-    padding-block: 22px;
-    border-bottom: 1px solid var(--line);
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.abstract button')) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'));
+    });
   }
+</script>
+
+<style>
+  .row { padding-block: 22px; border-bottom: 1px solid var(--line); }
+  .illustrated { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 24px; }
   .fig {
-    display: block;
+    width: 100%;
+    height: auto;
     aspect-ratio: 16 / 10;
+    object-fit: contain;
     background: var(--fig-bg);
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    overflow: hidden;
-    align-self: start;
   }
-  .fig :global(img) { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .body { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+  .body { display: flex; flex-direction: column; gap: 8px; overflow-wrap: anywhere; }
+  p { margin: 0; }
+  .meta { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; font-family: var(--font-body); }
+  .meta span:nth-child(2) { line-height: 1.2; }
+  .venue { color: var(--accent); font-size: 13px; font-weight: 600; }
   h3 { font-size: 20px; line-height: 1.3; }
-  h3 a { text-decoration: none; }
-  .sum {
-    margin: 0;
-    color: var(--muted);
-    font-size: 14.5px;
+  h3 a, .who a { text-decoration: none; }
+  h3, .abstract:has(button[aria-expanded="false"]:not([hidden])) .sum {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
-  .who { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
-  .who a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); }
-  .who a:hover { color: var(--accent); }
+  .sum { color: var(--muted); font-size: 14px; }
+  button { padding: 0; background: none; border: none; cursor: pointer; font: inherit; color: var(--accent); font-size: 13px; }
+  button[aria-expanded="false"] span:last-child, button[aria-expanded="true"] span:first-child { display: none; }
+  .who, .resources { display: flex; flex-wrap: wrap; gap: 5px; }
+  .who { list-style: none; margin: 0; padding: 0; font-size: 12px; }
+  .who li { background: var(--chip); border-radius: var(--radius); padding: 2px 7px; }
+  .who a { color: var(--accent); font-weight: 600; }
+  .who a:hover { text-decoration: underline; }
+  .resources { gap: 5px 10px; font-size: 13px; margin-top: auto; padding-top: 6px; }
+  .resources a { white-space: nowrap; }
+  .card { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+  .card .body { height: 100%; }
+  .card h3 { font-size: 17px; }
+  .card .who { max-height: 84px; overflow-y: auto; }
   @media (max-width: 640px) {
-    .row { grid-template-columns: 1fr; gap: 14px; }
+    .card .resources { font-size: 12px; gap: 5px 8px; }
+    .illustrated { grid-template-columns: 1fr; gap: 14px; }
   }
-
-  /* Card layout: figure on top, text below, fixed width set by the carousel. */
-  .row.card {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 14px;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--surface);
-  }
-  .card .fig { align-self: stretch; }
-  .card h3 {
-    font-size: 16.5px;
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .card .sum { font-size: 13.5px; }
-  .card .who { margin-top: auto; padding-top: 4px; font-size: 12.5px; }
 </style>

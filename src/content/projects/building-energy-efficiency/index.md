@@ -11,14 +11,9 @@ authors: Maoran Sun, Ce Hou, Qiaosi Li, Fan Zhang, Ronita Bardhan, Qunshan Zhao
 members: [ce-hou, fan-zhang]
 summary:
   en: >-
-    This study predicts building energy efficiency using only external, widely available data: thermal
-    infrared and optical remote sensing, street view images, socio-economic indicators and building
-    morphology, fed to a multi-channel deep learning model. It reached F1 scores of 0.64 in Glasgow and
-    0.69 in Edinburgh, and found that more deprived neighbourhoods tend to have better energy efficiency.
+    To decarbonize UK residential buildings (28 million households accounting for 25% of energy use and carbon emissions) without costly inspections, this study builds an end-to-end multi-channel deep learning model predicting building energy efficiency from external data alone. Integrating high-resolution thermal infrared and optical remote sensing, street view imagery, socioeconomic indicators, and building morphology, it achieves F1 scores of 0.64 in Glasgow and 0.69 in Edinburgh. Notably, more deprived neighborhoods exhibit higher energy efficiency, underscoring scalable AI pathways toward net-zero targets.
   zh: >-
-    研究只用外部可得的数据来预测建筑能效，包括热红外与光学遥感影像、街景图像、社会经济指标和建筑形态，
-    并输入多通道深度学习模型。模型在格拉斯哥和爱丁堡的 F1 分别为 0.64 和 0.69；
-    分析还发现，较为贫困的社区建筑能效反而往往更好。
+    针对英国住宅建筑脱碳需求（2800万户家庭消耗25%的总能源并贡献25%的碳排放）及传统检测成本高昂的问题，本研究构建了一种仅依赖外部数据的端到端多通道深度学习模型以预测建筑能效。该模型融合高分辨率热红外与光学遥感影像、街景图像、社会经济指标及建筑形态数据，在格拉斯哥和爱丁堡分别取得了0.64和0.69的F1分数。值得注意的是，贫困程度较高的社区反而呈现出更高的建筑能效，彰显了人工智能驱动的可扩展路径在推进净零排放目标中的潜力。
 cover: ./cover.jpg
 coverAlt:
   en: "Figure 3 from the paper: architecture of the multi-branch deep learning model for energy efficiency classification."

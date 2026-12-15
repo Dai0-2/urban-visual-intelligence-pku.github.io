@@ -11,11 +11,9 @@ authors: Jiapeng Li, Yingjing Huang, Fan Zhang, Shengli Tao, Zhen Dong, Jun Yang
 members: [jiapeng-li, yingjing-huang, fan-zhang]
 summary:
   en: >-
-    ArborVerse links more than 12 million street-view observations to 3.36 million urban trees across 132 countries, covering 8,363 species.
-    It combines hierarchical taxonomic labels with geographic, seasonal and temporal information to support fine-grained tree species classification and urban forestry research.
+    Addressing the scarcity of large-scale public benchmarks for fine-grained urban street tree classification, this study introduces StreetTree, a global dataset comprising over 12 million images spanning more than 8,300 species across 133 countries on five continents. Supplemented by expert-verified observations and an order–family–genus–species taxonomy, it captures real-world challenges including inter-species similarity, long-tailed distributions, seasonal variation, lighting, and occlusions. Extensive evaluations of pretrained vision models establish benchmark baselines and reveal limitations of existing methods, providing a foundational resource for computer vision and urban ecosystem research.
   zh: >-
-    ArborVerse 将超过 1200 万条街景观测与 132 个国家的约 336 万棵城市树木关联，涵盖 8,363 个树种。
-    数据集整合分层分类标签、地理位置、季节与时间信息，为细粒度树种识别和城市林业研究提供数据与评测基础。
+    针对细粒度城市行道树分类缺乏大规模公开基准的问题，本研究推出全球数据集 StreetTree，涵盖五大洲 133 个国家逾 8,300 个树种的超过 1,200 万张影像。该数据集结合专家核验观测数据与“目—科—属—种”层级分类体系，真实反映了种间高相似性、长尾分布、季节变化及光照遮挡等复杂城市挑战。通过对多种预训练视觉模型的广泛评测，研究建立了基准性能并揭示了现有方法的局限，为计算机视觉与城市生态研究提供了重要资源。
 cover: ./cover.png
 coverAlt:
   en: "Figure 1 from the ArborVerse paper: global coverage, hierarchical taxonomy, street-view imagery, seasonal information and temporal continuity. Street-view imagery: © Google Street View 2026."

@@ -2,7 +2,7 @@
 title:
   en: "The Impact Mechanism of Urban Built Environment on Urban Greenways Based on Computer Vision"
 theme: sensing
-type: paper
+type: empirical
 year: 2024
 date: "2024-07-05"
 venue: "Forests"

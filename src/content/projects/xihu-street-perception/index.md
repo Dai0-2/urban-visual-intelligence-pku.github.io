@@ -3,7 +3,7 @@ title:
   en: "Enhancing the Understanding of Urban Street Perception With LLMs and Street View Imagery"
 short: West Lake streets
 theme: perception
-type: paper
+type: method
 year: 2026
 date: 2026-05-04
 venue: Transactions in GIS

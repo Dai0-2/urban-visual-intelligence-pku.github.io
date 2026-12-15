@@ -2,7 +2,7 @@
 title:
   en: "Understanding house price appreciation using multi-source big geo-data and machine learning"
 theme: sensing
-type: paper
+type: empirical
 year: 2021
 date: "2021-12"
 venue: "Land Use Policy"

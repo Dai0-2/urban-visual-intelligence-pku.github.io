@@ -2,7 +2,7 @@
 title:
   en: "From Vulnerability Assessment Toward Resilience Governance: Grant-Supported Knowledge Mapping of Urban Disaster Research in China"
 theme: climate
-type: paper
+type: review
 year: 2026
 date: "2026-08-09"
 venue: "Buildings"

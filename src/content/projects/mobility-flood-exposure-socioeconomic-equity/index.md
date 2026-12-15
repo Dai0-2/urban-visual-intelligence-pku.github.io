@@ -2,7 +2,7 @@
 title:
   en: "From Equality to Equity: The Dual Socioeconomic Inequalities of Mobility-Based Exposure and Exposure Avoidance Options during Urban Floods"
 theme: climate
-type: paper
+type: empirical
 year: 2026
 date: "2026-10-21"
 venue: "Environmental Science & Technology"

@@ -2,7 +2,7 @@
 title:
   en: "Vision-language models reveal spatial and qualitative inequities in urban renewal: Evidence from Shanghai, China"
 theme: perception
-type: paper
+type: empirical
 year: 2026
 date: "2026-10"
 venue: "Applied Geography"

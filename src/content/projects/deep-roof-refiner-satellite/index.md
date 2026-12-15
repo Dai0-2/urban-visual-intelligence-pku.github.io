@@ -2,7 +2,7 @@
 title:
   en: "Deep Roof Refiner: A detail-oriented deep learning network for refined delineation of roof structure lines using satellite imagery"
 theme: sensing
-type: paper
+type: model
 year: 2022
 date: "2022-03"
 venue: "International Journal of Applied Earth Observation and Geoinformation"

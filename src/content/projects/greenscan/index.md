@@ -3,7 +3,7 @@ title:
   en: "GreenScan: Toward Large-Scale Terrestrial Monitoring the Health of Urban Trees Using Mobile Sensing"
 short: GreenScan
 theme: sensing
-type: paper
+type: method
 year: 2024
 date: 2024-05-13
 venue: IEEE Sensors Journal

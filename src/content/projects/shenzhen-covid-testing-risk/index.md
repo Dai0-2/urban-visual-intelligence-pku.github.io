@@ -2,7 +2,7 @@
 title:
   en: "Infection risk factor measurement based on spatial and temporal distribution of COVID-19 nucleic acid test sites: an example from Shenzhen"
 theme: mobility
-type: paper
+type: empirical
 year: 2024
 date: "2024-10-21"
 venue: "Frontiers in Public Health"

@@ -3,7 +3,7 @@ title:
   en: "A Gravity-Informed Spatiotemporal Transformer for Human Activity Intensity Prediction"
 short: Gravityformer
 theme: mobility
-type: paper
+type: model
 year: 2025
 date: 2025-10-28
 venue: IEEE Transactions on Pattern Analysis and Machine Intelligence

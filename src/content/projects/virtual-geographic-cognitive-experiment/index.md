@@ -2,7 +2,7 @@
 title:
   en: "Framework for Virtual Cognitive Experiment in Virtual Geographic Environments"
 theme: perception
-type: paper
+type: method
 year: 2018
 date: "2018-01-22"
 venue: "ISPRS International Journal of Geo-Information"

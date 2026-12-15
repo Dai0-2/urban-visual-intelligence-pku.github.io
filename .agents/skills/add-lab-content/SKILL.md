@@ -44,7 +44,13 @@ Ask for a paper link (DOI, arXiv, IEEE, GitHub) first. If one is given, fetch th
 Then collect:
 
 - `theme`: show the options from `src/content/themes.yaml` (id + Chinese name) and let the user pick one.
-- `type`: paper, dataset, code or demo.
+- `type`, by the paper's main contribution (see 「成果类型」 in CONTRIBUTING.md):
+  - `model`: a new AI/ML model, architecture, training or alignment method, agent, or optimization algorithm.
+  - `method`: a reusable applied method for an urban task (measurement, mapping, sensing, planning or visualization pipeline, index or system).
+  - `empirical`: urban-science findings in real cities, or an empirical audit of urban data or AI models.
+  - `dataset`: the main deliverable is an open dataset, data product or benchmark. A model paper that also releases data stays `model`/`method`.
+  - `review`: review, survey, perspective, commentary, editorial, book, chapter or encyclopedia entry.
+  Suggest one and confirm with the user.
 - `short`: a short name for the member-card chip, at most 24 characters, usually the method name (`GeoPix`). Suggest one and confirm; omit it if the user has none.
 - `members`: lab members among the authors, as person ids. Every id must exist in `src/content/people/`. If a co-author from the lab has no person file yet, list them in `authors` only and tell the user that person can add themselves later.
 - `summary` in English and Chinese: 2–3 sentences, plain language, not the full abstract. Offer to draft both from the abstract, then let the user edit.

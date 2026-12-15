@@ -3,7 +3,7 @@ title:
   en: "Comprehensive urban space representation with varying numbers of street-level images"
 short: Vision-LSTM
 theme: foundation
-type: paper
+type: model
 year: 2023
 date: 2023-10-11
 venue: Computers, Environment and Urban Systems

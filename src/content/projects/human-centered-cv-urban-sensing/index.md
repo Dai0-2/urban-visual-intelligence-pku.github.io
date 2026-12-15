@@ -2,7 +2,7 @@
 title:
   en: "Human-Centered Computer Vision for Urban Sensing"
 theme: sensing
-type: paper
+type: review
 year: 2025
 date: "2025"
 venue: "GeoAI and Human Geography"

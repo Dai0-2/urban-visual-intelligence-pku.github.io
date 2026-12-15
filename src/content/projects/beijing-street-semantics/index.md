@@ -4,7 +4,7 @@ title:
   zh: "大语言模型驱动的街道空间感知评价与语义挖掘方法研究"
 short: Street semantics
 theme: perception
-type: paper
+type: method
 year: 2026
 date: 2026-03-25
 venue: 地球信息科学学报 (Journal of Geo-information Science)

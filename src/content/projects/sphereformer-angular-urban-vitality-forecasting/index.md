@@ -2,7 +2,7 @@
 title:
   en: "Taming Spatial Heterogeneity in Angular Domain: A Framework for Urban Vitality Forecasting"
 theme: mobility
-type: paper
+type: model
 year: 2026
 date: "2026-03-27"
 venue: "Transactions in GIS"

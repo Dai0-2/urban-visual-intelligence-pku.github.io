@@ -3,7 +3,7 @@ title:
   en: "Cross-platform complementarity: Assessing the data quality and availability of Google Street View and Baidu Street View"
 short: GSV & BSV
 theme: sensing
-type: paper
+type: empirical
 year: 2025
 date: 2025-02-11
 venue: Transactions in Urban Data, Science, and Technology

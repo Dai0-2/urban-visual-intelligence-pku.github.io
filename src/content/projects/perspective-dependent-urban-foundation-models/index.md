@@ -2,7 +2,7 @@
 title:
   en: "Whose City Is It? Perspective-Dependent Urban Representations in Foundation Models"
 theme: foundation
-type: paper
+type: empirical
 year: 2026
 date: "2026-09"
 venue: "1st Workshop on Foundation Models for Urban Analytics and Intelligence (FM4Urban 2026), ECML PKDD 2026"

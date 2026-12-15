@@ -3,7 +3,7 @@ title:
   en: "Advancing solar and wind penetration in China through energy complementarity"
 short: Energy complementarity
 theme: climate
-type: paper
+type: empirical
 year: 2026
 date: 2026-05-20
 venue: Nature

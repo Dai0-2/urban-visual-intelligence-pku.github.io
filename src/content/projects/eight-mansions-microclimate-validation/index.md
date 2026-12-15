@@ -2,7 +2,7 @@
 title:
   en: "Heritage knowledge meets microclimate: CFD–UTCI validation of Eight Mansions orientation in southern Fujian, China"
 theme: climate
-type: paper
+type: empirical
 year: 2026
 date: "2026-01-10"
 venue: "npj Heritage Science"

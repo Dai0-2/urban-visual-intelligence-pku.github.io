@@ -2,7 +2,7 @@
 title:
   en: "Navigating Indoor Spaces Using Machine Learning"
 theme: geoagent
-type: paper
+type: review
 year: 2022
 date: "2022-05-21"
 venue: "Machine Learning and the City"

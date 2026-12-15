@@ -3,7 +3,7 @@ title:
   en: "Are there seasonal differences in supply and demand for blue-green space cooling in cities with hot summers and cold winters? – A case study from Tianjin, China"
 short: Seasonal cooling
 theme: climate
-type: paper
+type: empirical
 year: 2026
 date: 2026-06-20
 venue: Sustainable Cities and Society

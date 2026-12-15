@@ -2,7 +2,7 @@
 title:
   en: "Understanding architecture age and style through deep learning"
 theme: sensing
-type: paper
+type: method
 year: 2022
 date: "2022-09"
 venue: "Cities"

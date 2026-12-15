@@ -3,7 +3,7 @@ title:
   en: "Spatiotemporal Fusion Transformer for large-scale traffic forecasting"
 short: STFT
 theme: mobility
-type: paper
+type: model
 year: 2024
 date: 2024-02-05
 venue: Information Fusion

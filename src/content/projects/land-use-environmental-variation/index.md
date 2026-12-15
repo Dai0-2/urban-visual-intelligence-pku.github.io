@@ -2,7 +2,7 @@
 title:
   en: "Exploring the relationship between land use change patterns and variation in environmental factors within urban agglomeration"
 theme: climate
-type: paper
+type: empirical
 year: 2024
 date: "2024-08"
 venue: "Sustainable Cities and Society"

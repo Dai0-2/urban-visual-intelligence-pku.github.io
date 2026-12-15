@@ -3,7 +3,7 @@ title:
   en: "Learning street view representations based on a spatiotemporal contrastive learning framework"
 short: Street view contrastive
 theme: foundation
-type: paper
+type: model
 year: 2025
 date: 2025-12-24
 venue: Computers, Environment and Urban Systems

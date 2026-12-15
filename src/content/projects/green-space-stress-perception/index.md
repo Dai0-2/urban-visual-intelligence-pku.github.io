@@ -2,7 +2,7 @@
 title:
   en: "Assessing the nonlinear impact of green space exposure on psychological stress perception using machine learning and street view images"
 theme: perception
-type: paper
+type: empirical
 year: 2024
 date: "2024-09-18"
 venue: "Frontiers in Public Health"

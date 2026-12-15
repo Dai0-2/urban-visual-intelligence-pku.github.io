@@ -2,7 +2,7 @@
 title:
   en: "Towards feasibility of photovoltaic road for urban traffic-solar energy estimation using street view image"
 theme: climate
-type: paper
+type: empirical
 year: 2019
 date: "2019-08"
 venue: "Journal of Cleaner Production"

@@ -3,7 +3,7 @@ title:
   en: "GeoPix: A Multimodal Large Language Model for Pixel-level Image Understanding in Remote Sensing"
 short: GeoPix
 theme: foundation
-type: paper
+type: model
 year: 2025
 date: 2025-05
 venue: IEEE Geoscience and Remote Sensing Magazine

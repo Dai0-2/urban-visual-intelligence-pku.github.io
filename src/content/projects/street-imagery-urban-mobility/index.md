@@ -2,7 +2,7 @@
 title:
   en: "Social sensing from street-level imagery: A case study in learning spatio-temporal urban mobility patterns"
 theme: mobility
-type: paper
+type: empirical
 year: 2019
 date: "2019-07"
 venue: "ISPRS Journal of Photogrammetry and Remote Sensing"

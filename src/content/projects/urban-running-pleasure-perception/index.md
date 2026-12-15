@@ -2,7 +2,7 @@
 title:
   en: "Perception of pleasure in the urban running environment with street view images and running routes"
 theme: perception
-type: paper
+type: empirical
 year: 2022
 date: "2022-02"
 venue: "Journal of Geographical Sciences"

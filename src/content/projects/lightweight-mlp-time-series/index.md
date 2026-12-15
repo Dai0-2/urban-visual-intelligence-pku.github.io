@@ -2,7 +2,7 @@
 title:
   en: "A lightweight multi-layer perceptron for efficient multivariate time series forecasting"
 theme: mobility
-type: paper
+type: model
 year: 2024
 date: "2024-03"
 venue: "Knowledge-Based Systems"

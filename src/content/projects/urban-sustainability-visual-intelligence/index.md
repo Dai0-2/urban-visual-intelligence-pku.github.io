@@ -3,7 +3,7 @@ title:
   en: "Advancing urban sustainability with visual intelligence"
 short: Visual intelligence
 theme: sensing
-type: paper
+type: review
 year: 2026
 date: 2026-07-30
 venue: Science Bulletin

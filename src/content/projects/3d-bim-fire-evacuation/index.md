@@ -3,7 +3,7 @@ title:
   en: "3D Building Information Model for Facilitating Dynamic Analysis of Indoor Fire Emergency"
   zh: 面向火灾动态疏散的三维建筑信息模型
 theme: mobility
-type: paper
+type: method
 year: 2014
 date: "2014-07"
 venue: Geomatics and Information Science of Wuhan University

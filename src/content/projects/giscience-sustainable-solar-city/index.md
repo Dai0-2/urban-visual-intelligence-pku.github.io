@@ -2,7 +2,7 @@
 title:
   en: "A sustainable solar city: From utopia to reality facilitated by GIScience"
 theme: climate
-type: paper
+type: review
 year: 2023
 date: "2023"
 venue: "The Innovation Geoscience"

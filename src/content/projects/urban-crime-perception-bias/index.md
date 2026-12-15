@@ -2,7 +2,7 @@
 title:
   en: "“Perception bias”: Deciphering a mismatch between urban crime and perception of safety"
 theme: perception
-type: paper
+type: empirical
 year: 2021
 date: "2021-03"
 venue: "Landscape and Urban Planning"

@@ -2,7 +2,7 @@
 title:
   en: "Emotional habitat: mapping the global geographic distribution of human emotion with physical environmental factors using a species distribution model"
 theme: perception
-type: paper
+type: method
 year: 2020
 date: "2020-04-24"
 venue: "International Journal of Geographical Information Science"

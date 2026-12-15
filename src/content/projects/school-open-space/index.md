@@ -3,7 +3,7 @@ title:
   en: "Assessing disparities in open space provision for primary and secondary schools: A case study of high-density Hong Kong"
 short: School open space
 theme: mobility
-type: paper
+type: empirical
 year: 2026
 date: 2026-12
 venue: Cities

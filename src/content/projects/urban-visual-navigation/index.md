@@ -3,7 +3,7 @@ title:
   en: "Spatial cognitive maps learned from reinforcement learning agents through urban visual navigation tasks"
 short: UrbanNav
 theme: geoagent
-type: paper
+type: empirical
 year: 2026
 date: "2026"
 venue: Computers, Environment and Urban Systems

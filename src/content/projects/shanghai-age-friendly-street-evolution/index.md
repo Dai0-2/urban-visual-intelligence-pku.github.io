@@ -2,7 +2,7 @@
 title:
   en: "Evolution of Age-Friendly Environments: Insights from Time-Series Street View Imagery in Shanghai, China"
 theme: perception
-type: paper
+type: empirical
 year: 2026
 date: "2026-06-01"
 venue: "Journal of Urban Planning and Development"

@@ -2,7 +2,7 @@
 title:
   en: "Automated external defibrillator location selection considering myocardial infarction risk and medical resources"
 theme: mobility
-type: paper
+type: method
 year: 2024
 date: "2024-08-06"
 venue: "Transactions in GIS"

@@ -2,7 +2,7 @@
 title:
   en: "Migratable urban street scene sensing method based on vision language pre-trained model"
 theme: foundation
-type: paper
+type: model
 year: 2022
 date: "2022-09"
 venue: "International Journal of Applied Earth Observation and Geoinformation"

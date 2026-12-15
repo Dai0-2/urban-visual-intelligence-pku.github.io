@@ -2,7 +2,7 @@
 title:
   en: "Representation learning for geospatial data"
 theme: foundation
-type: paper
+type: review
 year: 2025
 date: "2025-09-17"
 venue: "Annals of GIS"

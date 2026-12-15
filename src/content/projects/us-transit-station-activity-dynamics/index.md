@@ -2,7 +2,7 @@
 title:
   en: "Rhythm of Transit Stations - Uncovering the Activity-Travel Dynamics of Transit-Oriented Development in the U.S."
 theme: mobility
-type: paper
+type: empirical
 year: 2022
 date: "2022-08"
 venue: "IEEE Transactions on Intelligent Transportation Systems"

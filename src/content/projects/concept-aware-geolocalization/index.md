@@ -3,7 +3,7 @@ title:
   en: "Towards Interpretable Geo-localization: a Concept-Aware Global Image-GPS Alignment Framework"
 short: Concept-aware geoloc.
 theme: geoagent
-type: paper
+type: model
 year: 2025
 date: 2025-09-02
 venue: arXiv

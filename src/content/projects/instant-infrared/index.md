@@ -3,7 +3,7 @@ title:
   en: "Instant infrared: Estimating urban surface temperatures from street view imagery"
 short: Instant infrared
 theme: climate
-type: paper
+type: method
 year: 2024
 date: 2024-09-28
 venue: Building and Environment

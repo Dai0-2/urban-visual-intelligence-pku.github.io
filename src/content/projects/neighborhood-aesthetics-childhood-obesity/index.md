@@ -2,7 +2,7 @@
 title:
   en: "Association between neighborhood aesthetics and childhood obesity"
 theme: perception
-type: paper
+type: review
 year: 2020
 date: "2020-07-28"
 venue: "Obesity Reviews"

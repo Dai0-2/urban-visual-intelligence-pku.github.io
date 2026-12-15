@@ -2,7 +2,7 @@
 title:
   en: "Crime and Visually Perceived Safety of the Built Environment: A Deep Learning Approach"
 theme: perception
-type: paper
+type: empirical
 year: 2025
 date: "2025-05-27"
 venue: "Annals of the American Association of Geographers"

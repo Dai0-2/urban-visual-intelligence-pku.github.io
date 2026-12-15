@@ -2,7 +2,7 @@
 title:
   en: "Mechanisms influencing the factors of urban built environments and coronavirus disease 2019 at macroscopic and microscopic scales: The role of cities"
 theme: climate
-type: paper
+type: empirical
 year: 2023
 date: "2023-02-28"
 venue: "Frontiers in Public Health"

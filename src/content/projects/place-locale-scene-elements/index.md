@@ -2,7 +2,7 @@
 title:
   en: "Representing place locales using scene elements"
 theme: sensing
-type: paper
+type: method
 year: 2018
 date: "2018-09"
 venue: "Computers, Environment and Urban Systems"

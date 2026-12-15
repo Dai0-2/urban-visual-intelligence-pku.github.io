@@ -2,7 +2,7 @@
 title:
   en: "Exploration of street space architectural color measurement based on street view big data and deep learning—A case study of Jiefang North Road Street in Tianjin"
 theme: sensing
-type: paper
+type: method
 year: 2023
 date: "2023-11-30"
 venue: "PLOS ONE"

@@ -2,7 +2,7 @@
 title:
   en: "Iterative integration of deep learning in hybrid Earth surface system modelling"
 theme: foundation
-type: paper
+type: review
 year: 2023
 date: "2023-07-11"
 venue: "Nature Reviews Earth & Environment"

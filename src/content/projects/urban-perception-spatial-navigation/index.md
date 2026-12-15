@@ -2,7 +2,7 @@
 title:
   en: "Understanding Cities through the Lens of Spatial Navigation"
 theme: geoagent
-type: paper
+type: review
 year: 2026
 date: "2026-06-30"
 venue: "Urban Observation and Social Sensing"

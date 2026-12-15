@@ -3,7 +3,7 @@ title:
   en: "A global view of urban land subsidence and its changing trajectories"
 short: Land subsidence
 theme: climate
-type: paper
+type: empirical
 year: 2026
 date: 2026-10-12
 venue: Nature Cities

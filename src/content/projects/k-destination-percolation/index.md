@@ -3,7 +3,7 @@ title:
   en: "Percolation transition of K-destinations reveals universal backbone of urban mobility networks"
 short: K-destination backbone
 theme: mobility
-type: paper
+type: empirical
 year: 2026
 date: 2026-09-09
 venue: Royal Society Open Science

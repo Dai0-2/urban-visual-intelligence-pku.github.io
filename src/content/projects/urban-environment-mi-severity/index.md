@@ -2,7 +2,7 @@
 title:
   en: "Assessing myocardial infarction severity from the urban environment perspective in Wuhan, China"
 theme: climate
-type: paper
+type: empirical
 year: 2022
 date: "2022-09"
 venue: "Journal of Environmental Management"

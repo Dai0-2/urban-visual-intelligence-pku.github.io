@@ -3,7 +3,7 @@ title:
   en: "Transferred Bias Uncovers the Balance Between the Development of Physical and Socioeconomic Environments of Cities"
 short: Transferred bias
 theme: sensing
-type: paper
+type: empirical
 year: 2024
 date: 2024-10-22
 venue: Annals of the American Association of Geographers

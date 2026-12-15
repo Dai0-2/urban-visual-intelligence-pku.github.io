@@ -2,7 +2,7 @@
 title:
   en: "Enhancing drive-by sensing power in urban hotspots through multi-objective vehicle selection optimization"
 theme: sensing
-type: paper
+type: model
 year: 2025
 date: "2025-05-28"
 venue: "International Journal of Geographical Information Science"

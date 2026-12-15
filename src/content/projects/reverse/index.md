@@ -3,7 +3,7 @@ title:
   en: "REVERSE: Reinforcing Evidence Verification and Search for Agentic Image Geo-localization"
 short: REVERSE
 theme: geoagent
-type: paper
+type: model
 year: 2026
 date: 2026-05
 venue: NeurIPS 2026

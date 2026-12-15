@@ -3,7 +3,7 @@ title:
   en: "Artificial intelligence for geoscience: Progress, challenges, and perspectives"
 short: AI for geoscience
 theme: foundation
-type: paper
+type: review
 year: 2024
 date: 2024-08-23
 venue: The Innovation

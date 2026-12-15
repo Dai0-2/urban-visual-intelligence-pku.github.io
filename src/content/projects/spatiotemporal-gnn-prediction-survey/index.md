@@ -2,7 +2,7 @@
 title:
   en: "Advances in spatiotemporal graph neural network prediction research"
 theme: mobility
-type: paper
+type: review
 year: 2023
 date: "2023-06-05"
 venue: "International Journal of Digital Earth"

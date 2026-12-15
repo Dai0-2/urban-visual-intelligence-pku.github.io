@@ -2,7 +2,7 @@
 title:
   en: "Discovering place-informative scenes and objects using social media photos"
 theme: sensing
-type: paper
+type: empirical
 year: 2019
 date: "2019-03"
 venue: "Royal Society Open Science"

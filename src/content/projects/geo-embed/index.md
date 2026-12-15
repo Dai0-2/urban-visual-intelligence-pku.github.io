@@ -3,7 +3,7 @@ title:
   en: "Geo-Embed: Towards Unified Multimodal Embeddings for Urban Understanding"
 short: Geo-Embed
 theme: foundation
-type: paper
+type: model
 year: 2026
 date: 2026-08-04
 venue: arXiv

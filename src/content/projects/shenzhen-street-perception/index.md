@@ -3,7 +3,7 @@ title:
   en: "Urban Perception Evaluation and Street Refinement Governance Supported by Street View Visual Elements Analysis"
 short: Nanshan streets
 theme: perception
-type: paper
+type: empirical
 year: 2024
 date: 2024-10-01
 venue: Remote Sensing

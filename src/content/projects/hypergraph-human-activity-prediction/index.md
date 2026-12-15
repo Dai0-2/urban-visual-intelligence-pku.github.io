@@ -2,7 +2,7 @@
 title:
   en: "A hypergraph-based hybrid graph convolutional network for intracity human activity intensity prediction and geographic relationship interpretation"
 theme: mobility
-type: paper
+type: model
 year: 2024
 date: "2024-04"
 venue: "Information Fusion"

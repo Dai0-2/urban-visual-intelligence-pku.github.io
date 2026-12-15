@@ -2,7 +2,7 @@
 title:
   en: "LADV: Deep Learning Assisted Authoring of Dashboard Visualizations From Images and Sketches"
 theme: foundation
-type: paper
+type: method
 year: 2021
 date: "2021-09-01"
 venue: "IEEE Transactions on Visualization and Computer Graphics"

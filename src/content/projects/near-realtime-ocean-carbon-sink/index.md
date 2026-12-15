@@ -2,7 +2,7 @@
 title:
   en: "Near-real-time monitoring of global ocean carbon sink based on CNN"
 theme: climate
-type: paper
+type: dataset
 year: 2025
 date: "2025-01-20"
 venue: "EGU General Assembly 2024"

@@ -2,7 +2,7 @@
 title:
   en: "Measuring Perceived Psychological Stress in Urban Built Environments Using Google Street View and Deep Learning"
 theme: perception
-type: paper
+type: empirical
 year: 2022
 date: "2022-05-11"
 venue: "Frontiers in Public Health"

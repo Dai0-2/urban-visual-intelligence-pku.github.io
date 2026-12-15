@@ -3,7 +3,7 @@ title:
   en: "Multi-level urban street representation with street-view imagery and hybrid semantic graph"
 short: Hybrid semantic graph
 theme: foundation
-type: paper
+type: model
 year: 2024
 date: 2024-10-18
 venue: ISPRS Journal of Photogrammetry and Remote Sensing

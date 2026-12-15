@@ -2,7 +2,7 @@
 title:
   en: "Street-level imagery analytics and applications"
 theme: sensing
-type: paper
+type: review
 year: 2023
 date: "2023-05"
 venue: "ISPRS Journal of Photogrammetry and Remote Sensing"

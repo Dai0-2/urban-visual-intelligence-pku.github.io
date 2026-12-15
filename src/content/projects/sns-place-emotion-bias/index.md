@@ -2,7 +2,7 @@
 title:
   en: "Quantifying the bias in place emotion extracted from photos on social networking sites: A case study on a university campus"
 theme: perception
-type: paper
+type: empirical
 year: 2020
 date: "2020-07"
 venue: "Cities"

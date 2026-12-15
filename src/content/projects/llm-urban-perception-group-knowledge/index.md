@@ -3,7 +3,7 @@ title:
   en: "Transferring group knowledge from LLMs: The case of urban perception"
 short: LLM group knowledge
 theme: perception
-type: paper
+type: model
 year: 2026
 date: 2026-11-23
 venue: Cities

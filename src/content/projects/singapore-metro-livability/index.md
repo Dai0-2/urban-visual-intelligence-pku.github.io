@@ -3,7 +3,7 @@ title:
   en: "Analyzing the typology and livability of 15-minute travel at metro stations in high-density cities: A case study of Singapore"
 short: Metro livability
 theme: mobility
-type: paper
+type: empirical
 year: 2025
 date: 2025-03
 venue: Cities

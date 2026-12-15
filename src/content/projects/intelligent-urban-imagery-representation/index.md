@@ -3,7 +3,7 @@ title:
   en: "Intelligent Computational Representation of Urban Imagery"
   zh: "城市影像的智能计算表征"
 theme: foundation
-type: paper
+type: review
 year: 2026
 date: "2026-01"
 venue: "Geomatics and Information Science of Wuhan University"

@@ -3,7 +3,7 @@ title:
   en: "Virtual Geographic Cognition Experiment in Big Data Era"
   zh: 大数据背景下的虚拟地理认知实验方法
 theme: perception
-type: paper
+type: method
 year: 2018
 date: "2018-08"
 venue: Acta Geodaetica et Cartographica Sinica

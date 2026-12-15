@@ -3,7 +3,7 @@ title:
   en: "Measurement and Spatial Distribution of Perception in Urban Blocks from the Perspective of Landscape Service"
   zh: 景观服务视角下城市街区感知测度及空间分布特征
 theme: perception
-type: paper
+type: empirical
 year: 2022
 date: "2022-10"
 venue: Landscape Architecture

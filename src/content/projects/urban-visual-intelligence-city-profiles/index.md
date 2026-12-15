@@ -2,7 +2,7 @@
 title:
   en: "Urban visual intelligence: Uncovering hidden city profiles with street view images"
 theme: sensing
-type: paper
+type: empirical
 year: 2023
 date: "2023-06-26"
 venue: "Proceedings of the National Academy of Sciences"

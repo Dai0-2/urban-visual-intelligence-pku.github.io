@@ -2,7 +2,7 @@
 title:
   en: "StreetTree: A Large-Scale Global Benchmark for Fine-Grained Tree Species Classification"
 theme: sensing
-type: paper
+type: dataset
 year: 2026
 date: "2026-02-22"
 venue: "arXiv"

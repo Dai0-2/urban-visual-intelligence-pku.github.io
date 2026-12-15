@@ -2,7 +2,7 @@
 title:
   en: "Vehicle re-identification and trajectory reconstruction using multiple moving cameras in the CARLA driving simulator"
 theme: mobility
-type: paper
+type: method
 year: 2022
 date: "2022-11-10"
 venue: "TechRxiv"

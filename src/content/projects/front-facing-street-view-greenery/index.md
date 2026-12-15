@@ -3,7 +3,7 @@ title:
   en: "Evaluating Urban Greenery Through the Front-Facing Street View Imagery: Insights from a Nanjing Case Study"
 short: FFGVI
 theme: sensing
-type: paper
+type: method
 year: 2025
 date: 2025-07-24
 venue: ISPRS International Journal of Geo-Information

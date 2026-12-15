@@ -3,7 +3,7 @@ title:
   en: "Multi-source geo-localization in urban built environments for crowd-sourced images by contrastive learning"
 short: MSGD geo-localization
 theme: geoagent
-type: paper
+type: model
 year: 2025
 date: 2025-10-10
 venue: ISPRS Journal of Photogrammetry and Remote Sensing

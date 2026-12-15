@@ -2,7 +2,7 @@
 title:
   en: "More visible greenspace, stronger heart? Evidence from ischaemic heart disease emergency department visits by middle-aged and older adults in Hubei, China"
 theme: sensing
-type: paper
+type: empirical
 year: 2022
 date: "2022-08"
 venue: "Landscape and Urban Planning"

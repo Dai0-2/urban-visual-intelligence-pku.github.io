@@ -3,7 +3,7 @@ title:
   en: "A dynamic bus lane strategy for integrated management of human-driven and autonomous vehicles"
 short: DBPL
 theme: mobility
-type: paper
+type: model
 year: 2025
 date: 2025-11-14
 venue: "Transportation Research Part C: Emerging Technologies"

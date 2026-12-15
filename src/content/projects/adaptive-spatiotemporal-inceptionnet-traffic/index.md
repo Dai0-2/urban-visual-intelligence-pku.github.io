@@ -2,7 +2,7 @@
 title:
   en: "Adaptive Spatiotemporal InceptionNet for Traffic Flow Forecasting"
 theme: mobility
-type: paper
+type: model
 year: 2023
 date: "2023-04"
 venue: "IEEE Transactions on Intelligent Transportation Systems"

@@ -3,7 +3,7 @@ title:
   en: "SpotAgent: Grounding Visual Geo-localization in Large Vision-Language Models through Agentic Reasoning"
 short: SpotAgent
 theme: geoagent
-type: paper
+type: model
 year: 2026
 date: 2026-02
 venue: KDD 2026

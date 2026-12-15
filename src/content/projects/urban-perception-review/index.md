@@ -3,7 +3,7 @@ title:
   en: "Understanding urban perception with visual data: A systematic review"
 short: Urban perception review
 theme: perception
-type: paper
+type: review
 year: 2024
 date: 2024-06-21
 venue: Cities

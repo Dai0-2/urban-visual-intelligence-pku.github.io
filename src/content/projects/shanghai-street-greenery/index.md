@@ -4,7 +4,7 @@ title:
   zh: "基于时序街景数据的城市街道绿化结构演变——以上海市中心城区为例"
 short: Shanghai greenery
 theme: sensing
-type: paper
+type: empirical
 year: 2024
 date: 2024-09-10
 venue: 风景园林 (Landscape Architecture)

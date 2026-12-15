@@ -2,7 +2,7 @@
 title:
   en: "A deep multi-scale neural networks for crime hotspot mapping prediction"
 theme: mobility
-type: paper
+type: model
 year: 2024
 date: "2024-04"
 venue: "Computers, Environment and Urban Systems"

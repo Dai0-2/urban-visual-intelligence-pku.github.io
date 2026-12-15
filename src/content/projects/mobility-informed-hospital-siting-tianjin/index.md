@@ -2,7 +2,7 @@
 title:
   en: "Mobility-informed hospital siting for accessible and lower-carbon healthcare travel: an ensemble learning study in Tianjin, China"
 theme: mobility
-type: paper
+type: empirical
 year: 2026
 date: "2026-09-14"
 venue: "Frontiers in Public Health"

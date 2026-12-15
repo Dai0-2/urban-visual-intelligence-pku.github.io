@@ -40,7 +40,7 @@ const showCover = !card && d.cover;
   {card && d.cover && <a class="fig-link" href={url} tabindex="-1" aria-hidden="true"><Image class="fig" src={d.cover} alt="" width={720} /></a>}
   <div class="body">
     <p class="meta">
-      <span class:list={['tag', { accent: d.type === 'paper' }]}>{t(`type.${d.type}`)}</span>
+      <span class="tag accent">{t(`type.${d.type}`)}</span>
       <span>{pick(theme.data.name, lang)}</span>
       <span>{d.year}</span>
     </p>

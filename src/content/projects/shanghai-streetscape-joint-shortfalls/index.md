@@ -2,7 +2,7 @@
 title:
   en: "From Visual Scores to Joint Shortfalls: Model-Estimated Streetscape Perception in Central Urban Shanghai"
 theme: perception
-type: paper
+type: empirical
 year: 2026
 date: "2026-10-08"
 venue: "Buildings"

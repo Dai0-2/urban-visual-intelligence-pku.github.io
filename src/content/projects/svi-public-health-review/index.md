@@ -2,7 +2,7 @@
 title:
   en: "A review of urban physical environment sensing using street view imagery in public health studies"
 theme: sensing
-type: paper
+type: review
 year: 2020
 date: "2020-07-02"
 venue: "Annals of GIS"

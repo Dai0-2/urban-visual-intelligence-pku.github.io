@@ -3,7 +3,7 @@ title:
   en: "Power generation assessment of photovoltaic noise barriers across 52 major Chinese cities"
 short: PV noise barriers
 theme: climate
-type: paper
+type: empirical
 year: 2024
 date: 2024-02-22
 venue: Applied Energy

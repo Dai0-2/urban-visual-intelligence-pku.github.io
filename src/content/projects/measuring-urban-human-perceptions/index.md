@@ -2,7 +2,7 @@
 title:
   en: "Measuring human perceptions of a large-scale urban region using machine learning"
 theme: perception
-type: paper
+type: method
 year: 2018
 date: "2018-12"
 venue: "Landscape and Urban Planning"

@@ -2,7 +2,7 @@
 title:
   en: "Assessing the impact of greenery on urban heat using opportunistic drive-by sensing"
 theme: climate
-type: paper
+type: empirical
 year: 2025
 date: "2025-01-13"
 venue: "Environment and Planning B: Urban Analytics and City Science"

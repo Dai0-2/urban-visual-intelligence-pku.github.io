@@ -3,7 +3,7 @@ title:
   en: "OpFlow: Learning Opportunity-Conditioned Choice Potentials for Robust OD Flow Prediction"
 short: OpFlow
 theme: mobility
-type: paper
+type: model
 year: 2026
 date: 2026-07-03
 venue: arXiv

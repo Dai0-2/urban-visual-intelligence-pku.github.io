@@ -2,7 +2,7 @@
 title:
   en: "The Relationship Between Urban Perceptions and Bike-Sharing Equity in 15-Minute Metro Station Catchments: A Shenzhen Case Study"
 theme: mobility
-type: paper
+type: empirical
 year: 2025
 date: "2025-10-27"
 venue: "Buildings"

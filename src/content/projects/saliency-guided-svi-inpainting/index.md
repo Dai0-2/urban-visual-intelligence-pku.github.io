@@ -2,7 +2,7 @@
 title:
   en: "A saliency-guided street view image inpainting framework for efficient last-meters wayfinding"
 theme: geoagent
-type: paper
+type: model
 year: 2023
 date: "2023-01"
 venue: "ISPRS Journal of Photogrammetry and Remote Sensing"

@@ -2,7 +2,7 @@
 title:
   en: "Methods of Social Sensing for Urban Studies"
 theme: sensing
-type: paper
+type: review
 year: 2021
 date: "2021-09-30"
 venue: "Urban Remote Sensing"

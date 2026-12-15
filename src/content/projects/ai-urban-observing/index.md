@@ -3,7 +3,7 @@ title:
   en: "How will ai transform urban observing, sensing, imaging, and mapping?"
 short: AI urban observing
 theme: sensing
-type: paper
+type: review
 year: 2024
 date: 2024-11-28
 venue: npj Urban Sustainability

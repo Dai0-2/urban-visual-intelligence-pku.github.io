@@ -208,71 +208,122 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   const track = document.getElementById('projectList')!;
   const arrows = [...document.querySelectorAll<HTMLButtonElement>('.car-nav .arrow')];
 
-  // Columns: the track is a row of columns, each exactly as tall as the screen below the
-  // filters when the section heading sits just under the header. Cards keep their order,
-  // top to bottom then left to right; a column takes up to three, as many as fit with
-  // two-line abstracts, and its spare height then goes to the abstracts a line at a time.
+  // Columns: cards keep their order, top to bottom then left to right. Every column holds
+  // at least two cards and a third when it fits; all columns share one height, 1.5 × the
+  // screen left below the filters when the section heading sits just under the header
+  // (or more, if two cards need it). Abstracts start at three lines and the column's
+  // spare height goes to them a line at a time, until each is shown in full.
   const section = document.getElementById('publications')!;
   const head = section.querySelector<HTMLElement>('.sec-head')!;
   const stash = document.createElement('div');
   stash.hidden = true;
-  const HEADER = 61, HEAD_GAP = 30, BOTTOM_GAP = 32, MIN_COL = 460, PER_COL = 3, MIN_LINES = 2;
+  const HEADER = 61, HEAD_GAP = 30, BOTTOM_GAP = 32, MIN_SCREEN = 460, COL_SCALE = 1.5;
+  const MIN_CARDS = 2, MAX_CARDS = 3, MIN_LINES = 3;
+
+  // Cut an abstract to `lines` lines so "…" and the details link follow the last word
+  // directly. Binary search on the text length; a Latin word is never split.
+  // fullLines[id] is how many lines the whole abstract takes, link included.
+  const cutCache = new Map<string, number>();
+  const fullLines = new Map<string, number>();
+  function clamp(box: HTMLElement, lines: number) {
+    const id = box.closest('article')!.id;
+    const span = box.querySelector<HTMLElement>('.sum-text')!;
+    const full = (span.dataset.full ??= span.textContent ?? '');
+    const lineH = parseFloat(getComputedStyle(box).lineHeight);
+    box.style.maxHeight = `${lines * lineH}px`;
+    const fits = () => box.scrollHeight <= lines * lineH + 1;
+    const set = (n: number) => {
+      span.textContent = n >= full.length ? full : `${full.slice(0, n).trimEnd()}…`;
+      box.classList.toggle('cut', n < full.length);
+    };
+    const key = `${id}@${box.clientWidth}@${lines}`;
+    let n = cutCache.get(key);
+    if (n === undefined) {
+      set(full.length);
+      if (!fullLines.has(id)) fullLines.set(id, Math.round(box.scrollHeight / lineH));
+      if (fits()) n = full.length;
+      else {
+        let lo = 0, hi = full.length - 1;
+        while (lo < hi) {
+          const mid = Math.ceil((lo + hi) / 2);
+          set(mid);
+          if (fits()) lo = mid;
+          else hi = mid - 1;
+        }
+        // Inside a Latin word: back up to the space before it.
+        const midWord = /[A-Za-z0-9]/.test(full[lo - 1] ?? '') && /[A-Za-z0-9]/.test(full[lo] ?? '');
+        const space = full.lastIndexOf(' ', lo);
+        n = midWord && space > lo - 20 ? space : lo;
+      }
+      cutCache.set(key, n);
+    }
+    set(n);
+  }
 
   function layout() {
     const above = track.getBoundingClientRect().top - head.getBoundingClientRect().top;
-    const colH = Math.max(MIN_COL, Math.floor(window.innerHeight - HEADER - HEAD_GAP - above - BOTTOM_GAP));
-    track.style.setProperty('--col-h', `${colH}px`);
-    track.style.setProperty('--fig-max', `${Math.round(colH * 0.45)}px`);
+    const screenH = Math.max(MIN_SCREEN, Math.floor(window.innerHeight - HEADER - HEAD_GAP - above - BOTTOM_GAP));
+    track.style.setProperty('--fig-max', `${Math.round(screenH * 0.45)}px`);
     const gap = parseFloat(getComputedStyle(track).columnGap) || 16;
 
     const shown = rows.filter((r) => !r.hidden);
     const measure = document.createElement('div');
-    measure.className = 'col measure';
+    measure.className = 'col';
     measure.append(...shown);
     track.replaceChildren(measure, stash);
     stash.append(...rows.filter((r) => r.hidden));
-
-    // Writes and reads in separate passes so the browser lays out only a few times.
     const boxes = shown.map((r) => r.querySelector<HTMLElement>('.sum-box')!);
-    boxes.forEach((b) => (b.style.height = 'auto'));
-    const lineH = boxes.length ? parseFloat(getComputedStyle(boxes[0]).lineHeight) : 21;
-    const total = boxes.map((b) => Math.max(1, Math.round(b.getBoundingClientRect().height / lineH)));
-    const lines = total.map((n) => Math.min(n, MIN_LINES));
-    boxes.forEach((b, i) => (b.style.height = `${lines[i] * lineH}px`));
+    boxes.forEach((b) => clamp(b, MIN_LINES));
     const heights = shown.map((r) => r.getBoundingClientRect().height);
+    const lineH = boxes.length ? parseFloat(getComputedStyle(boxes[0]).lineHeight) : 21;
+    const total = shown.map((r) => Math.max(MIN_LINES, fullLines.get(r.id) ?? MIN_LINES));
 
-    const cols: number[][] = [];
-    let used = 0;
-    shown.forEach((_, i) => {
-      const col = cols[cols.length - 1];
-      if (col && col.length < PER_COL && used + gap + heights[i] <= colH) {
-        col.push(i);
-        used += gap + heights[i];
-      } else {
-        cols.push([i]);
-        used = heights[i];
-      }
-    });
+    // Pack: the first MIN_CARDS always go in; the next only if it fits the column height.
+    // Two tall cards can make every column taller than the target; then pack again at that
+    // height, so the other columns use the extra room for a third card.
+    const sum = (col: number[]) => col.reduce((h, i) => h + heights[i], 0) + gap * (col.length - 1);
+    const pack = (limit: number) => {
+      const cols: number[][] = [];
+      let used = 0;
+      shown.forEach((_, i) => {
+        const col = cols[cols.length - 1];
+        if (col && (col.length < MIN_CARDS || (col.length < MAX_CARDS && used + gap + heights[i] <= limit))) {
+          col.push(i);
+          used += gap + heights[i];
+        } else {
+          cols.push([i]);
+          used = heights[i];
+        }
+      });
+      return cols;
+    };
+    let colH = Math.round(screenH * COL_SCALE);
+    let cols = pack(colH);
+    for (let round = 0; round < 3; round++) {
+      const need = Math.max(colH, ...cols.map(sum));
+      if (need === colH) break;
+      colH = need;
+      cols = pack(colH);
+    }
+    track.style.setProperty('--col-h', `${colH}px`);
 
     const els = cols.map((col) => {
-      let spare = colH - col.reduce((h, i) => h + heights[i], 0) - gap * (col.length - 1);
+      const lines = col.map(() => MIN_LINES);
+      let spare = colH - sum(col);
       let grew = true;
       while (grew && spare >= lineH) {
         grew = false;
-        for (const i of col) {
-          if (spare < lineH) break;
-          if (lines[i] < total[i]) {
-            lines[i]++;
+        col.forEach((i, k) => {
+          if (spare >= lineH && lines[k] < total[i]) {
+            lines[k]++;
             spare -= lineH;
             grew = true;
           }
-        }
+        });
       }
-      col.forEach((i) => (boxes[i].style.height = `${lines[i] * lineH}px`));
+      col.forEach((i, k) => lines[k] > MIN_LINES && clamp(boxes[i], lines[k]));
       const el = document.createElement('div');
       el.className = 'col';
-      // A card taller than the screen at its shortest gets a column of its own height.
-      if (heights[col[0]] > colH) el.style.height = 'auto';
       el.append(...col.map((i) => shown[i]));
       return el;
     });
@@ -343,6 +394,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   // Web-font subsets keep arriving as glyphs are needed, and each one changes line breaks.
   let fontTimer = 0;
   document.fonts.addEventListener('loadingdone', () => {
+    cutCache.clear();
+    fullLines.clear();
     clearTimeout(fontTimer);
     fontTimer = window.setTimeout(layout, 50);
   });
@@ -468,9 +521,9 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   }
   .chip[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   /*
-   * Publications fill one screen. Clicking the nav link puts the section heading 30px
-   * below the 61px sticky header (64px section padding, so 27px scroll margin); the
-   * script makes every column exactly as tall as what is left of the viewport below.
+   * Clicking the nav link puts the section heading 30px below the 61px sticky header
+   * (64px section padding, so 27px scroll margin). The script packs the cards into
+   * equal-height columns of two or three, about 1.5 × the screen left below the filters.
    */
   #publications { scroll-margin-top: 27px; }
   .carousel { margin-top: 16px; }
@@ -487,8 +540,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   }
   .track > :global(article) { flex: none; width: 360px; scroll-snap-align: start; }
   /* Columns are made by the script, so they carry no Astro scope attribute: hence :global. */
-  .track > :global(.col) { flex: none; width: 360px; height: var(--col-h); display: flex; flex-direction: column; gap: 16px; scroll-snap-align: start; }
-  .track > :global(.col.measure) { height: auto; }
+  .track > :global(.col) { flex: none; width: 360px; min-height: var(--col-h); display: flex; flex-direction: column; gap: 16px; scroll-snap-align: start; }
   .track.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
   .track.dragging :global(a) { pointer-events: none; }
   .car-nav { display: flex; gap: 8px; margin-left: auto; }

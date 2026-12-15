@@ -306,20 +306,29 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
 </script>
 
 <style>
-  .hero { padding-block: 28px 0; }
-  .hero + .section { padding-top: 40px; }
-  /* Hero and research themes fill the first screen; the next section starts below the fold. */
-  .first { min-height: calc(100svh - 61px); }
-  .hero h1 { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.08; margin-top: 8px; }
-  .lede { font-size: 17px; color: var(--muted); margin: 12px 0 0; }
+  /*
+   * First screen = hero + research themes, nothing else.
+   * .first is at least one viewport tall (minus the 61px sticky header), so the
+   * Publications section always starts below the fold. Any spare height goes to
+   * the hero (flex: 1, content centred) instead of to a gap above Publications,
+   * and the hero's inner spacing grows with viewport height (vh clamps).
+   */
+  .first { min-height: calc(100svh - 61px); display: flex; flex-direction: column; }
+  .first > .hero { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+  .first > .hero > .wrap { width: 100%; }
+  .first > .section { padding-bottom: clamp(24px, 5vh, 56px); }
+  .hero { padding-block: clamp(28px, 5vh, 64px) clamp(4px, 2vh, 24px); }
+  .hero + .section { padding-top: clamp(28px, 4vh, 48px); }
+  .hero h1 { font-size: clamp(32px, min(4.2vw, 6.5vh), 56px); line-height: 1.1; margin-top: clamp(8px, 1.6vh, 16px); }
+  .lede { font-size: 17px; line-height: 1.7; color: var(--muted); margin: clamp(12px, 2.4vh, 24px) 0 0; }
   .stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: 560px;
-    margin: 22px 0 0;
+    margin: clamp(22px, 4.5vh, 44px) 0 0;
     border-top: 1px solid var(--line);
   }
-  .stats div { padding-top: 8px; display: flex; flex-direction: column-reverse; }
+  .stats div { padding-top: clamp(8px, 1.4vh, 14px); display: flex; flex-direction: column-reverse; gap: 4px; }
   .stats dt { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
   .stats dd { margin: 0; font-family: var(--font-display); font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
 

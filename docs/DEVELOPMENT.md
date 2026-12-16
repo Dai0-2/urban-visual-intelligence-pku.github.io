@@ -1,6 +1,6 @@
 # Development
 
-The lab website is an [Astro](https://astro.build/) static site. It is bilingual, with Chinese at `/` and English at `/en/`, and is deployed to GitHub Pages by GitHub Actions on every push to `main`.
+The lab website is an [Astro](https://astro.build/) static site. It is bilingual, with Chinese at `/` and English at `/en/`, and is deployed to GitHub Pages at https://urbanvis.org/ by GitHub Actions on every push to `main`.
 
 This page is for people changing the site itself: layout, components, styles, schema. To add content (people, papers, news), see [TUTORIAL.md](TUTORIAL.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -53,3 +53,5 @@ scripts/                extra content checks run by npm run check
 ## Deployment
 
 `deploy.yml` builds and publishes to GitHub Pages on every push to `main`; the site updates a few minutes after a merge. Work on a branch and open a pull request; `check.yml` runs `npm run check` and `npm run build` on it.
+
+The site is served at **https://urbanvis.org/** (custom domain since December 2026). The domain is set in the repository's Settings → Pages (custom domain `urbanvis.org`, HTTPS enforced); because Pages builds from the workflow, no `CNAME` file is needed in `public/`. The old address https://urban-visual-intelligence-pku.github.io/ redirects to it with a 301. `site` in `astro.config.mjs` is `https://urbanvis.org`, so the sitemap and absolute URLs use the new domain; change it together with the Pages setting if the domain ever moves.

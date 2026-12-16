@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://urban-visual-intelligence-pku.github.io',
+  site: 'https://urbanvis.org',
   integrations: [
     sitemap({
       // Old /people/ and /projects/ URLs are only redirects to /team/ and /publications/.

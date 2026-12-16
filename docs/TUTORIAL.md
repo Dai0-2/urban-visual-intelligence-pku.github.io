@@ -2,7 +2,7 @@
 
 这份教程一步步演示怎么把自己和自己的成果加到实验室主页。字段的完整说明和规则见 [CONTRIBUTING.md](../CONTRIBUTING.md)，本教程只讲操作流程。
 
-改完提交一个 Pull Request（PR）。PR 通过自动检查、管理员合并后，几分钟内 [网站](https://urban-visual-intelligence-pku.github.io/) 自动更新。
+改完提交一个 Pull Request（PR）。PR 通过自动检查、管理员合并后，几分钟内 [网站](https://urbanvis.org/) 自动更新。
 
 有三种做法，任选一种：
 

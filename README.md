@@ -1,6 +1,6 @@
 # 北京大学城市视觉智能实验室 · Urban Visual Intelligence Lab, PKU
 
-**网站 / Website: https://urban-visual-intelligence-pku.github.io/**
+**网站 / Website: https://urbanvis.org/**
 
 [中文](#中文) · [English](#english)
 
@@ -17,7 +17,7 @@
 - 智能体与智能体强化学习
 - 城市流动与时空预测
 
-论文、数据集、代码以及团队成员都列在[实验室网站](https://urban-visual-intelligence-pku.github.io/)上。
+论文、数据集、代码以及团队成员都列在[实验室网站](https://urbanvis.org/)上。
 
 **加入我们**：课题组招收博士后（科研项目博士后或博雅博士后），也欢迎对地理人工智能和城市大数据感兴趣的本科生、硕士生和博士生，请发邮件至 fanzhanggis(at)pku.edu.cn。
 

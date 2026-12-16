@@ -2,7 +2,7 @@
 
 这份教程一步步演示怎么把自己和自己的成果加到实验室主页。字段的完整说明和规则见 [CONTRIBUTING.md](../CONTRIBUTING.md)，本教程只讲操作流程。
 
-改完提交一个 Pull Request（PR）。PR 通过自动检查、管理员合并后，几分钟内 [网站](https://urbanvis.org/) 自动更新。
+改完提交一个 Pull Request（PR）。PR 通过自动检查、管理员合并后，在下一次发布时更新到 [网站](https://urbanvis.org/)。
 
 有三种做法，任选一种：
 
@@ -133,7 +133,7 @@ git push -u origin add/ruizhe-ou-geopix
 ## 提交之后
 
 - PR 页面会自动运行检查（Checks）。显示红叉时点 **Details** 看原因，按提示修改后再提交到同一个分支即可，不用新开 PR。
-- 管理员审核合并后，网站几分钟内更新。
+- 管理员审核合并后，在下一次发布（打 tag）时上线。
 
 ## 常见报错
 

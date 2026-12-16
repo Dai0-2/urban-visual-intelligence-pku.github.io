@@ -106,7 +106,7 @@ Only after the user confirms the content:
 3. Commit with a message such as `Add project: GeoPix` or `Add member: Ruizhe Ou`.
 4. Push and open a PR with `gh pr create`. In the description list what was added and the pages to look at. Do not merge it yourself.
 
-Tell the user the PR link and that the site updates automatically a few minutes after an admin merges it.
+Tell the user the PR link and that, once an admin merges it, the change goes live with the next release (an admin pushes a `v*` tag).
 
 
 ## Basic member roster and entry year

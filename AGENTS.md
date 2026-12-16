@@ -1,6 +1,6 @@
 # Working in this repository
 
-This is the website of the Urban Visual Intelligence Lab at Peking University: an Astro static site, bilingual (Chinese at `/`, English at `/en/`), deployed to GitHub Pages at https://urbanvis.org/ by `.github/workflows/deploy.yml` on every push to `main`. `README.md` faces the public; development notes are in `docs/DEVELOPMENT.md`, contributor rules in `CONTRIBUTING.md` and the member tutorial in `docs/TUTORIAL.md`.
+This is the website of the Urban Visual Intelligence Lab at Peking University: an Astro static site, bilingual (Chinese at `/`, English at `/en/`), deployed to GitHub Pages at https://urbanvis.org/ by `.github/workflows/deploy.yml` when a `v*` release tag is pushed (merging to `main` does not deploy; see Deployment in `docs/DEVELOPMENT.md`). `README.md` faces the public; development notes are in `docs/DEVELOPMENT.md`, contributor rules in `CONTRIBUTING.md` and the member tutorial in `docs/TUTORIAL.md`.
 
 Talk to lab members in the language they use, usually Chinese.
 

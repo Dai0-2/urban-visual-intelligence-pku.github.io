@@ -1,6 +1,6 @@
 # Development
 
-The lab website is an [Astro](https://astro.build/) static site. It is bilingual, with Chinese at `/` and English at `/en/`, and is deployed to GitHub Pages at https://urbanvis.org/ by GitHub Actions on every push to `main`.
+The lab website is an [Astro](https://astro.build/) static site. It is bilingual, with Chinese at `/` and English at `/en/`, and is deployed to GitHub Pages at https://urbanvis.org/ by GitHub Actions when a release tag is pushed.
 
 This page is for people changing the site itself: layout, components, styles, schema. To add content (people, papers, news), see [TUTORIAL.md](TUTORIAL.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -52,6 +52,16 @@ scripts/                extra content checks run by npm run check
 
 ## Deployment
 
-`deploy.yml` builds and publishes to GitHub Pages on every push to `main`; the site updates a few minutes after a merge. Work on a branch and open a pull request; `check.yml` runs `npm run check` and `npm run build` on it.
+Work on a branch and open a pull request; `check.yml` runs `npm run check` and `npm run build` on it. Merging to `main` does **not** publish anything: `main` collects merged changes until the next release.
+
+To release, tag the commit on `main` with `v` + the date and push the tag; `deploy.yml` runs on any `v*` tag, builds that commit and publishes it a few minutes later:
+
+```bash
+git switch main && git pull
+git tag v2026.12.16            # same day again: v2026.12.16.1
+git push origin v2026.12.16
+```
+
+`gh release create v2026.12.16 --target main --generate-notes` does the same and also writes a GitHub Release listing the merged PRs. To roll back, re-run the workflow for an older tag (Actions → Deploy site → Run workflow, pick the tag). The `github-pages` environment only accepts deployments from `main` and from `v*` tags (Settings → Environments → github-pages).
 
 The site is served at **https://urbanvis.org/** (custom domain since December 2026). The domain is set in the repository's Settings → Pages (custom domain `urbanvis.org`, HTTPS enforced); because Pages builds from the workflow, no `CNAME` file is needed in `public/`. The old address https://urban-visual-intelligence-pku.github.io/ redirects to it with a 301. `site` in `astro.config.mjs` is `https://urbanvis.org`, so the sitemap and absolute URLs use the new domain; change it together with the Pages setting if the domain ever moves.

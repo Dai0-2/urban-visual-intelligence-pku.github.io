@@ -44,7 +44,7 @@ since: 2024             # 入学或入组年份，选填
 interests:               # 显示在成员卡片上，长度要求见下方「成员卡片规范」
   en: Multimodal LLMs for remote sensing
   zh: 面向遥感的多模态大模型
-# bio:                  # 一两句个人介绍，选填，同样是 en/zh
+# bio:                  # 个人简介，选填，同样是 en/zh；支持 Markdown（见下方「个人简介」）
 # now:                  # 已毕业成员的去向，选填，同样是 en/zh
 avatar: ./avatars/ruizhe-ou.jpg   # 选填；不填会显示姓名首字母
 # email: name@pku.edu.cn         # 选填，正常写 @
@@ -55,6 +55,28 @@ links:                  # 都是选填
   # scholar: https://scholar.google.com/citations?user=...
   # orcid: https://orcid.org/...
 ```
+
+### 个人简介（bio）
+
+`bio` 显示在个人页上研究领域的下面（课题组负责人的简介也显示在主页上）。它按 **Markdown** 显示，可以写段落、**加粗**、链接、无序列表（`-`）和有序列表（`1.`）。多行内容在 `en:` / `zh:` 后面写 `|`，下面的行统一缩进；列表前后各空一行。不支持 HTML 标签。
+
+```yaml
+bio:
+  en: |
+    PhD student working on **remote sensing multimodal LLMs**. Current focus:
+
+    1. Unified generative learning for perception
+    2. UAV video understanding
+
+    - Homepage: [example.com](https://example.com)
+  zh: |
+    博士生，研究**遥感多模态大模型**。目前关注：
+
+    1. 统一生成式感知学习
+    2. 无人机视频理解
+```
+
+只有一段话时也可以直接写在一行里：`en: I study urban visual representation.`
 
 头像要求：正方形或接近正方形，至少 400×400 像素，小于 2 MB，放在 `src/content/people/avatars/`。
 

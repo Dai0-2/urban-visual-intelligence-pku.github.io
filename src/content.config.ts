@@ -31,6 +31,8 @@ const people = defineCollection({
       title: localized.optional(),
       enrollmentYear: z.number().int().min(2000).max(2100).optional(),
       interests: localized.optional(),
+      // Short introduction, written in Markdown (paragraphs, **bold**, links, - / 1. lists). Shown under the
+      // interests on the person page, and on the home page for the PI. Raw HTML is shown as text.
       bio: localized.optional(),
       // For alumni: where they are now.
       now: localized.optional(),

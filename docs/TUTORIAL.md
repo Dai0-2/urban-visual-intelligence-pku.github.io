@@ -47,6 +47,17 @@ claude   # 或 codex
     interests:
       en: Multimodal LLMs for remote sensing
       zh: 面向遥感的多模态大模型
+    # bio:                  # 选填，个人简介，显示在个人页；支持 Markdown 列表，写法见 CONTRIBUTING.md「个人简介」
+    #   en: |
+    #     PhD student working on remote sensing multimodal LLMs. Current focus:
+    #
+    #     1. Unified generative learning for perception
+    #     2. UAV video understanding
+    #   zh: |
+    #     博士生，研究遥感多模态大模型。目前关注：
+    #
+    #     1. 统一生成式感知学习
+    #     2. 无人机视频理解
     avatar: ./avatars/ruizhe-ou.jpg   # 没有头像就删掉这一行
     links:
       github: https://github.com/Norman-Ou

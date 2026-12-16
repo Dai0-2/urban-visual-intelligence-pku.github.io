@@ -2,5 +2,11 @@ name:
   en: Hanyu Yin
   zh: 尹瀚玙
 role: phd
-enrollmentYear: 2022
+enrollmentYear: 2024
+interests:
+  en: Built environment, urban sustainability, public health
+  zh: 建成环境；城市可持续；公共卫生
 avatar: ./avatars/hanyu-yin.jpg
+email: hanyu_yin@stu.pku.edu.cn
+links:
+  homepage: https://yin-hanyu.github.io/

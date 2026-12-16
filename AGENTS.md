@@ -23,6 +23,8 @@ Talk to lab members in the language they use, usually Chinese.
 
 Run `npm run check && npm run build`; both must pass. Work on a branch and open a pull request against `main`; do not push to `main` directly and do not merge a pull request unless asked to.
 
+**Pushing a tag publishes; merging a pull request does not.** Merged changes wait on `main` until a release tag `vMAJOR.MINOR.PATCH` (semver, e.g. `v1.0.1`) is pushed. Never push a tag without the site admin's go-ahead. Version rules and commands are under Deployment in `docs/DEVELOPMENT.md`.
+
 ## Agent setup
 
 This file is the single source of instructions for every coding agent. `CLAUDE.md` only points here. Skills live once in `.agents/skills/`, which Codex reads; `.claude/skills` is a symlink to it for Claude Code. Edit skills under `.agents/skills/`.

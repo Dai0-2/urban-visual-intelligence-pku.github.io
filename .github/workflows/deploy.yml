@@ -1,6 +1,6 @@
 name: Deploy site
 
-# Releases only: pushing a v* tag (e.g. v2026.12.16) publishes that commit.
+# Releases only: pushing a v* tag (semver, e.g. v1.0.0) publishes that commit.
 # Merging to main no longer deploys. workflow_dispatch redeploys a chosen ref by hand.
 on:
   push:

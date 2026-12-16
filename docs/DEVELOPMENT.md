@@ -54,14 +54,22 @@ scripts/                extra content checks run by npm run check
 
 Work on a branch and open a pull request; `check.yml` runs `npm run check` and `npm run build` on it. Merging to `main` does **not** publish anything: `main` collects merged changes until the next release.
 
-To release, tag the commit on `main` with `v` + the date and push the tag; `deploy.yml` runs on any `v*` tag, builds that commit and publishes it a few minutes later:
+To release, tag the commit on `main` and push the tag; `deploy.yml` runs on any `v*` tag, builds that commit and publishes it a few minutes later. A release happens only when the site admin asks for it.
+
+Tags are semantic versions `vMAJOR.MINOR.PATCH`, counting up from the last tag (`git tag --sort=-v:refname | head -1`); `v1.0.0` (December 2026) is the first:
+
+| Bump | When | Example |
+| --- | --- | --- |
+| PATCH | content only (members, projects, news) and small fixes | `v1.0.0` → `v1.0.1` |
+| MINOR | new features or visible layout/style changes | `v1.0.1` → `v1.1.0` |
+| MAJOR | redesign, or URL / content-schema changes that break old links or files | `v1.4.2` → `v2.0.0` |
 
 ```bash
 git switch main && git pull
-git tag v2026.12.16            # same day again: v2026.12.16.1
-git push origin v2026.12.16
+git tag v1.0.1
+git push origin v1.0.1
 ```
 
-`gh release create v2026.12.16 --target main --generate-notes` does the same and also writes a GitHub Release listing the merged PRs. To roll back, re-run the workflow for an older tag (Actions → Deploy site → Run workflow, pick the tag). The `github-pages` environment only accepts deployments from `main` and from `v*` tags (Settings → Environments → github-pages).
+`gh release create v1.0.1 --target main --generate-notes` does the same and also writes a GitHub Release listing the merged PRs. To roll back, re-run the workflow for an older tag (Actions → Deploy site → Run workflow, pick the tag). The `github-pages` environment only accepts deployments from `main` and from `v*` tags (Settings → Environments → github-pages).
 
 The site is served at **https://urbanvis.org/** (custom domain since December 2026). The domain is set in the repository's Settings → Pages (custom domain `urbanvis.org`, HTTPS enforced); because Pages builds from the workflow, no `CNAME` file is needed in `public/`. The old address https://urban-visual-intelligence-pku.github.io/ redirects to it with a 301. `site` in `astro.config.mjs` is `https://urbanvis.org`, so the sitemap and absolute URLs use the new domain; change it together with the Pages setting if the domain ever moves.

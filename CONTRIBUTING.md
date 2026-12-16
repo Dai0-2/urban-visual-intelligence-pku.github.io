@@ -67,29 +67,27 @@ links:                  # 都是选填
 │ ┌──────┐                                 │
 │ │ 头像 │  区睿哲  Ruizhe Ou               │  ← avatar；name，后面是 nickname（中文页没填时为英文名）
 │ └──────┘  2024–                          │  ← since / until（没填就不显示）
-│ 面向遥感的多模态大模型；文生图与视频生成 · │  ← interests，后面接 links
-│ GitHub ↗                                 │     两者合起来最多 2 行
-│ [SkyVLaM] [GeoPix] [DisasterDiffusion]   │  ← 你参与的项目，显示项目的 short
-└──────────────────────────────────────────┘     最多 2 行
+│ 面向遥感的多模态大模型；文生图与视频生成   │  ← 第 1 行：interests
+│ GitHub ↗                                 │  ← 第 2 行：links
+└──────────────────────────────────────────┘
 ```
+
+interests 一行放得下时，links 单独放在第 2 行；interests 太长会接着占用第 2 行，links 跟在后面，超出的部分被截掉（links 先被截掉）。整张卡片点击后进入个人页，个人页列出你参与的全部成果。
 
 | 部分 | 来自 | 规则 |
 | --- | --- | --- |
 | 头像 | 成员文件的 `avatar` | 显示为圆角方形，裁成正方形，人脸放在画面中上部 |
 | 姓名 | `name.en` / `name.zh` / `nickname` | 中文页：`name.zh` 后面跟 `nickname`（没填就跟 `name.en`）；英文页：`name.en` 后面跟 `nickname`（没填就只显示 `name.en`）；只有一行 |
 | 年份 | `since` / `until` | 显示为 `2024–` 或 `2020–2024`；已毕业成员还会显示 `now` |
-| 研究领域 + 外链 | `interests` + `links` | **合起来最多 2 行**，超出部分被截掉，排在最后的外链最先被挤掉 |
-| 成果标签 | 项目文件的 `members` 里有你，标签文字是项目的 `short` | **最多 2 行**，按发表时间从新到旧，多出的只在个人页显示 |
+| 研究领域 + 外链 | `interests` + `links` | 第 1 行研究领域，第 2 行外链；研究领域太长会占用第 2 行，排在最后的外链最先被挤掉 |
 
-**研究领域和外链合起来最多 2 行，成果标签最多 2 行**，超出的部分会被截掉。研究领域写关键词即可，完整介绍写在 `bio` 里（显示在个人页）。
+**研究领域和外链合起来最多 2 行**，超出的部分会被截掉。研究领域写关键词即可，完整介绍写在 `bio` 里（显示在个人页）。
 
 | | 例子 | 结果 |
 | --- | --- | --- |
-| ✅ | `zh: 面向遥感的多模态大模型；文生图与视频生成` | 加上「GitHub ↗」正好两行 |
-| ✅ | `en: MLLM RS, t2i and t2v generation` | 一行放下，外链完整显示 |
+| ✅ | `zh: 面向遥感的多模态大模型；文生图与视频生成` | 研究领域一行，「GitHub ↗」在第二行 |
+| ✅ | `en: MLLM RS, t2i and t2v generation` | 一行放下，外链在第二行完整显示 |
 | ❌ | `en: Multimodal large language models for remote sensing; text-to-image and video generation` | 独占两行，GitHub 链接被截掉 |
-
-**成果标签用项目的 `short`。**每个项目都应该填 `short`，一般用方法名或数据集名，例如 `GeoPix`、`SkyVLaM`、`DisasterDiffusion`。不填的话标签会显示被截断的完整标题，比如「A Method of Efficient Synth…」，很难认出是哪篇。
 
 写完后用 `npm run dev` 打开首页看一下自己的卡片，确认外链没有被截掉。
 
@@ -104,7 +102,7 @@ title:
   en: "GeoPix: A Multimodal Large Language Model for Pixel-level Image Understanding in Remote Sensing"
   # 标题按论文原样，不要加 "[NeurIPS 2026]" 这类发表处前缀，发表处写在 venue
   # zh: 中文标题，选填。论文一般只写英文标题
-short: GeoPix            # 简称，显示在成员卡片的成果标签上；选填，最多 24 个字符，不填则显示截断的标题
+short: GeoPix            # 简称（方法名或数据集名）；选填，最多 24 个字符
 theme: foundation        # 必须是 themes.yaml 里的某个 id：foundation | geoagent | sensing | perception | mobility | climate
 type: model              # model | method | empirical | dataset | review：按主要贡献选，见下方「成果类型」
 year: 2025

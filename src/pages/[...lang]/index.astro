@@ -6,7 +6,7 @@ import ProjectRow from '../../components/ProjectRow.astro';
 import PersonCard from '../../components/PersonCard.astro';
 import HeroSkyline from '../../components/HeroSkyline.astro';
 import { getLang, href, langParams, pick, useT } from '../../i18n';
-import { altName, getPeople, getProjects, getThemes, projectsOf, roleOrder } from '../../lib/data';
+import { altName, getPeople, getProjects, getThemes, roleOrder } from '../../lib/data';
 
 export function getStaticPaths() {
   return langParams;
@@ -156,7 +156,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
             <h4>{t(`role.${g.role}`)}</h4>
             <div class="people">
               {g.members.map((m) => (
-                <PersonCard person={m} projects={projectsOf(m.id, projects)} lang={lang} />
+                <PersonCard person={m} lang={lang} />
               ))}
             </div>
           </div>

@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Avatar from '../../../components/Avatar.astro';
 import ProjectRow from '../../../components/ProjectRow.astro';
 import { getLang, href, pick, useT, type UIKey } from '../../../i18n';
+import { markdown } from '../../../lib/markdown';
 import { altName as getAltName, getPeople, getAllProjects, getThemes, projectsOf, years } from '../../../lib/data';
 
 export async function getStaticPaths() {
@@ -31,7 +32,7 @@ const altName = getAltName(person, lang);
         {d.title && <p class="title">{pick(d.title, lang)}</p>}
         <p class="int">{pick(d.interests, lang)}</p>
         {d.role === 'alumni' && d.now && <p class="int">{t('people.now')}: {pick(d.now, lang)}</p>}
-        {d.bio && <p class="bio">{pick(d.bio, lang)}</p>}
+        {d.bio && <div class="bio prose" set:html={markdown(pick(d.bio, lang))} />}
         <div class="link-row">
           {d.email && <span class="mail">{d.email}</span>}
           {links.map(([k, url]) => (

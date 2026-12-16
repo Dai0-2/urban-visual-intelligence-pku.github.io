@@ -136,3 +136,14 @@ h1, h2, h3 {
   background: var(--surface);
 }
 .link-row a:hover { border-color: var(--accent); }
+
+/* Rendered Markdown from content fields (e.g. a person's bio): paragraphs, lists, links. */
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose p { margin: 0 0 0.6em; }
+.prose ul,
+.prose ol { margin: 0 0 0.6em; padding-left: 1.4em; }
+.prose li { margin: 0.15em 0; }
+.prose li > ul,
+.prose li > ol { margin: 0.15em 0 0; }
+.prose li::marker { color: var(--muted); }

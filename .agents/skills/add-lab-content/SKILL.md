@@ -31,7 +31,9 @@ Check whether the user already has a person file: `ls src/content/people/`. Ever
 
 ### Person
 
-Ask for: English name (`name.en` is always pinyin, given name first, e.g. `Ruiqi Wang`; never an English name), Chinese name (optional), an English name they go by (optional `nickname`, e.g. `Riki Wang`; shown after the name on both language pages; English pages show no second name without it), role (`pi | postdoc | phd | master | undergrad | alumni`), start year, research interests in English and Chinese, avatar image path, and optional links (GitHub, homepage, Hugging Face, Google Scholar, ORCID) and email.
+Ask for: English name (`name.en` is always pinyin, given name first, e.g. `Ruiqi Wang`; never an English name), Chinese name (optional), an English name they go by (optional `nickname`, e.g. `Riki Wang`; shown after the name on both language pages; English pages show no second name without it), role (`pi | postdoc | phd | master | undergrad | alumni`), start year, research interests in English and Chinese, avatar image path, optional `bio` in English and Chinese, and optional links (GitHub, homepage, Hugging Face, Google Scholar, ORCID) and email.
+
+`bio` is a short introduction in Markdown (paragraphs, bold, links, `-` and `1.` lists; raw HTML is shown as text), shown under the interests on the person page and, for the PI, on the home page. Write multi-line bios as YAML block scalars (`en: |`) with a blank line before and after each list. Use only what the person wrote; do not compose a bio for them.
 
 On the fixed-size member card, research interests take line 1 and links line 2; interests that run long spill onto line 2 and push the links out (links are cut first). The card shows no project chips; projects are listed on the person page. Keep interests to keywords; if the user gives a long sentence, propose a keyword version and put the full sentence in `bio`. See "成员卡片规范" in CONTRIBUTING.md.
 

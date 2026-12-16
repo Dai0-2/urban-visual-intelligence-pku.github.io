@@ -8,9 +8,11 @@ interface Props {
   lang: Lang;
   title?: string;
   description?: string;
+  /** Send visitors to their browser's language on arrival; off for the 404 page. */
+  autoLang?: boolean;
 }
 
-const { lang, title, description } = Astro.props;
+const { lang, title, description, autoLang = true } = Astro.props;
 const t = useT(lang);
 const pageTitle = title ? `${title} · ${t('site.name')}` : `${t('site.name')} · PKU`;
 const desc = description ?? t('site.description');
@@ -43,6 +45,27 @@ const nav = [
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
+    {
+      // Follow the browser language: zh* gets Chinese, everything else English. A choice made
+      // with the language switch (stored in localStorage) wins. Crawlers are left alone so both
+      // languages stay indexed. Runs before first paint, so there is no flash of the wrong page.
+      autoLang && (
+        <script is:inline define:vars={{ lang }}>
+          try {
+            var want = localStorage.getItem('lang');
+            if (want !== 'zh' && want !== 'en') {
+              var nav = navigator.languages && navigator.languages[0] || navigator.language || '';
+              want = /^zh\b/i.test(nav) ? 'zh' : 'en';
+              if (/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent)) want = lang;
+            }
+            if (want !== lang) {
+              var bare = location.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+              location.replace((want === 'en' ? '/en' + bare : bare) + location.search + location.hash);
+            }
+          } catch (e) {}
+        </script>
+      )
+    }
   </head>
   <body>
     <header class="site-head">
@@ -67,7 +90,7 @@ const nav = [
               nav.map(([id, label]) => <li><a href={`${home}#${id}`}>{label}</a></li>)
             }
           </ul>
-          <a class="lang" href={switchHref(path, other)} hreflang={other} lang={other === 'zh' ? 'zh-CN' : 'en'}>
+          <a class="lang" href={switchHref(path, other)} hreflang={other} data-lang={other} lang={other === 'zh' ? 'zh-CN' : 'en'}>
             {other === 'zh' ? '中文' : 'EN'}
           </a>
         </nav>
@@ -88,6 +111,14 @@ const nav = [
         </span>
       </div>
     </footer>
+    <script>
+      // Remember an explicit language choice so the browser-language redirect stops overriding it.
+      document.querySelector<HTMLAnchorElement>('.lang[data-lang]')?.addEventListener('click', (e) => {
+        try {
+          localStorage.setItem('lang', (e.currentTarget as HTMLElement).dataset.lang!);
+        } catch {}
+      });
+    </script>
   </body>
 </html>
 

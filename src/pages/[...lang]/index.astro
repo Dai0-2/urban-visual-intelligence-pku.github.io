@@ -124,11 +124,12 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       {
         pi && (
           <article class="pi">
+            <span class="go" aria-hidden="true">↗</span>
             {pi.data.avatar && <Image src={pi.data.avatar} alt={pick(pi.data.name, lang)} width={400} />}
             <div class="pi-body">
               <p class="eyebrow">{t('role.pi')}</p>
               <h3>
-                <a href={href(lang, `/team/${pi.id}/`)}>{pick(pi.data.name, lang)}</a>
+                <a class="nm" href={href(lang, `/team/${pi.id}/`)}>{pick(pi.data.name, lang)}</a>
                 {altName(pi, lang) && <small>{altName(pi, lang)}</small>}
               </h3>
               {pi.data.title && <p class="role">{pick(pi.data.title, lang)}</p>}
@@ -626,7 +627,27 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     border: 1px solid var(--line);
     border-radius: var(--radius);
     margin-bottom: 36px;
+    /* The whole card links to the PI's page, like the member cards: the name link is
+       stretched over it; the email and external links sit above that layer. */
+    position: relative;
+    transition: border-color 0.15s;
   }
+  .pi:hover { border-color: var(--accent); }
+  .pi .go {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    font-size: 16px;
+    line-height: 1;
+    color: var(--muted);
+    opacity: 0.55;
+    transition: transform 0.15s, color 0.15s, opacity 0.15s;
+    pointer-events: none;
+  }
+  .pi:hover .go { color: var(--accent); opacity: 1; transform: translate(2px, -2px); }
+  .pi .nm::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+  .pi:hover .nm { color: var(--accent); }
+  .pi .mail, .pi .link-row a { position: relative; z-index: 2; }
   .pi :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: var(--radius); display: block; }
   .pi h3 { font-size: 28px; margin-top: 6px; }
   .pi h3 a { text-decoration: none; }

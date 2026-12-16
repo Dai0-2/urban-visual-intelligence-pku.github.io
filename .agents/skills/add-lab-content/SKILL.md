@@ -33,7 +33,7 @@ Check whether the user already has a person file: `ls src/content/people/`. Ever
 
 Ask for: English name (`name.en` is always pinyin, given name first, e.g. `Ruiqi Wang`; never an English name), Chinese name (optional), an English name they go by (optional `nickname`, e.g. `Riki Wang`; shown after the name on both language pages; English pages show no second name without it), role (`pi | postdoc | phd | master | undergrad | alumni`), start year, research interests in English and Chinese, avatar image path, and optional links (GitHub, homepage, Hugging Face, Google Scholar, ORCID) and email.
 
-On the fixed-size member card, research interests and links share two lines and project chips take two rows; anything past that is cut off (links first). Keep interests to keywords; if the user gives a long sentence, propose a keyword version and put the full sentence in `bio`. See "成员卡片规范" in CONTRIBUTING.md.
+On the fixed-size member card, research interests take line 1 and links line 2; interests that run long spill onto line 2 and push the links out (links are cut first). The card shows no project chips; projects are listed on the person page. Keep interests to keywords; if the user gives a long sentence, propose a keyword version and put the full sentence in `bio`. See "成员卡片规范" in CONTRIBUTING.md.
 
 Id = lowercase `given-family`, e.g. `ruizhe-ou`. Confirm it with the user: it appears in URLs and cannot change later.
 
@@ -51,7 +51,7 @@ Then collect:
   - `dataset`: the main deliverable is an open dataset, data product or benchmark. A model paper that also releases data stays `model`/`method`.
   - `review`: review, survey, perspective, commentary, editorial, book, chapter or encyclopedia entry.
   Suggest one and confirm with the user.
-- `short`: a short name for the member-card chip, at most 24 characters, usually the method name (`GeoPix`). Suggest one and confirm; omit it if the user has none.
+- `short`: a short name, at most 24 characters, usually the method or dataset name (`GeoPix`). Suggest one and confirm; omit it if the user has none.
 - `members`: lab members among the authors, as person ids. Every id must exist in `src/content/people/`. If a co-author from the lab has no person file yet, list them in `authors` only and tell the user that person can add themselves later.
 - `summary` in English and Chinese: 2–3 sentences, plain language, not the full abstract. Offer to draft both from the abstract, then let the user edit.
 - Cover image: the paper's teaser or framework figure, landscape, ideally about 16:10.

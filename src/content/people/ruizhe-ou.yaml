@@ -5,8 +5,25 @@ nickname: Richie Au
 role: phd
 enrollmentYear: 2026
 interests:
-  en: Remote sensing multimodal LLMs; unified multimodal models; urban agents
-  zh: 遥感多模态大模型；统一多模态；城市智能体
+  en: GeoAI; remote sensing multimodal LLMs and agents; urban perception and spatial reasoning
+  zh: 地理空间人工智能（GeoAI）；遥感多模态大模型与智能体；城市感知与空间推理
+bio:
+  en: |
+    PhD student at the Urban Visual Intelligence Lab, Institute of Remote Sensing and GIS, Peking University, advised by Prof. Fan Zhang. I'm exploring applications of AI in science.
+
+    I'm from Qinzhou, Guangxi, and speak Cantonese; Richie Au is my name in Cantonese romanization.
+
+    M.Eng. in Artificial Intelligence, School of Artificial Intelligence, Beijing University of Posts and Telecommunications, 2026.
+
+    B.Eng. in Telecommunications Engineering with Management, Beijing University of Posts and Telecommunications and Queen Mary University of London, 2023, First Class Honours.
+  zh: |
+    北京大学遥感与地理信息系统研究所城市视觉智能实验室博士研究生，师从张帆研究员，致力于探索 AI 在科学场景中的应用。
+
+    我来自广西钦州，说粤语，Richie Au 是我名字的粤语拼音。
+
+    2026 年硕士毕业于北京邮电大学人工智能学院，人工智能专业，工学硕士。
+
+    2023 年本科毕业于北京邮电大学与伦敦玛丽女王大学，电信工程及管理专业，工学学士，一等学位（First Class）。
 avatar: ./avatars/ruizhe-ou.jpg
 email: ouruizhe26@stu.pku.edu.cn
 links:

@@ -47,7 +47,7 @@ claude   # 或 codex
     interests:
       en: Multimodal LLMs for remote sensing
       zh: 面向遥感的多模态大模型
-    # bio:                  # 选填，个人简介，显示在个人页；支持 Markdown 列表，写法见 CONTRIBUTING.md「个人简介」
+    # bio:                  # 选填，个人简介，显示在个人页；支持 Markdown 列表，写法见下方「写个人简介」
     #   en: |
     #     PhD student working on remote sensing multimodal LLMs. Current focus:
     #
@@ -141,6 +141,68 @@ git push -u origin add/ruizhe-ou-geopix
 
 然后在 GitHub 上打开 PR。
 
+## 写个人简介（bio）
+
+`bio` 是选填的个人简介，显示在个人页（`/team/<你的 id>/`）上研究领域的下面、邮箱和外链的上面；课题组负责人的简介还会显示在主页上。和其他文字字段一样，分 `en` 和 `zh` 两份，`en` 必填。
+
+简介按 **Markdown** 显示，支持：
+
+| 想要的效果 | 写法 |
+| --- | --- |
+| 分段 | 段落之间空一行 |
+| 加粗 / 斜体 | `**加粗**` / `*斜体*` |
+| 链接 | `[显示的文字](https://...)` |
+| 无序列表 | 每行以 `- ` 开头 |
+| 有序列表 | 每行以 `1. `、`2. ` 开头 |
+| 列表里再分一层 | 子项比上一级多缩进 2 个空格 |
+
+不支持 HTML 标签（写了会原样显示成文字）。标题（`#`）和图片不要用。
+
+### 写法
+
+只有一句话时，直接写在一行：
+
+```yaml
+bio:
+  en: I study urban visual representation under the supervision of Prof. Fan Zhang.
+  zh: 在张帆老师指导下研究城市视觉表征。
+```
+
+有多行、有列表时，在 `en:` / `zh:` 后面写 `|`，下面每行都比 `en:` 多缩进 2 个空格：
+
+```yaml
+bio:
+  en: |
+    PhD student working on **remote sensing multimodal LLMs**. Current focus:
+
+    1. Unified generative learning for perception
+    2. UAV video understanding
+
+    Other interests:
+
+    - Urban agents
+    - Open-source tools, see [GitHub](https://github.com/Norman-Ou)
+  zh: |
+    博士生，研究**遥感多模态大模型**。目前关注：
+
+    1. 统一生成式感知学习
+    2. 无人机视频理解
+
+    其他兴趣：
+
+    - 城市智能体
+    - 开源工具，见 [GitHub](https://github.com/Norman-Ou)
+```
+
+### 容易写错的地方
+
+- **列表前后没空行**：列表前一行如果紧挨着正文，列表会和那段话连在一起显示。列表前后都空一行。
+- **缩进不一致**：`|` 下面的行缩进必须一样多，用空格，不要用 Tab。缩进乱了会报 `failed to parse`（见下方「常见报错」）。
+- **一行写法里有冒号**：不用 `|`、直接写在一行时，如果内容里有英文冒号加空格（`: `），整句要加引号，例如 `en: "Focus: urban agents"`；用 `|` 的多行写法不用加。
+- **只写一种语言**：没写 `zh` 时中文页显示英文简介；`en` 不能省。
+
+改完后可以本地运行 `npm run dev` 打开自己的个人页看效果，或者直接提 PR，管理员会帮你检查。
+
 ## 提交之后
 
 - PR 页面会自动运行检查（Checks）。显示红叉时点 **Details** 看原因，按提示修改后再提交到同一个分支即可，不用新开 PR。
@@ -155,6 +217,7 @@ git push -u origin add/ruizhe-ou-geopix
 | `images must be under 2 MB` | 图片太大 | 把宽度缩到 2000 像素以内再上传 |
 | `folder names must be lowercase words joined by hyphens` | 文件夹或文件名有大写、空格、下划线 | 改成 `street-view-safety` 这样的形式 |
 | `title.en: Required`（或其他字段的 `.en`） | 该文字字段缺英文 | 每个文字字段都要有 `en` |
+| `people/xxx.yaml failed to parse` | YAML 格式不对，常见于多行 `bio` 缩进不一致，或一行写法里有 `: ` 却没加引号 | 按报错里的行号检查，见「写个人简介」的「容易写错的地方」 |
 | `Could not find requested image` | `avatar` 或 `cover` 的路径和实际文件名不一致 | 检查大小写和扩展名（`.jpg` 和 `.jpeg` 不同） |
 
 ## 注意

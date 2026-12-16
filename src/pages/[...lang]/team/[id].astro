@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { Image } from 'astro:assets';
 import Avatar from '../../../components/Avatar.astro';
 import ProjectRow from '../../../components/ProjectRow.astro';
 import { getLang, href, pick, useT, type UIKey } from '../../../i18n';
@@ -25,7 +26,12 @@ const altName = getAltName(person, lang);
   <div class="wrap">
     <p class="back"><a href={`${href(lang, '/')}#team`}>← {t('nav.people')}</a></p>
     <header class="head">
-      <Avatar person={person} size={120} />
+      {
+        // The PI's photo keeps the home page's 4:5 portrait crop; everyone else gets the round avatar.
+        d.role === 'pi' && d.avatar
+          ? <Image class="portrait" src={d.avatar} alt={pick(d.name, lang)} width={320} />
+          : <Avatar person={person} size={120} />
+      }
       <div class="txt">
         <p class="eyebrow">{t(`member.${d.role}`)}{years(person, lang) && ` · ${years(person, lang)}`}</p>
         <h1>{pick(d.name, lang)}{altName && <small>{altName}</small>}</h1>
@@ -65,6 +71,7 @@ const altName = getAltName(person, lang);
   .back { margin: 40px 0 24px; font-size: 14px; }
   .back a { text-decoration: none; color: var(--muted); }
   .head { display: flex; gap: 32px; align-items: flex-start; }
+  .portrait { flex: none; width: 160px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: var(--radius); display: block; }
   .txt { min-width: 0; }
   h1 { font-size: clamp(30px, 4vw, 44px); margin-top: 8px; }
   h1 small { font-family: var(--font-body); font-weight: 400; font-size: 18px; color: var(--muted); margin-left: 12px; }

@@ -78,6 +78,8 @@ bio:
 
 只有一段话时也可以直接写在一行里：`en: I study urban visual representation.`
 
+更多例子和容易写错的地方见 [TUTORIAL.md 的「写个人简介」](docs/TUTORIAL.md#写个人简介bio)。
+
 头像要求：正方形或接近正方形，至少 400×400 像素，小于 2 MB，放在 `src/content/people/avatars/`。
 
 ### 成员卡片规范

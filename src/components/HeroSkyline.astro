@@ -352,4 +352,8 @@ parts.push(group(row(new Words(words([...venues].reverse())), 60, 680, G + 9), I
   @media (min-width: 1000px) {
     .skyline { display: block; }
   }
+  /* Phones: full width, under the lede. */
+  @media (max-width: 640px) {
+    .skyline { display: block; position: static; width: 100%; margin-top: 8px; }
+  }
 </style>

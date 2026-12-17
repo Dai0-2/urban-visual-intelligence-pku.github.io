@@ -4,9 +4,11 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ProjectRow from '../../components/ProjectRow.astro';
 import PersonCard from '../../components/PersonCard.astro';
+import Sheet from '../../components/Sheet.astro';
+import MemberSheet from '../../components/MemberSheet.astro';
 import HeroSkyline from '../../components/HeroSkyline.astro';
 import { getLang, href, langParams, pick, useT } from '../../i18n';
-import { altName, getPeople, getProjects, getThemes, roleOrder } from '../../lib/data';
+import { altName, getAllProjects, getPeople, getProjects, getThemes, roleOrder } from '../../lib/data';
 import { markdown } from '../../lib/markdown';
 
 export function getStaticPaths() {
@@ -15,8 +17,9 @@ export function getStaticPaths() {
 
 const lang = getLang(Astro.params.lang);
 const t = useT(lang);
-const [projects, people, themes, newsAll] = await Promise.all([
+const [projects, allProjects, people, themes, newsAll] = await Promise.all([
   getProjects(),
+  getAllProjects(),
   getPeople(),
   getThemes(),
   getCollection('news'),
@@ -52,7 +55,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     <div class="wrap">
       <div class="sec-head">
         <h2>{t('nav.research')}</h2>
-        <p>{t('research.intro')}</p>
+        <p class="wide-only">{t('research.intro')}</p>
+        <p class="phone-only">{t('research.introPhone')}</p>
       </div>
       <div class="themes">
         {
@@ -62,7 +66,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
               <h3>{pick(th.data.name, lang)}</h3>
               <p>{pick(th.data.description, lang)}</p>
               <span class="count">
-                {projects.filter((p) => p.data.theme.id === th.id).length} {t('stats.projects')} →
+                <span class="wide-only">{projects.filter((p) => p.data.theme.id === th.id).length} {t('stats.projects')} →</span>
+                <span class="phone-only">{t('research.count').replace('{n}', String(projects.filter((p) => p.data.theme.id === th.id).length))} →</span>
               </span>
             </a>
           ))
@@ -76,8 +81,10 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     <div class="wrap">
       <div class="sec-head">
         <h2>{t('nav.projects')}</h2>
-        <p>{t('projects.intro')}</p>
+        <p class="wide-only">{t('projects.intro')}</p>
+        <p class="phone-only" id="pubTotal" data-text={t('projects.total')}>{t('projects.total').replace('{n}', String(projects.length))}</p>
       </div>
+      <p class="phone-only note" id="filterNote" data-type-text={t('filter.onlyType')} hidden></p>
       <div class="filters" id="filters">
         <div class="grp" role="group" aria-label={t('filter.theme')}>
           <span class="lab">{t('filter.theme')}</span>
@@ -112,6 +119,20 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
         </div>
       </div>
       <p class="empty" id="emptyMsg" hidden>{t('filter.empty')}</p>
+      <div class="phone-only picks">
+        {(['theme', 'type'] as const).map((f) => (
+          <button class="pick" type="button" data-sheet={`pick-${f}`} data-pick={f} aria-haspopup="dialog">
+            <span class="val"><span class="k">{t(`filter.${f}`)}</span><span class="v" data-all={t('filter.all')}>{t('filter.all')}</span></span>
+            <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 1.5l5 5 5-5" /></svg>
+          </button>
+        ))}
+      </div>
+      <div class="phone-only pager">
+        <span class="pg" id="pageNo" data-text={t('projects.page')} aria-live="polite"></span>
+        <button class="clear" id="clearFilters" type="button" hidden>{t('filter.clear')}</button>
+        <button class="arrow" type="button" data-turn="-1" aria-label={t('projects.prev')}>←</button>
+        <button class="arrow" type="button" data-turn="1" aria-label={t('projects.next')}>→</button>
+      </div>
     </div>
   </section>
 
@@ -119,7 +140,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     <div class="wrap">
       <div class="sec-head">
         <h2>{t('nav.people')}</h2>
-        <p>{t('people.intro')}</p>
+        <p class="wide-only">{t('people.intro')}</p>
+        <p class="phone-only">{t('people.introPhone')}</p>
       </div>
       {
         pi && (
@@ -129,7 +151,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
             <div class="pi-body">
               <p class="eyebrow">{t('role.pi')}</p>
               <h3>
-                <a class="nm" href={href(lang, `/team/${pi.id}/`)}>{pick(pi.data.name, lang)}</a>
+                <a class="nm" href={href(lang, `/team/${pi.id}/`)} data-sheet={`member-${pi.id}`}>{pick(pi.data.name, lang)}</a>
                 {altName(pi, lang) && <small>{altName(pi, lang)}</small>}
               </h3>
               {pi.data.title && <p class="role">{pick(pi.data.title, lang)}</p>}
@@ -201,6 +223,25 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       </div>
     </div>
   </section>
+
+  <Sheet id="pick-theme" label={t('filter.pickTheme')} closeLabel={t('sheet.close')}>
+    <button class="opt" type="button" data-opt="theme" data-v="" aria-pressed="true">
+      <span class="code"></span><span class="n">{t('filter.allTheme')}</span><span class="c"></span><span class="tick" aria-hidden="true">✓</span>
+    </button>
+    {themes.map((th) => (
+      <button class="opt" type="button" data-opt="theme" data-v={th.id} data-note={pick(th.data.description, lang)} aria-pressed="false">
+        <span class="code">{th.data.code}</span><span class="n">{pick(th.data.name, lang)}</span><span class="c"></span><span class="tick" aria-hidden="true">✓</span>
+      </button>
+    ))}
+  </Sheet>
+  <Sheet id="pick-type" label={t('filter.pickType')} closeLabel={t('sheet.close')}>
+    {(['', ...types] as const).map((ty) => (
+      <button class="opt" type="button" data-opt="type" data-v={ty} aria-pressed={ty ? 'false' : 'true'}>
+        <span class="n">{ty ? t(`type.${ty}`) : t('filter.allType')}</span><span class="c"></span><span class="tick" aria-hidden="true">✓</span>
+      </button>
+    ))}
+  </Sheet>
+  {people.map((m) => <MemberSheet person={m} projects={allProjects} lang={lang} />)}
 </Base>
 
 <script>
@@ -265,7 +306,144 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     set(n);
   }
 
+  // Phones show the same articles as pages of five rows, with their own filter buttons and
+  // pager under the list. Rebuilt only when the set of rows changes, so a resize (address bar
+  // sliding) keeps the reader's page.
+  const phone = window.matchMedia('(max-width: 640px)');
+  const PER_PAGE = 5, PAGE_GAP = 12;
+  const opts = [...document.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+  const turns = [...document.querySelectorAll<HTMLButtonElement>('[data-turn]')];
+  const note = document.getElementById('filterNote')!;
+  const total = document.getElementById('pubTotal')!;
+  const pageNo = document.getElementById('pageNo')!;
+  const clearBtn = document.getElementById('clearFilters')!;
+  let pageKey: string | null = null;
+  let pageCount = 0;
+  const pageStep = () => ((track.firstElementChild as HTMLElement | null)?.offsetWidth ?? 0) + PAGE_GAP;
+  function currentPage() {
+    const atEnd = track.scrollLeft > 4 && track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    return atEnd ? pageCount - 1 : Math.max(0, Math.min(pageCount - 1, Math.round(track.scrollLeft / pageStep())));
+  }
+  function updatePager() {
+    if (!phone.matches) return;
+    const page = currentPage();
+    pageNo.textContent = pageNo.dataset.text!.replace('{n}', String(pageCount ? page + 1 : 0)).replace('{m}', String(pageCount));
+    turns[0].disabled = page <= 0;
+    turns[1].disabled = page >= pageCount - 1;
+  }
+  function layoutPhone() {
+    const shown = rows.filter((r) => !r.hidden);
+    const key = shown.map((r) => r.id).join();
+    if (key !== pageKey) {
+      pageKey = key;
+      const pages: HTMLElement[] = [];
+      for (let i = 0; i < shown.length; i += PER_PAGE) {
+        const el = document.createElement('div');
+        el.className = 'page';
+        el.append(...shown.slice(i, i + PER_PAGE));
+        pages.push(el);
+      }
+      stash.append(...rows.filter((r) => r.hidden));
+      pageCount = pages.length;
+      track.classList.toggle('single', pageCount < 2);
+      track.replaceChildren(...pages, stash);
+    }
+    updatePager();
+  }
+  // Labels and counts of the phone filter. A count follows the other filter.
+  function updatePicks() {
+    const name = (o?: HTMLElement) => o?.querySelector('.n')?.textContent ?? '';
+    const on: Record<string, HTMLButtonElement | undefined> = {};
+    for (const o of opts) {
+      const f = o.dataset.opt!;
+      const v = o.dataset.v!;
+      const other = f === 'theme' ? 'type' : 'theme';
+      const n = rows.filter((r) => (!v || r.dataset[f] === v) && (!state[other] || r.dataset[other] === state[other])).length;
+      const active = state[f] === v;
+      o.setAttribute('aria-pressed', String(active));
+      o.disabled = n === 0 && !active;
+      o.querySelector('.c')!.textContent = String(n);
+      if (active && v) on[f] = o;
+    }
+    for (const b of document.querySelectorAll<HTMLElement>('[data-pick]')) {
+      const v = b.querySelector<HTMLElement>('.v')!;
+      v.textContent = name(on[b.dataset.pick!]) || v.dataset.all!;
+      b.classList.toggle('set', Boolean(on[b.dataset.pick!]));
+    }
+    total.textContent = total.dataset.text!.replace('{n}', String(rows.filter((r) => !r.hidden).length));
+    note.textContent = on.theme?.dataset.note ?? note.dataset.typeText!.replace('{type}', name(on.type));
+    note.hidden = clearBtn.hidden = !on.theme && !on.type;
+  }
+  track.addEventListener('scroll', updatePager, { passive: true });
+  for (const b of turns) {
+    b.addEventListener('click', () => {
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: (currentPage() + Number(b.dataset.turn)) * pageStep(), behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+  const toList = () => section.scrollIntoView();
+  for (const o of opts) {
+    o.addEventListener('click', () => {
+      state[o.dataset.opt!] = o.dataset.v!;
+      apply();
+      o.closest('dialog')!.close();
+      toList();
+    });
+  }
+  clearBtn.addEventListener('click', () => {
+    state.theme = state.type = '';
+    apply();
+    toList();
+  });
+
+  // Bottom sheets. Without this script, or on wider screens, member links open the person page.
+  const sheets = [...document.querySelectorAll<HTMLDialogElement>('dialog.sheet')];
+  for (const b of document.querySelectorAll<HTMLElement>('[data-sheet]')) {
+    b.addEventListener('click', (e) => {
+      if (!phone.matches || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const sheet = document.getElementById(b.dataset.sheet!) as HTMLDialogElement | null;
+      if (!sheet) return;
+      e.preventDefault();
+      sheet.showModal();
+    });
+  }
+  for (const d of sheets) {
+    d.addEventListener('click', (e) => {
+      if (e.target === d || (e.target as Element).closest('[data-close]')) d.close();
+    });
+  }
+  phone.addEventListener('change', () => {
+    for (const d of sheets) if (d.open) d.close();
+    layout();
+  });
+
+  // Phone tabs: mark the section being read. News and Join are short and share the last
+  // screen, so both are marked while both are in view.
+  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('.site-head .nav a')];
+  const tabId = (a: HTMLAnchorElement) => a.hash.slice(1);
+  function spy() {
+    if (!phone.matches) return;
+    const topOf = (id: string) => document.querySelector(`#${id} h2`)!.getBoundingClientRect().top;
+    const bar = document.querySelector<HTMLElement>('.site-head')!.offsetHeight;
+    let current = 'research';
+    for (const a of tabs) if (tabId(a) !== 'research' && topOf(tabId(a)) < bar + 200) current = tabId(a);
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'join';
+    const join = topOf('join');
+    const news = topOf('news');
+    const pair = (current === 'news' || current === 'join') && news > bar - 60 && join < window.innerHeight - 76;
+    for (const a of tabs) {
+      const on = tabId(a) === current || (pair && (tabId(a) === 'news' || tabId(a) === 'join'));
+      if (on) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  window.addEventListener('resize', spy);
+
   function layout() {
+    if (phone.matches) return layoutPhone();
+    pageKey = null;
+    track.classList.remove('single');
     const anchorTop = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--anchor-top')) || 91;
     const above = track.getBoundingClientRect().top - head.getBoundingClientRect().top;
     const screenH = Math.max(MIN_SCREEN, Math.floor(window.innerHeight - anchorTop - above - BOTTOM_GAP));
@@ -435,6 +613,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   );
   track.addEventListener('dragstart', (e) => e.preventDefault());
   layout();
+  updatePicks();
+  spy();
   // Web-font subsets keep arriving as glyphs are needed, and each one changes line breaks.
   let fontTimer = 0;
   document.fonts.addEventListener('loadingdone', () => {
@@ -473,6 +653,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     layout();
     track.scrollTo({ left: 0 });
     updateArrows();
+    updatePicks();
     for (const c of chips) c.setAttribute('aria-pressed', String(state[c.dataset.f!] === c.dataset.v));
   }
 
@@ -488,6 +669,29 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
       state.type = '';
       apply();
     });
+  }
+
+  // Coming back from a paper on a phone: in-app browsers often reload the page, so the filter
+  // and list page are kept for the session.
+  const KEEP = `pubs:${location.pathname}`;
+  window.addEventListener('pagehide', () => {
+    if (!phone.matches) return;
+    try {
+      sessionStorage.setItem(KEEP, JSON.stringify({ ...state, page: currentPage() }));
+    } catch {}
+  });
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (phone.matches && nav?.type === 'back_forward') {
+    try {
+      const kept = JSON.parse(sessionStorage.getItem(KEEP) ?? 'null');
+      if (kept) {
+        state.theme = kept.theme;
+        state.type = kept.type;
+        apply();
+        track.scrollTo({ left: kept.page * pageStep() });
+        updatePager();
+      }
+    } catch {}
   }
 
   for (const b of document.querySelectorAll<HTMLButtonElement>('button[data-copy]')) {
@@ -693,4 +897,105 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   .mail-row .mail { background: var(--chip); padding: 5px 10px; border-radius: 4px; }
   .copy { font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 10px; cursor: pointer; }
   .copy:hover { border-color: var(--accent); }
+
+  /* Phones. */
+  .note { margin: 0 0 6px; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+  .picks { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 8px; padding-top: 14px; }
+  .pick {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 44px;
+    padding: 0 14px;
+    font: inherit;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .pick.set { border-color: var(--ink); }
+  .pick .val { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pick .k { margin-right: 12px; color: var(--muted); }
+  .pick svg { flex: none; color: var(--muted); }
+  .pager { display: flex; align-items: center; gap: 8px; padding-top: 10px; }
+  .pager .arrow { width: 44px; height: 44px; font-size: 16px; }
+  .pg { margin-right: auto; font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .clear { height: 44px; margin-right: auto; padding: 0 8px; font: inherit; font-size: 13.5px; color: inherit; text-decoration: underline; text-underline-offset: 0.2em; background: transparent; border: 0; }
+  .pg:has(+ .clear:not([hidden])) { margin-right: 4px; }
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0;
+    font: inherit;
+    font-size: 15.5px;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .opt .code { flex: none; width: 34px; font-family: var(--font-mono); font-size: 12.5px; color: var(--accent); }
+  .opt .n { flex: 1; }
+  .opt .c { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+  .opt .tick { width: 20px; text-align: right; color: var(--accent); visibility: hidden; }
+  .opt[aria-pressed='true'] { font-weight: 600; }
+  .opt[aria-pressed='true'] .tick { visibility: visible; }
+  .opt:disabled { opacity: 0.35; }
+
+  @media (max-width: 640px) {
+    .first { min-height: 0; }
+    #research { scroll-margin-top: var(--head-h); }
+    .hero { padding-block: 28px 0; }
+    .hero h1 { margin-top: 8px; font-size: clamp(26px, 7.3vw, 32px); line-height: 1.2; }
+    .hero .eyebrow { letter-spacing: 0.08em; }
+    .lede { margin-top: 12px; font-size: 15.5px; }
+    .stats { display: none; }
+    .first > .hero + .section { padding-block: 32px 0; }
+
+    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .theme { display: grid; grid-template-columns: auto 1fr; align-content: space-between; gap: 10px; min-height: 84px; padding: 12px 13px; }
+    .theme h3 { grid-column: 1 / -1; grid-row: 1; font-size: 16px; line-height: 1.3; }
+    .theme p { display: none; }
+    .theme .code { font-size: 12px; letter-spacing: 0; }
+    .theme .count { margin: 0; padding: 0; border: 0; text-align: right; color: var(--muted); }
+
+    .filters { display: none; }
+    .carousel { margin-top: 0; }
+    .track { gap: 12px; margin-inline: -20px; padding: 6px 20px 0; scroll-padding: 0 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .track::-webkit-scrollbar { display: none; }
+    .track > :global(article), .track > :global(.page) { flex: none; width: calc(100% - 16px); scroll-snap-align: start; }
+    .track.single > :global(.page) { width: 100%; }
+    .empty { margin: 16px 0 0; }
+
+    .pi { grid-template-columns: 104px minmax(0, 1fr); gap: 16px; padding: 14px; margin-bottom: 22px; }
+    .pi .go, .pi .prose, .pi .link-row, .pi dt, .pi .mail { display: none; }
+    .pi :global(img) { border-radius: 4px; }
+    .pi .eyebrow { margin: 0; font-family: var(--font-body); font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+    .pi h3 { margin-top: 4px; font-size: 23px; line-height: 1.2; }
+    .pi h3 small { margin-left: 8px; font-size: 14px; letter-spacing: 0; }
+    .pi .role { margin: 4px 0; font-size: 13px; line-height: 1.5; }
+    .pi dl { display: block; margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+    .group { margin-bottom: 22px; }
+    .group:last-child { margin-bottom: 0; }
+    .group h4 { gap: 8px; margin-bottom: 10px; font-family: var(--font-body); font-size: 13px; letter-spacing: 0; text-transform: none; }
+    .people { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .people:lang(en) { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 10px; }
+
+    .two { gap: 44px; }
+    #news .sec-head { border-bottom: 1px solid var(--line); }
+    .news li { grid-template-columns: 58px minmax(0, 1fr); gap: 12px; font-size: 14.5px; line-height: 1.55; }
+    .news time { padding-top: 0; }
+    .join { padding: 18px; }
+    .join h3 { margin-bottom: 8px; font-size: 19px; line-height: 1.3; }
+    .join p { font-size: 14.5px; }
+    .join .mail-row { justify-content: space-between; margin: 0; }
+    .mail-row .mail { padding: 0; background: transparent; }
+    .copy { height: 44px; padding: 0 16px; font-size: 14px; font-weight: 600; color: var(--accent-ink); background: var(--accent); border-color: var(--accent); }
+  }
 </style>

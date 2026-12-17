@@ -58,6 +58,7 @@ claude   # 或 codex
     #
     #     1. 统一生成式感知学习
     #     2. 无人机视频理解
+    # bioShort:             # 选填，手机端简介，同样是 en/zh；填了以后手机上用它代替 bio
     avatar: ./avatars/ruizhe-ou.jpg   # 没有头像就删掉这一行
     links:
       github: https://github.com/Norman-Ou
@@ -192,6 +193,16 @@ bio:
 
     - 城市智能体
     - 开源工具，见 [GitHub](https://github.com/Norman-Ou)
+```
+
+### 手机端简介（bioShort）
+
+`bio` 在手机上会占很长一段。可以另写一份一两句话的 `bioShort`（中文 60 字以内为宜），手机上（首页点开成员、个人页）用它代替 `bio`，电脑上仍显示 `bio`。没写时手机上也显示 `bio`。
+
+```yaml
+bioShort:
+  en: PhD student working on remote sensing multimodal LLMs.
+  zh: 博士生，研究遥感多模态大模型。
 ```
 
 ### 容易写错的地方

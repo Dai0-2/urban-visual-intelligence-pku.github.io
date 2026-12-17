@@ -34,6 +34,8 @@ const people = defineCollection({
       // Short introduction, written in Markdown (paragraphs, **bold**, links, - / 1. lists). Shown under the
       // interests on the person page, and on the home page for the PI. Raw HTML is shown as text.
       bio: localized.optional(),
+      // Shorter introduction for phones, shown there instead of `bio`. Falls back to `bio` when missing.
+      bioShort: localized.optional(),
       // For alumni: where they are now.
       now: localized.optional(),
       avatar: image().optional(),

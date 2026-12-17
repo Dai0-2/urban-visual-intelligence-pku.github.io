@@ -1,0 +1,63 @@
+---
+// Bottom sheet for phones: a native <dialog> opened by any element with data-sheet="<id>".
+// The home-page script opens it; from 641px up it is never shown.
+interface Props {
+  id: string;
+  label: string;
+  closeLabel: string;
+}
+const { id, label, closeLabel } = Astro.props;
+---
+
+<dialog class="sheet" id={id} aria-label={label}>
+  <div class="panel">
+    <div class="head">
+      <slot name="head"><h2>{label}</h2></slot>
+      <button class="x" type="button" data-close aria-label={closeLabel}>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14" /></svg>
+      </button>
+    </div>
+    <div class="content"><slot /></div>
+  </div>
+</dialog>
+
+<style>
+  .sheet {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    max-height: 84dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 14px 14px 0 0;
+    background: var(--bg);
+    color: var(--ink);
+    overflow: hidden;
+  }
+  .sheet::backdrop { background: color-mix(in srgb, var(--ink) 45%, transparent); }
+  .panel { display: flex; flex-direction: column; max-height: 84dvh; }
+  .head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 20px 12px; }
+  h2 { font-size: 21px; line-height: 1.2; }
+  .x {
+    flex: none;
+    align-self: flex-start;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: -8px -12px 0 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .content {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 20px calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+</style>

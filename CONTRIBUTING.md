@@ -45,6 +45,7 @@ interests:               # 显示在成员卡片上，长度要求见下方「�
   en: Multimodal LLMs for remote sensing
   zh: 面向遥感的多模态大模型
 # bio:                  # 个人简介，选填，同样是 en/zh；支持 Markdown（见下方「个人简介」）
+# bioShort:             # 手机端简介，选填，同样是 en/zh；填了以后手机上用它代替 bio（见下方「个人简介」）
 # now:                  # 已毕业成员的去向，选填，同样是 en/zh
 avatar: ./avatars/ruizhe-ou.jpg   # 选填；不填会显示姓名首字母
 # email: name@pku.edu.cn         # 选填，正常写 @
@@ -78,6 +79,14 @@ bio:
 
 只有一段话时也可以直接写在一行里：`en: I study urban visual representation.`
 
+`bio` 比较长时，可以再写一份 `bioShort`（手机端简介，一两句话，中文 60 字以内为宜）。宽度 640px 以内的手机屏幕上用它代替 `bio`，电脑上仍显示 `bio`；没写时手机上也显示 `bio`。
+
+```yaml
+bioShort:
+  en: PhD student working on remote sensing multimodal LLMs.
+  zh: 博士生，研究遥感多模态大模型。
+```
+
 更多例子和容易写错的地方见 [TUTORIAL.md 的「写个人简介」](docs/TUTORIAL.md#写个人简介bio)。
 
 头像要求：正方形或接近正方形，至少 400×400 像素，小于 2 MB，放在 `src/content/people/avatars/`。
@@ -97,6 +106,8 @@ bio:
 ```
 
 interests 一行放得下时，links 单独放在第 2 行；interests 太长会接着占用第 2 行，links 跟在后面，超出的部分被截掉（links 先被截掉）。整张卡片点击后进入个人页，个人页列出你参与的全部成果。
+
+手机上（宽度 640px 以内）卡片只显示头像和姓名，点开后从底部弹出研究领域、简介、外链和全部成果。
 
 | 部分 | 来自 | 规则 |
 | --- | --- | --- |

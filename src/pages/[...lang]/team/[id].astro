@@ -38,7 +38,8 @@ const altName = getAltName(person, lang);
         {d.title && <p class="title">{pick(d.title, lang)}</p>}
         <p class="int">{pick(d.interests, lang)}</p>
         {d.role === 'alumni' && d.now && <p class="int">{t('people.now')}: {pick(d.now, lang)}</p>}
-        {d.bio && <div class="bio prose" set:html={markdown(pick(d.bio, lang))} />}
+        {d.bio && <div class:list={['bio prose', { 'wide-only': d.bioShort }]} set:html={markdown(pick(d.bio, lang))} />}
+        {d.bioShort && <div class:list={['bio prose', { 'phone-only': d.bio }]} set:html={markdown(pick(d.bioShort, lang))} />}
         <div class="link-row">
           {d.email && <span class="mail">{d.email}</span>}
           {links.map(([k, url]) => (
@@ -83,4 +84,8 @@ const altName = getAltName(person, lang);
   .list { border-top: 1px solid var(--line); margin-top: -24px; }
   .none { color: var(--muted); }
   @media (max-width: 600px) { .head { flex-direction: column; gap: 16px; } }
+  @media (max-width: 640px) {
+    .back { margin: 20px 0 16px; }
+    .list { margin-top: 0; }
+  }
 </style>

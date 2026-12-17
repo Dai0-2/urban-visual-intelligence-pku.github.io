@@ -36,7 +36,7 @@ const showCover = !card && d.cover;
 
 <article id={project.id} class:list={['row', { card: layout === 'card', illustrated: showCover }]} data-theme={d.theme.id} data-type={d.type} data-year={d.year}>
   {showCover && <Image class="fig" src={showCover} alt="" width={560} />}
-  {card && d.cover && <a class="fig-link" href={url} tabindex="-1" aria-hidden="true"><Image class="fig" src={d.cover} alt="" width={720} style={`aspect-ratio: ${d.cover.width} / ${d.cover.height}`} /></a>}
+  {card && d.cover && <a class="fig-link" href={url} tabindex="-1" aria-hidden="true"><Image class="fig" src={d.cover} alt="" width={720} widths={[320, 720]} sizes="(max-width: 640px) 104px, 360px" style={`aspect-ratio: ${d.cover.width} / ${d.cover.height}`} /></a>}
   <div class="body">
     <p class="meta">
       <span class="tag accent">{t(`type.${d.type}`)}</span>
@@ -146,8 +146,38 @@ const showCover = !card && d.cover;
   .crew a { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; color: var(--muted); }
   .crew a:hover { color: var(--accent); }
   .card .resources { flex: none; flex-wrap: nowrap; overflow: hidden; margin-top: 0; padding-top: 0; }
+  /* Phones, both layouts: a 130px row with type, year and venue, the title (three lines at
+     most), names, and the cover as a thumbnail on the right. A tap anywhere opens it. */
   @media (max-width: 640px) {
-    .card .resources { font-size: 12px; gap: 5px 8px; }
-    .illustrated { grid-template-columns: 1fr; gap: 14px; }
+    .row, .row.card {
+      position: relative;
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      gap: 14px;
+      height: 130px;
+      padding: 14px 0 0;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      overflow: hidden;
+    }
+    .row .fig, .row.card .fig { flex: none; width: 104px; height: 78px; max-height: none; margin-top: 3px; aspect-ratio: auto !important; border-radius: 4px; }
+    .row .body, .row.card .body { flex: 1; min-width: 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); gap: 5px 0; align-items: center; }
+    .row .meta { display: contents; }
+    .meta span { font-size: 12.5px; line-height: 18px; color: var(--muted); }
+    .meta .tag { margin-right: 8px; padding: 0 6px; font-family: var(--font-body); font-size: 11.5px; letter-spacing: 0; text-transform: none; color: var(--accent-ink); }
+    .meta span:nth-child(2) { display: none; }
+    .meta:has(+ .venue) span:last-child::after { content: '\00a0·\00a0'; }
+    .row .venue { font-size: 12.5px; font-weight: 400; line-height: 18px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .row h3, .row.card h3 { grid-column: 1 / -1; display: -webkit-box; -webkit-line-clamp: 3; overflow: hidden; font-size: 15.5px; line-height: 1.28; }
+    h3 a::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+    .row .sum, .row .resources { display: none; }
+    .crew, .byline { grid-column: 1 / -1; display: block; margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; mask-image: none; }
+    .crew li, .crew a { display: inline; }
+    .crew :global(.av) { display: none; }
+    .crew li:not(:last-child)::after { content: '、'; }
+    .crew:lang(en) li:not(:last-child)::after { content: ', '; }
   }
 </style>

@@ -6,8 +6,10 @@ interface Props {
   person: Person;
   size?: number;
   square?: boolean;
+  /** Image size in pixels, when the avatar is shown larger than `size` at some widths. */
+  res?: number;
 }
-const { person, size = 40, square = false } = Astro.props;
+const { person, size = 40, square = false, res = size * 2 } = Astro.props;
 const { avatar, name } = person.data;
 const initials = name.en
   .split(/\s+/)
@@ -21,7 +23,7 @@ const hue = [...person.id].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7)
 
 {
   avatar ? (
-    <Image class:list={["av", { square }]} src={avatar} alt="" width={size * 2} height={size * 2} style={`width:${size}px;height:${size}px`} />
+    <Image class:list={["av", { square }]} src={avatar} alt="" width={res} height={res} style={`width:${size}px;height:${size}px`} />
   ) : (
     <span class:list={["av initials", { square }]} style={`width:${size}px;height:${size}px;font-size:${Math.round(size * 0.36)}px;--h:${hue}`} aria-hidden="true">
       {initials}

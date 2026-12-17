@@ -424,7 +424,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   function spy() {
     if (!phone.matches) return;
     const topOf = (id: string) => document.querySelector(`#${id} h2`)!.getBoundingClientRect().top;
-    const bar = document.querySelector<HTMLElement>('.site-head')!.offsetHeight;
+    const bar = document.querySelector<HTMLElement>('.site-head')!.getBoundingClientRect().bottom;
     let current = 'research';
     for (const a of tabs) if (tabId(a) !== 'research' && topOf(tabId(a)) < bar + 200) current = tabId(a);
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = 'join';
@@ -950,7 +950,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
 
   @media (max-width: 640px) {
     .first { min-height: 0; }
-    #research { scroll-margin-top: var(--head-h); }
+    #research { scroll-margin-top: calc(var(--logo-row) + var(--head-h)); }
     .hero { padding-block: 28px 0; }
     .hero h1 { margin-top: 8px; font-size: clamp(26px, 7.3vw, 32px); line-height: 1.2; }
     .hero .eyebrow { letter-spacing: 0.08em; }

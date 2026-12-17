@@ -30,11 +30,13 @@
   --section-pad: 64px;
   color-scheme: light;
 }
-/* Phones (up to 640px, the same width in every component): a two-row header with the
-   section tabs, 111px tall, and headings 20px under it. */
+/* Phones (up to 640px, the same width in every component): a two-row header, 111px tall.
+   The logo row (64px) scrolls away and the section tabs stay (--head-h); headings land
+   20px under the tabs. */
 @media (max-width: 640px) {
   :root {
-    --head-h: calc(111px + env(safe-area-inset-top, 0px));
+    --logo-row: 64px;
+    --head-h: calc(47px + env(safe-area-inset-top, 0px));
     --anchor-top: calc(var(--head-h) + 20px);
     --section-pad: 44px;
   }

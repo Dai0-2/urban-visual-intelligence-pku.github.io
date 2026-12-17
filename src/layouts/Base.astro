@@ -183,9 +183,11 @@ const nav = [
     .pku { padding-right: 10px; }
     .pku img { height: 30px; }
   }
-  /* Phones: logos and language on the first row, section tabs on the second. The home page
+  /* Phones: logos and language on the first row, which scrolls away, section tabs on the
+     second, which stay. The home page
      marks the current section with aria-current. */
   @media (max-width: 640px) {
+    .site-head { top: calc(-1 * var(--logo-row)); }
     .site-head .wrap { flex-wrap: wrap; gap: 0 10px; padding-block: 20px 0; }
     .brands { flex: 1; height: 44px; gap: 9px; }
     .pku { padding-right: 9px; }

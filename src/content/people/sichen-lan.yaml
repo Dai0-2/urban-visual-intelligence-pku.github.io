@@ -3,6 +3,11 @@ name:
   zh: 兰思辰
 role: phd
 enrollmentYear: 2026
+interests:
+  en: GeoAI; GIS; geospatial representation learning
+  zh: 地理空间人工智能；GIS；地理空间表征学习
+avatar: ./avatars/sichen-lan.jpg
+email: lansichen26@stu.pku.edu.cn
 links:
-  homepage: https://lansc666.github.io/
+  homepage: https://mrblue.space
   github: https://github.com/lansc666

@@ -306,11 +306,11 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     set(n);
   }
 
-  // Phones show the same articles as pages of five rows, with their own filter buttons and
+  // Phones show the same articles as pages of four rows, with their own filter buttons and
   // pager under the list. Rebuilt only when the set of rows changes, so a resize (address bar
   // sliding) keeps the reader's page.
   const phone = window.matchMedia('(max-width: 640px)');
-  const PER_PAGE = 5, PAGE_GAP = 12;
+  const PER_PAGE = 4, PAGE_GAP = 12;
   const opts = [...document.querySelectorAll<HTMLButtonElement>('[data-opt]')];
   const turns = [...document.querySelectorAll<HTMLButtonElement>('[data-turn]')];
   const note = document.getElementById('filterNote')!;

@@ -1,6 +1,6 @@
 # Development
 
-The lab website is an [Astro](https://astro.build/) static site. It is bilingual, with Chinese at `/` and English at `/en/`, and is deployed to GitHub Pages at https://urbanvis.org/ by GitHub Actions when a release tag is pushed.
+The lab website is an [Astro](https://astro.build/) static site. It is bilingual, with Chinese at `/` and English at `/en/`, and is deployed to Cloudflare Pages (`urbanvis`) at https://urbanvis.org/ by GitHub Actions when a release tag is pushed.
 
 This page is for people changing the site itself: layout, components, styles, schema. To add content (people, papers, news), see [TUTORIAL.md](TUTORIAL.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
@@ -71,6 +71,6 @@ git tag v1.0.1
 git push origin v1.0.1
 ```
 
-`gh release create v1.0.1 --target main --generate-notes` does the same and also writes a GitHub Release listing the merged PRs. To roll back, re-run the workflow for an older tag (Actions → Deploy site → Run workflow, pick the tag). The `github-pages` environment only accepts deployments from `main` and from `v*` tags (Settings → Environments → github-pages).
+`gh release create v1.0.1 --target main --generate-notes` does the same and also writes a GitHub Release listing the merged PRs. To roll back, re-run the workflow for an older tag (Actions → Deploy site → Run workflow, pick the tag) or roll back in the Cloudflare Pages dashboard. Deployment uses repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
 
-The site is served at **https://urbanvis.org/** (custom domain since December 2026). The domain is set in the repository's Settings → Pages (custom domain `urbanvis.org`, HTTPS enforced); because Pages builds from the workflow, no `CNAME` file is needed in `public/`. The old address https://urban-visual-intelligence-pku.github.io/ redirects to it with a 301. `site` in `astro.config.mjs` is `https://urbanvis.org`, so the sitemap and absolute URLs use the new domain; change it together with the Pages setting if the domain ever moves.
+The site is served at **https://urbanvis.org/** (custom domain since December 2026) via Cloudflare Pages (`urbanvis.pages.dev`). No `CNAME` file is needed in `public/`. `site` in `astro.config.mjs` is `https://urbanvis.org`, so the sitemap and absolute URLs use the domain; change it together with the Cloudflare Pages custom domain setting if the domain ever moves.

@@ -38,7 +38,7 @@ const hasBody = Boolean(project.body?.trim());
     <p class="authors"><span class="eyebrow">{t(labOnly ? 'project.members' : 'project.authors')}</span> {byline}</p>
 
     {d.cover && <figure>
-      <Image src={d.cover} alt={pick(d.coverAlt, lang) || pick(d.title, lang)} width={1600} />
+      <Image src={d.cover} alt={pick(d.coverAlt, lang) || pick(d.title, lang)} width={1600} widths={[800, 1200, 1600]} sizes="(max-width: 640px) calc(100vw - 40px), 1320px" />
       {d.coverAlt && <figcaption>{pick(d.coverAlt, lang)}</figcaption>}
     </figure>}
 

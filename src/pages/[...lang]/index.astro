@@ -266,44 +266,57 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
   const BOTTOM_GAP = 32, MIN_SCREEN = 460, COL_SCALE = 1.5;
   const MIN_CARDS = 2, MAX_CARDS = 3, MIN_LINES = 3, LOOKAHEAD = 8;
 
-  // Cut an abstract to `lines` lines so "…" and the details link follow the last word
+  // Cut abstracts to `lines` lines so "…" and the details link follow the last word
   // directly. Binary search on the text length; a Latin word is never split.
   // fullLines[id] is how many lines the whole abstract takes, link included.
+  // All abstracts are searched in step: each round writes every text, then reads every
+  // height, so a round costs one reflow however many cards there are. Keep reads and
+  // writes apart here; mixing them makes this take seconds on a slow computer.
   const cutCache = new Map<string, number>();
   const fullLines = new Map<string, number>();
-  function clamp(box: HTMLElement, lines: number) {
-    const id = box.closest('article')!.id;
-    const span = box.querySelector<HTMLElement>('.sum-text')!;
-    const full = (span.dataset.full ??= span.textContent ?? '');
-    const lineH = parseFloat(getComputedStyle(box).lineHeight);
-    box.style.maxHeight = `${lines * lineH}px`;
-    const fits = () => box.scrollHeight <= lines * lineH + 1;
-    const set = (n: number) => {
+  function clampAll(jobs: { box: HTMLElement; lines: number }[]) {
+    const items = jobs.map(({ box, lines }) => {
+      const id = box.closest('article')!.id;
+      const span = box.querySelector<HTMLElement>('.sum-text')!;
+      const full = (span.dataset.full ??= span.textContent ?? '');
+      const lineH = parseFloat(getComputedStyle(box).lineHeight);
+      const key = `${id}@${box.clientWidth}@${lines}`;
+      return { box, id, span, full, lineH, max: lines * lineH, key, n: cutCache.get(key), lo: 0, hi: full.length - 1, mid: 0, h: 0 };
+    });
+    type Item = (typeof items)[number];
+    const set = ({ box, span, full }: Item, n: number) => {
       span.textContent = n >= full.length ? full : `${full.slice(0, n).trimEnd()}…`;
       box.classList.toggle('cut', n < full.length);
     };
-    const key = `${id}@${box.clientWidth}@${lines}`;
-    let n = cutCache.get(key);
-    if (n === undefined) {
-      set(full.length);
-      if (!fullLines.has(id)) fullLines.set(id, Math.round(box.scrollHeight / lineH));
-      if (fits()) n = full.length;
-      else {
-        let lo = 0, hi = full.length - 1;
-        while (lo < hi) {
-          const mid = Math.ceil((lo + hi) / 2);
-          set(mid);
-          if (fits()) lo = mid;
-          else hi = mid - 1;
-        }
-        // Inside a Latin word: back up to the space before it.
-        const midWord = /[A-Za-z0-9]/.test(full[lo - 1] ?? '') && /[A-Za-z0-9]/.test(full[lo] ?? '');
-        const space = full.lastIndexOf(' ', lo);
-        n = midWord && space > lo - 20 ? space : lo;
-      }
-      cutCache.set(key, n);
+    const read = (list: Item[]) => list.forEach((it) => (it.h = it.box.scrollHeight));
+    const fits = (it: Item) => it.h <= it.max + 1;
+    for (const it of items) it.box.style.maxHeight = `${it.max}px`;
+
+    const fresh = items.filter((it) => it.n === undefined);
+    for (const it of fresh) set(it, it.full.length);
+    read(fresh);
+    for (const it of fresh) {
+      if (!fullLines.has(it.id)) fullLines.set(it.id, Math.round(it.h / it.lineH));
+      if (fits(it)) it.n = it.full.length;
     }
-    set(n);
+    const cut = fresh.filter((it) => it.n === undefined);
+    for (let open = cut; (open = open.filter((it) => it.lo < it.hi)).length; ) {
+      for (const it of open) set(it, (it.mid = Math.ceil((it.lo + it.hi) / 2)));
+      read(open);
+      for (const it of open) {
+        if (fits(it)) it.lo = it.mid;
+        else it.hi = it.mid - 1;
+      }
+    }
+    for (const it of cut) {
+      // Inside a Latin word: back up to the space before it.
+      const { full, lo } = it;
+      const midWord = /[A-Za-z0-9]/.test(full[lo - 1] ?? '') && /[A-Za-z0-9]/.test(full[lo] ?? '');
+      const space = full.lastIndexOf(' ', lo);
+      it.n = midWord && space > lo - 20 ? space : lo;
+    }
+    for (const it of fresh) cutCache.set(it.key, it.n!);
+    for (const it of items) set(it, it.n!);
   }
 
   // Phones show the same articles as pages of four rows, with their own filter buttons and
@@ -457,7 +470,7 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     track.replaceChildren(measure, stash);
     stash.append(...rows.filter((r) => r.hidden));
     const boxes = shown.map((r) => r.querySelector<HTMLElement>('.sum-box')!);
-    boxes.forEach((b) => clamp(b, MIN_LINES));
+    clampAll(boxes.map((box) => ({ box, lines: MIN_LINES })));
     const heights = shown.map((r) => r.getBoundingClientRect().height);
     const lineH = boxes.length ? parseFloat(getComputedStyle(boxes[0]).lineHeight) : 21;
     const total = shown.map((r) => Math.max(MIN_LINES, fullLines.get(r.id) ?? MIN_LINES));
@@ -527,7 +540,8 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
     }
     track.style.setProperty('--col-h', `${colH}px`);
 
-    const els = cols.map((col) => {
+    const longer: { box: HTMLElement; lines: number }[] = [];
+    for (const col of cols) {
       const lines = col.map(() => MIN_LINES);
       let spare = colH - sum(col);
       let grew = true;
@@ -541,7 +555,10 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
           }
         });
       }
-      col.forEach((i, k) => lines[k] > MIN_LINES && clamp(boxes[i], lines[k]));
+      col.forEach((i, k) => lines[k] > MIN_LINES && longer.push({ box: boxes[i], lines: lines[k] }));
+    }
+    clampAll(longer);
+    const els = cols.map((col) => {
       const el = document.createElement('div');
       el.className = 'col';
       el.append(...col.map((i) => shown[i]));
@@ -717,6 +734,9 @@ const fmtDate = (d: Date) => `${d.getFullYear()}.${String(d.getMonth() + 1).padS
    * and the hero's inner spacing grows with viewport height (vh clamps).
    */
   .first { min-height: calc(100svh - 61px); display: flex; flex-direction: column; }
+  /* While the page is still arriving the hero would be centred in the whole screen and then
+     jump up as the themes come in: show the first screen once all of it is here. */
+  @media (min-width: 641px) { .first:not(:has(+ .section)) { visibility: hidden; } }
   /* #research is the whole first screen: the Research link opens the page at the very top
      (intro + themes), unlike the other sections, whose headings land at --anchor-top. */
   #research { scroll-margin-top: 61px; }

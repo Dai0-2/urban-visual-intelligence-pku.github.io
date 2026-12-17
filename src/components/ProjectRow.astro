@@ -35,8 +35,8 @@ const showCover = !card && d.cover;
 ---
 
 <article id={project.id} class:list={['row', { card: layout === 'card', illustrated: showCover }]} data-theme={d.theme.id} data-type={d.type} data-year={d.year}>
-  {showCover && <Image class="fig" src={showCover} alt="" width={560} />}
-  {card && d.cover && <a class="fig-link" href={url} tabindex="-1" aria-hidden="true"><Image class="fig" src={d.cover} alt="" width={720} widths={[320, 720]} sizes="(max-width: 640px) 104px, 360px" style={`aspect-ratio: ${d.cover.width} / ${d.cover.height}`} /></a>}
+  {showCover && <Image class="fig" src={showCover} alt="" width={560} widths={[320, 560]} sizes="(max-width: 640px) 104px, 280px" />}
+  {card && d.cover && <a class="fig-link" href={url} tabindex="-1" aria-hidden="true"><Image class="fig" src={d.cover} alt="" width={720} widths={[320, 480, 720]} sizes="(max-width: 640px) 104px, 360px" style={`aspect-ratio: ${d.cover.width} / ${d.cover.height}`} /></a>}
   <div class="body">
     <p class="meta">
       <span class="tag accent">{t(`type.${d.type}`)}</span>
